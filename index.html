@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Greenland Mineral Atlas | Interactive Map of Mines, Deposits &amp; Gemstones | Greenland Metals</title>
+<meta name="description" content="Explore an interactive map of Greenland's natural wealth: 1,276 official mineral occurrences, operating mines, historic mines, rare earth and critical mineral projects, gemstones and current mining licences.">
+<meta property="og:title" content="Greenland Mineral Atlas | Greenland Metals">
+<meta property="og:description" content="An interactive, educational map of Greenland's metals, minerals, gemstones, mines and mining history.">
+<meta property="og:type" content="website">
+<meta name="theme-color" content="#08101c">
+<link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
+<link rel="preload" href="assets/fonts/inter-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="assets/vendor/leaflet/leaflet.css">
+<link rel="stylesheet" href="assets/css/site.css">
+<link rel="stylesheet" href="assets/css/map.css">
+</head>
+<body class="map-page">
+<header class="site-nav">
+  <a class="brand" href="index.html" aria-label="Greenland Metals home"><span data-logo></span><span class="brand-name">Greenland <b>Metals</b></span></a>
+  <button class="nav-toggle" aria-expanded="false" aria-controls="nav-links">Menu</button>
+  <nav class="nav-links" id="nav-links" aria-label="Main">
+    <a href="index.html" aria-current="page">Mineral Map</a>
+    <a href="news.html">In the News</a>
+    <a href="history.html">History &amp; Guide</a>
+  </nav>
+</header>
+
+<main class="atlas">
+  <!-- ======= Sidebar ======= -->
+  <aside class="sidebar" id="sidebar" aria-label="Map explorer">
+    <div class="sb-head">
+      <div class="kicker">Greenland Mineral Atlas</div>
+      <h1>Natural wealth of Greenland</h1>
+      <p class="sb-sub"><span id="stat-total">1,276</span> official mineral occurrences, <span id="stat-projects">30+</span> featured mines and projects, and every current mining licence.</p>
+      <div class="input-wrap search">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+        <input id="search" class="input" type="search" placeholder="Search mines, minerals, places…" autocomplete="off" aria-label="Search the map">
+        <div id="search-results" class="search-results" role="listbox" hidden></div>
+      </div>
+    </div>
+
+    <div class="tabs" role="tablist">
+      <button role="tab" aria-selected="true" data-tab="explore">Explore</button>
+      <button role="tab" aria-selected="false" data-tab="projects">Mines &amp; Projects</button>
+      <button role="tab" aria-selected="false" data-tab="stats">Insights</button>
+      <button role="tab" aria-selected="false" data-tab="tours">Tours</button>
+    </div>
+
+    <div class="tab-panels scroll-y">
+      <!-- Explore -->
+      <section class="tab-panel" data-panel="explore">
+        <div class="fgroup">
+          <div class="fhead"><h3>What's in the ground</h3><div class="flinks"><button class="linkbtn" data-all="groups">All</button><button class="linkbtn" data-none="groups">None</button></div></div>
+          <div id="group-filters" class="group-grid"></div>
+        </div>
+        <div class="fgroup">
+          <div class="fhead"><h3>Specific mineral or metal</h3><button class="linkbtn" id="clear-commodity" hidden>Clear</button></div>
+          <div class="input-wrap small">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+            <input id="commodity-search" class="input" type="search" placeholder="Filter: gold, ruby, rare earths…" aria-label="Filter commodity list">
+          </div>
+          <div id="commodity-list" class="commodity-list scroll-y"></div>
+        </div>
+        <div class="fgroup">
+          <div class="fhead"><h3>Type of site</h3><div class="flinks"><button class="linkbtn" data-all="sig">All</button><button class="linkbtn" data-none="sig">None</button></div></div>
+          <div id="sig-filters" class="sig-list"></div>
+        </div>
+        <div class="fgroup">
+          <div class="fhead"><h3>Region</h3></div>
+          <select id="region-filter" class="select" aria-label="Region"><option value="">All of Greenland</option></select>
+        </div>
+        <div class="fgroup">
+          <div class="fhead"><h3>Map layers</h3></div>
+          <div class="layer-list" id="layer-list"></div>
+        </div>
+        <p class="tiny muted">Occurrence data: Geological Survey of Denmark and Greenland (GEUS), Greenland Mineral Occurrence Map. Licences: Government of Greenland via the GEUS portal. Snapshot <span id="geus-date"></span>.</p>
+      </section>
+
+      <!-- Projects -->
+      <section class="tab-panel" data-panel="projects" hidden>
+        <div id="status-filters" class="status-filters"></div>
+        <div id="project-list" class="project-list"></div>
+      </section>
+
+      <!-- Stats -->
+      <section class="tab-panel" data-panel="stats" hidden>
+        <div class="kpis" id="kpis"></div>
+        <div class="fgroup">
+          <div class="fhead"><h3>Occurrences by category</h3><span class="tiny muted" id="stats-scope">current filters</span></div>
+          <div id="chart-groups" class="hbars" role="img" aria-label="Occurrences by category"></div>
+        </div>
+        <div class="fgroup">
+          <div class="fhead"><h3>Most common commodities</h3></div>
+          <div id="chart-commodities" class="hbars"></div>
+        </div>
+        <div class="fgroup">
+          <div class="fhead"><h3>Who holds licences</h3><span class="tiny muted">by number of licences</span></div>
+          <div id="chart-owners" class="hbars"></div>
+        </div>
+        <details class="table-view"><summary>Show as a table</summary><div id="stats-table"></div></details>
+      </section>
+
+      <!-- Tours -->
+      <section class="tab-panel" data-panel="tours" hidden>
+        <p class="muted small">Guided stories that fly you around the map.</p>
+        <div id="tour-list" class="tour-list"></div>
+      </section>
+    </div>
+  </aside>
+
+  <!-- ======= Map ======= -->
+  <div class="map-wrap">
+    <div id="map" aria-label="Interactive map of Greenland's minerals"></div>
+
+    <button class="map-fab sidebar-toggle" id="sidebar-toggle" aria-controls="sidebar" aria-expanded="true" title="Show or hide the explorer panel">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 6h16M4 12h16M4 18h10"/></svg><span>Explorer</span>
+    </button>
+
+    <div class="map-topright">
+      <div class="basemaps" id="basemaps" role="radiogroup" aria-label="Base map"></div>
+      <button class="map-fab" id="btn-reset" title="Reset view"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 12a9 9 0 1 0 3-6.7"/><path d="M3 4v5h5"/></svg></button>
+      <button class="map-fab" id="btn-fullscreen" title="Full screen"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg></button>
+    </div>
+
+    <div class="legend" id="legend" aria-label="Legend"></div>
+
+    <div class="count-pill" id="count-pill" aria-live="polite"></div>
+
+    <!-- time travel -->
+    <div class="timebar" id="timebar">
+      <button class="btn small" id="time-toggle" aria-pressed="false">
+        <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>
+        Time travel
+      </button>
+      <div class="time-controls" hidden>
+        <button class="icon-btn btn small" id="time-play" aria-label="Play">▶</button>
+        <div class="time-year" id="time-year">1950</div>
+        <input type="range" id="time-slider" min="1850" max="2030" step="1" value="1950" aria-label="Year">
+        <div class="time-caption" id="time-caption"></div>
+      </div>
+    </div>
+
+    <!-- tour card -->
+    <div class="tour-card" id="tour-card" hidden>
+      <div class="tour-head"><span class="kicker" id="tour-kicker"></span><button class="icon-btn btn small" id="tour-close" aria-label="Close tour">✕</button></div>
+      <h3 id="tour-title"></h3>
+      <p id="tour-text"></p>
+      <div class="tour-nav"><button class="btn small" id="tour-prev">← Back</button><span id="tour-step" class="muted tiny"></span><button class="btn small primary" id="tour-next">Next →</button></div>
+    </div>
+
+    <!-- hover tooltip -->
+    <div class="hover-tip" id="hover-tip" hidden></div>
+  </div>
+
+  <!-- ======= Detail drawer ======= -->
+  <aside class="drawer scroll-y" id="drawer" aria-label="Details" hidden>
+    <button class="icon-btn btn small drawer-close" id="drawer-close" aria-label="Close details">✕</button>
+    <div id="drawer-body"></div>
+  </aside>
+</main>
+
+<noscript><p style="padding:20px">This interactive map needs JavaScript.</p></noscript>
+<script src="assets/vendor/leaflet/leaflet.js"></script>
+<script src="assets/js/common.js"></script>
+<script src="assets/js/map.js"></script>
+</body>
+</html>

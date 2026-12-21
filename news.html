@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Greenland Mining in the News | Rare Earths, Gold &amp; Critical Minerals Headlines | Greenland Metals</title>
+<meta name="description" content="The latest headlines on Greenland mining: rare earths, gold, critical minerals, licences, companies and geopolitics, updated automatically from news sources worldwide.">
+<meta property="og:title" content="Greenland Mining in the News | Greenland Metals">
+<meta name="theme-color" content="#08101c">
+<link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
+<link rel="preload" href="assets/fonts/inter-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="assets/css/site.css">
+<link rel="stylesheet" href="assets/css/news.css">
+</head>
+<body>
+<header class="site-nav">
+  <a class="brand" href="index.html" aria-label="Greenland Metals home"><span data-logo></span><span class="brand-name">Greenland <b>Metals</b></span></a>
+  <button class="nav-toggle" aria-expanded="false" aria-controls="nav-links">Menu</button>
+  <nav class="nav-links" id="nav-links" aria-label="Main">
+    <a href="index.html">Mineral Map</a>
+    <a href="news.html" aria-current="page">In the News</a>
+    <a href="history.html">History &amp; Guide</a>
+  </nav>
+</header>
+
+<section class="page-hero">
+  <div class="inner">
+    <div class="kicker"><span class="live-dot" aria-hidden="true"></span> Live news desk</div>
+    <h1>Greenland Mining in the News</h1>
+    <p class="lede">Headlines on Greenland's rare earths, gold, critical minerals, mining licences and the geopolitics around them, gathered automatically from news outlets worldwide.</p>
+    <div class="hero-meta" id="hero-meta">Loading headlines…</div>
+  </div>
+</section>
+
+<main class="container news-layout">
+  <div class="news-main">
+    <div class="toolbar">
+      <div class="input-wrap grow">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+        <input id="q" class="input" type="search" placeholder="Search headlines: Tanbreez, uranium, Amaroq…" aria-label="Search headlines">
+      </div>
+      <select id="range" class="select narrow" aria-label="Time range">
+        <option value="7">Past week</option>
+        <option value="30">Past month</option>
+        <option value="90">Past 3 months</option>
+        <option value="365" selected>Past year</option>
+        <option value="0">All time</option>
+      </select>
+      <select id="sort" class="select narrow" aria-label="Sort">
+        <option value="new" selected>Newest first</option>
+        <option value="key">Key stories first</option>
+      </select>
+    </div>
+    <div class="topic-row" id="topics" role="group" aria-label="Topics"></div>
+
+    <section id="lead" class="lead-story" aria-label="Top story"></section>
+    <div class="result-line" id="result-line"></div>
+    <section id="grid" class="news-grid" aria-live="polite"></section>
+    <div class="more-wrap"><button class="btn" id="more" hidden>Show more headlines</button></div>
+  </div>
+
+  <aside class="news-side">
+    <div class="side-card">
+      <h3>Coverage over time</h3>
+      <div id="spark" class="spark" role="img" aria-label="Headlines per month"></div>
+      <p class="tiny muted" id="spark-note"></p>
+    </div>
+    <div class="side-card">
+      <h3>Projects in the headlines</h3>
+      <div id="proj-mentions" class="proj-mentions"></div>
+      <p class="tiny muted">Click a project to filter, or open it on the map.</p>
+    </div>
+    <div class="side-card">
+      <h3>Key milestones</h3>
+      <ol id="milestones" class="milestones"></ol>
+      <a href="history.html" class="small">Full history timeline →</a>
+    </div>
+    <div class="side-card about">
+      <h3>About this feed</h3>
+      <p class="small muted">Headlines are collected from the GDELT global news index and mining-industry feeds, filtered for Greenland mining topics and refreshed automatically. Your browser also checks for breaking headlines when the page opens. Every story links to the original publisher.</p>
+    </div>
+  </aside>
+</main>
+
+<footer class="site-footer">
+  <div class="inner">
+    <div><a class="brand" href="index.html"><span data-logo></span><span class="brand-name">Greenland <b>Metals</b></span></a>
+      <p>An educational guide to Greenland's minerals, mining and natural wealth. Not investment advice.</p></div>
+    <div><h4>Explore</h4><ul><li><a href="index.html">Interactive mineral map</a></li><li><a href="news.html">Mining news</a></li><li><a href="history.html">History &amp; mineral guide</a></li></ul></div>
+    <div><h4>Sources</h4><ul><li>Headlines: GDELT Project and publisher feeds</li><li>Geology: GEUS</li><li>Licences: Government of Greenland</li></ul></div>
+  </div>
+</footer>
+
+<script src="assets/js/common.js"></script>
+<script src="assets/js/news.js"></script>
+</body>
+</html>

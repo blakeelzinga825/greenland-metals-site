@@ -1,0 +1,1021 @@
+{
+ "updated": "2026-12-20",
+ "note": "Curated by greenlandmetals.com from public company announcements, Government of Greenland licence registers, GEUS and news reporting. Status reflects the latest public information found as of the date above. Not investment advice.",
+ "projects": [
+  {
+   "id": "nalunaq",
+   "name": "Nalunaq Gold Mine",
+   "local": "Nalunaq (“the place that is hard to find”)",
+   "status": "operating",
+   "lat": 60.357,
+   "lon": -44.841,
+   "geusId": 1295,
+   "region": "South Greenland, near Nanortalik",
+   "commodities": [
+    "Gold"
+   ],
+   "group": "precious",
+   "operator": "Amaroq Ltd (Nalunaq A/S)",
+   "licence": "MIN 2003-05 (exploitation, expires 2033)",
+   "periods": [
+    [
+     2004,
+     2013
+    ],
+    [
+     2024,
+     null
+    ]
+   ],
+   "summary": "Greenland's flagship gold mine and the country's only producing metal mine. The high-grade quartz-vein deposit was discovered in 1992, mined from 2004 to 2013, and brought back into production by Amaroq, which poured its first gold in the 2024–25 commissioning period.",
+   "facts": [
+    "2025 (commissioning year) output: about 6,600 oz of gold",
+    "2026 guidance: 25,000–35,000 oz, with a flotation circuit lifting recovery above 90% in the second half",
+    "Historic GEUS records: about 655,000 t of ore mined 2004–2009",
+    "Reported drill intercepts include 1,840 g/t gold over 0.5 m (2025 programme)"
+   ],
+   "sources": [
+    {
+     "title": "Mining Weekly: Amaroq beats midpoint of gold guidance (Jan 2026)",
+     "url": "https://www.miningweekly.com/article/amaroq-beats-midpoint-of-gold-production-guidance-at-nalunaq-in-commissioning-year-2026-01-08"
+    },
+    {
+     "title": "AJ Bell: Amaroq eyes four-fold increase in 2026 (Feb 2026)",
+     "url": "https://www.ajbell.co.uk/news/articles/amaroq-eyes-least-four-fold-gold-production-increase-2026"
+    }
+   ]
+  },
+  {
+   "id": "white-mountain",
+   "name": "White Mountain (Qaqortorsuaq) Anorthosite Mine",
+   "local": "Qaqortorsuaq (“the big white one”)",
+   "status": "operating",
+   "lat": 66.544,
+   "lon": -52.308,
+   "geusId": 116451,
+   "region": "West Greenland, Kangerlussuaq Fjord",
+   "commodities": [
+    "Anorthosite",
+    "Feldspar"
+   ],
+   "group": "industrial",
+   "operator": "Lumina Sustainable Materials A/S",
+   "licence": "MIN 2015-39 (exploitation, expires 2045)",
+   "periods": [
+    [
+     2019,
+     null
+    ]
+   ],
+   "summary": "A brilliant-white mountain of calcium-rich anorthosite, quarried for glass fibre, paints, fillers and construction materials. Exploration began in 2008 and the mine became fully operational in 2019. In 2026 it was described as Greenland's only fully operational mine; a crew of roughly 25 lives on site on four-week rotations.",
+   "facts": [
+    "NI 43-101 resource: about 59 Mt of anorthosite (2018)",
+    "Reached by helicopter or an 8-hour boat ride from Nuuk",
+    "Operator received a rare earth exploration licence in 2025"
+   ],
+   "sources": [
+    {
+     "title": "Business Insider via AOL: Inside Greenland's only fully operational mine (Feb 2026)",
+     "url": "https://www.aol.com/articles/look-inside-greenlands-only-fully-134101518.html"
+    }
+   ]
+  },
+  {
+   "id": "tanbreez",
+   "name": "Tanbreez Rare Earth Project",
+   "local": "Killavaat Alannguat (Kringlerne)",
+   "status": "development",
+   "lat": 60.868,
+   "lon": -45.838,
+   "geusId": 1271,
+   "region": "South Greenland, Ilimaussaq complex near Qaqortoq",
+   "commodities": [
+    "Rare earth elements",
+    "Zirconium",
+    "Niobium",
+    "Tantalum",
+    "Hafnium"
+   ],
+   "group": "critical",
+   "operator": "Critical Metals Corp (Nasdaq: CRML)",
+   "licence": "MIN 2020-54 (exploitation, expires 2050)",
+   "periods": [],
+   "summary": "One of the world's largest rare earth deposits, hosted in layered eudialyte-rich kakortokite of the 1.16-billion-year-old Ilimaussaq intrusion. The deposit is notably rich in heavy rare earths (dysprosium, terbium, yttrium) and low in uranium. Greenland's government approved the mining and closure plans in October 2026, valid through 2050.",
+   "facts": [
+    "Initial throughput of about 85,000 t/yr, with modular expansion potential to 425,000 t/yr",
+    "First ore targeted for Q4 2028 to Q1 2029",
+    "Still needs activity-specific operating permits (Mineral Activities Act sections 120–121)",
+    "GEUS-listed resource: about 4.7 billion t at 0.8% ZrO₂ (JORC 2004)"
+   ],
+   "sources": [
+    {
+     "title": "Mining Weekly: Critical Metals approved to operate Tanbreez through 2050 (Oct 2026)",
+     "url": "https://www.miningweekly.com/article/critical-metals-corporation-approved-to-operate-tanbreez-through-2050-2026-10-06"
+    },
+    {
+     "title": "Mining.com: PEA values Tanbreez at $3B",
+     "url": "https://www.mining.com/?p=1175239"
+    }
+   ],
+   "planned": {
+    "year": 2029,
+    "note": "First ore targeted Q4 2028 to Q1 2029"
+   }
+  },
+  {
+   "id": "malmbjerg",
+   "name": "Malmbjerg Molybdenum Project",
+   "status": "development",
+   "lat": 71.954,
+   "lon": -24.271,
+   "geusId": 1266,
+   "region": "Central East Greenland, Stauning Alps",
+   "commodities": [
+    "Molybdenum",
+    "Tungsten",
+    "Magnesium"
+   ],
+   "group": "ferro",
+   "operator": "Greenland Resources Inc. (TSX: MOLY)",
+   "licence": "MIN 2025-115 (30-year exploitation licence, granted June 2025)",
+   "periods": [],
+   "summary": "A large porphyry molybdenum deposit in the mountains of East Greenland, planned as an open-pit mine supplying European steelmakers. A definitive feasibility study by Tetra Tech underpins the plan, and the project is listed as a priority under the EU's RESourceEU plan.",
+   "facts": [
+    "Proven and probable reserves: 245 Mt at 0.176% MoS₂ (about 571 Mlb molybdenum)",
+    "Average output of 32.8 Mlb molybdenum a year over years 1–10",
+    "Binding offtake agreements reported with Outokumpu and SSAB",
+    "Mining targeted to begin around 2028; detailed engineering began mid-2026"
+   ],
+   "sources": [
+    {
+     "title": "BNN Bloomberg: Greenland Resources update (Sep 2026)",
+     "url": "https://www.bnnbloomberg.ca/press-releases/2026/09/21/greenland-resources-updates-on-greenland-denmark-us-agreement/"
+    },
+    {
+     "title": "Business Wire: Capex update and preconstruction engineering (Jun 2026)",
+     "url": "https://www.businesswire.com/news/home/20260615218767/en/Greenland-Resources-Provides-Capex-Update-Commences-Project-Preconstruction-Detailed-Engineering"
+    }
+   ],
+   "planned": {
+    "year": 2028,
+    "note": "Mining targeted around 2028"
+   }
+  },
+  {
+   "id": "amitsoq",
+   "name": "Amitsoq Graphite Project",
+   "status": "development",
+   "lat": 60.291,
+   "lon": -45.119,
+   "geusId": 1263,
+   "region": "South Greenland, island near Nanortalik",
+   "commodities": [
+    "Graphite"
+   ],
+   "group": "industrial",
+   "operator": "GreenRoc Strategic Materials (Greenland Graphite A/S)",
+   "licence": "MIN 2026-03 (30-year exploitation licence, granted Dec 2025)",
+   "periods": [
+    [
+     1915,
+     1924
+    ]
+   ],
+   "summary": "A very high-grade flake graphite deposit, a key battery anode material. Graphite was already mined here in the early 20th century, when GEUS records roughly 6,000 t extracted. In December 2025 Greenland granted an EU-backed 30-year exploitation licence for a modern mine.",
+   "facts": [
+    "JORC (2012) resource: 23.05 Mt at 23.1% graphite (2023)",
+    "One of the highest-grade graphite deposits reported in Europe's supply orbit",
+    "Historic underground workings date from around 1915–1924"
+   ],
+   "sources": [
+    {
+     "title": "Mining.com: Greenland grants 30-year licence to EU-backed graphite project",
+     "url": "https://www.mining.com/?p=1194616"
+    },
+    {
+     "title": "Mining Weekly: Amitsoq graphite project update (Dec 2025)",
+     "url": "https://www.miningweekly.com/article/amitsoq-graphite-project-greenland-update-2025-12-12"
+    }
+   ]
+  },
+  {
+   "id": "gam-anorthosite",
+   "name": "Greenland Anorthosite Mining (Fiskenaesset)",
+   "status": "development",
+   "lat": 63.283,
+   "lon": -50.034,
+   "geusId": 124050,
+   "region": "South-West Greenland, Fiskenaesset (Qeqertarsuatsiaat) area",
+   "commodities": [
+    "Anorthosite",
+    "Feldspar"
+   ],
+   "group": "industrial",
+   "operator": "Greenland Anorthosite Mining A/S (Jean Boulle Group with Greenlandic and Danish state funds)",
+   "licence": "MIN 2025-63 (30-year exploitation licence, granted May 2025)",
+   "periods": [],
+   "summary": "A planned anorthosite quarry whose crushed rock would replace kaolin in the glass-fibre industry and could one day offer a lower-carbon route to aluminium than bauxite. Greenland's minister hoped the mine would be operating within about five years of the 2025 licence.",
+   "facts": [
+    "GEUS deposit (Majorqap Qava): 21.8 Mt inferred feldspar resource (CIM, 2016)",
+    "The Fiskenaesset complex, about 2.97 billion years old, is one of Earth's best-preserved Archaean anorthosite intrusions"
+   ],
+   "sources": [
+    {
+     "title": "Mining.com: Greenland gives Danish-French group permit to mine rock with green potential (May 2025)",
+     "url": "https://www.mining.com/web/greenland-gives-danish-french-group-permit-to-mine-rock-with-green-potential"
+    }
+   ],
+   "planned": {
+    "year": 2030,
+    "note": "Government hoped for operation within about five years of the 2025 licence"
+   }
+  },
+  {
+   "id": "dundas",
+   "name": "Dundas Ilmenite (Titanium) Project",
+   "status": "development",
+   "lat": 76.762,
+   "lon": -69.858,
+   "geusId": 1279,
+   "region": "North-West Greenland, Moriusaq near Pituffik",
+   "commodities": [
+    "Titanium",
+    "Ilmenite",
+    "Vanadium"
+   ],
+   "group": "ferro",
+   "operator": "80 Mile plc (Dundas Titanium A/S)",
+   "licence": "MIN 2021-08 (exploitation, expires 2050)",
+   "periods": [],
+   "summary": "Ilmenite-rich black beach sands, eroded from dark igneous sills and concentrated in raised beaches along the coast of Melville Bay. A trial shipment was made in 2019, but bulk production awaits a permanent port.",
+   "facts": [
+    "JORC resource reported at about 117 Mt at 6.1% ilmenite",
+    "Among the world's highest-grade mineral sands deposits",
+    "Exploitation licence effective 2021"
+   ],
+   "sources": [
+    {
+     "title": "S&P Global: Extreme climate limits Greenland extractive projects to a handful (Jan 2026)",
+     "url": "https://www.spglobal.com/energy/en/news-research/latest-news/metals/012126-extreme-climate-limits-extractive-projects-in-greenland-to-a-handful"
+    },
+    {
+     "title": "Mining.com: Greenland approves Bluejay Mining's Dundas project",
+     "url": "https://www.mining.com/greenland-approves-bluejay-minings-dundas-ilmenite-project/"
+    }
+   ]
+  },
+  {
+   "id": "citronen",
+   "name": "Citronen Fjord Zinc Deposit",
+   "status": "dormant",
+   "lat": 83.08,
+   "lon": -28.467,
+   "geusId": 1274,
+   "region": "North Greenland, Peary Land (83°N)",
+   "commodities": [
+    "Zinc",
+    "Lead"
+   ],
+   "group": "base",
+   "operator": "Ironbark A/S (exploitation licence holder)",
+   "licence": "MIN 2016-30 (exploitation, expires 2046)",
+   "periods": [],
+   "summary": "One of the world's largest undeveloped zinc deposits and among the most northerly mineral deposits on Earth, only about 800 km from the North Pole. Shipping is limited to a few weeks a year, and the project remains undeveloped; reporting in early 2026 noted a relinquishment notice filed in December 2025.",
+   "facts": [
+    "JORC (2012) resource: 84.7 Mt at 4.72% zinc and 0.47% lead (2017)",
+    "Sedimentary-exhalative (SEDEX) massive sulphide deposit",
+    "Exploitation licence granted in December 2016"
+   ],
+   "sources": [
+    {
+     "title": "S&P Global: Extreme climate limits Greenland extractive projects (Jan 2026)",
+     "url": "https://www.spglobal.com/energy/en/news-research/latest-news/metals/012126-extreme-climate-limits-extractive-projects-in-greenland-to-a-handful"
+    },
+    {
+     "title": "Wikipedia: Citronen mine",
+     "url": "https://en.wikipedia.org/wiki/Citronen_mine"
+    }
+   ]
+  },
+  {
+   "id": "aappaluttoq",
+   "name": "Aappaluttoq Ruby Mine",
+   "local": "Aappaluttoq (“the red one”)",
+   "status": "dormant",
+   "lat": 63.012,
+   "lon": -50.319,
+   "geusId": 116459,
+   "region": "South-West Greenland, Fiskenaesset",
+   "commodities": [
+    "Ruby",
+    "Pink sapphire"
+   ],
+   "group": "gem",
+   "operator": "Greenland Ruby A/S (in bankruptcy administration)",
+   "licence": "MIN 2014-21 (exploitation)",
+   "periods": [
+    [
+     2017,
+     2022
+    ]
+   ],
+   "summary": "Greenland's first gemstone mine, producing rubies and pink sapphires from some of the oldest ruby-bearing rocks on Earth (about 3 billion years). Operations were paused at the end of 2022, and Greenland Ruby A/S was declared bankrupt in September 2024 while the authorities assessed whether production could restart under a new owner.",
+   "facts": [
+    "NI 43-101 resource (2011): about 455,000 t of ruby-bearing rock",
+    "Rubies here formed in metamorphosed Archaean anorthosite and ultramafic rocks"
+   ],
+   "sources": [
+    {
+     "title": "High North News: Greenland Ruby declared bankrupt (Sep 2024)",
+     "url": "https://en.highnorthnews.com/business/mining-company-greenland-ruby-declared-bankrupt/199755"
+    }
+   ]
+  },
+  {
+   "id": "kvanefjeld",
+   "name": "Kvanefjeld (Kuannersuit) Rare Earth–Uranium Project",
+   "status": "dormant",
+   "lat": 60.973,
+   "lon": -45.999,
+   "geusId": 1418,
+   "region": "South Greenland, above Narsaq",
+   "commodities": [
+    "Rare earth elements",
+    "Uranium",
+    "Zinc",
+    "Fluorite"
+   ],
+   "group": "critical",
+   "operator": "Energy Transition Minerals (Greenland Minerals A/S)",
+   "licence": "Exploration licence; renewal proposed for rejection (2026)",
+   "periods": [
+    [
+     1958,
+     1980
+    ]
+   ],
+   "summary": "A giant rare earth deposit that also contains uranium. Uranium was found here in 1955, and test mining and a trial adit followed between 1958 and 1980. After Greenland's 2021 election the Uranium Act banned uranium exploration and mining, effectively blocking the project; the company launched arbitration in 2023, and in April 2026 the government issued a draft decision to decline renewing its licence.",
+   "facts": [
+    "JORC (2012) resource: 673 Mt at 0.86% rare earths, about 1 billion t across the Ilimaussaq zones",
+    "Uranium Act (December 2021) bans uranium above 100 ppm in exploration and mining",
+    "The Kvanefjeld question was a central issue in Greenland's 2021 election"
+   ],
+   "sources": [
+    {
+     "title": "Kitco/Reuters: ETM faces likely licence renewal rejection (Apr 2026)",
+     "url": "https://www.kitco.com/news/off-the-wire/2026-04-07/energy-transition-minerals-faces-likely-licence-renewal-rejection"
+    },
+    {
+     "title": "Mining Weekly: Key procedural decision in Kvanefjeld case (Oct 2025)",
+     "url": "https://www.miningweekly.com/article/key-procedural-decision-in-kvanefjeld-case-2025-10-29"
+    }
+   ]
+  },
+  {
+   "id": "skaergaard",
+   "name": "Skaergaard PGM–Gold Project",
+   "status": "advanced",
+   "lat": 68.182,
+   "lon": -31.669,
+   "geusId": 1264,
+   "region": "East Greenland, Kangerlussuaq (east) fjord",
+   "commodities": [
+    "Palladium",
+    "Platinum",
+    "Gold",
+    "Gallium",
+    "Vanadium"
+   ],
+   "group": "precious",
+   "operator": "Greenland Mines Ltd (Nasdaq: GRML)",
+   "licence": "Exploration licence",
+   "periods": [],
+   "summary": "The Skaergaard intrusion is one of the most studied rock bodies in geology, first described by Lawrence Wager after the 1930–31 British Arctic Air Route Expedition. A thin, continuous 'Platinova reef' of palladium, gold and platinum runs through its layered gabbro. Greenland Mines drilled an expanded programme in 2026.",
+   "facts": [
+    "July 2026 resource: 15.0 Moz palladium-equivalent Indicated at 3.04 g/t PdEq, plus 17.49 Moz Inferred",
+    "The 2026 programme flagged gallium and vanadium as additional critical minerals",
+    "Formed about 56 million years ago as the North Atlantic opened"
+   ],
+   "sources": [
+    {
+     "title": "Nasdaq: Greenland Mines reports 31% increase in Indicated PdEq resource (Jul 2026)",
+     "url": "https://www.nasdaq.com/press-release/greenland-mines-nasdaq-grml-reports-31-increase-indicated-palladium-equivalent"
+    }
+   ]
+  },
+  {
+   "id": "sarfartoq",
+   "name": "Sarfartoq Rare Earth Project",
+   "status": "advanced",
+   "lat": 66.524,
+   "lon": -51.337,
+   "geusId": 1207,
+   "region": "West Greenland, about 60 km from Kangerlussuaq",
+   "commodities": [
+    "Rare earth elements",
+    "Niobium"
+   ],
+   "group": "critical",
+   "operator": "Greenland Mines Ltd (acquired from Neo Performance Materials, 2026)",
+   "licence": "Exploration licence (191 km²)",
+   "periods": [],
+   "summary": "A carbonatite complex enriched in neodymium and praseodymium, the rare earths used in permanent magnets. Greenland Mines closed its $35 million acquisition in September 2026 and is working toward a pre-feasibility study.",
+   "facts": [
+    "Initial Assessment (ST1 deposit only): pre-tax NPV about $2.05 billion",
+    "More than 23,000 m of historic drilling",
+    "Five further rare earth occurrences ring the complex along about 32 km"
+   ],
+   "sources": [
+    {
+     "title": "Canadian Mining Journal: Greenland Mines closes Sarfartoq acquisition (Sep 2026)",
+     "url": "https://www.canadianminingjournal.com/news/greenland-mines-closes-acquisition-of-sarfartoq-rare-earth-magnet-project/"
+    }
+   ]
+  },
+  {
+   "id": "black-angel",
+   "name": "Black Angel Mine (Maarmorilik)",
+   "local": "Named for the dark angel-shaped outline on the cliff face",
+   "status": "advanced",
+   "lat": 71.129,
+   "lon": -51.238,
+   "geusId": 1277,
+   "region": "Central West Greenland, Uummannaq district",
+   "commodities": [
+    "Zinc",
+    "Lead",
+    "Silver",
+    "Germanium",
+    "Gallium"
+   ],
+   "group": "base",
+   "operator": "Amaroq Ltd (West Greenland Hub)",
+   "licence": "Exploration licences (Black Angel Mining A/S)",
+   "periods": [
+    [
+     1973,
+     1990
+    ]
+   ],
+   "summary": "A legendary mine cut into a sheer cliff 600 m above the fjord and reached by cable car. Between 1973 and 1990 it produced about 11 Mt of rich zinc-lead-silver ore. Amaroq completed the conditions to acquire it in 2025 and plans to redevelop it, highlighting germanium, gallium and cadmium alongside zinc and lead.",
+   "facts": [
+    "Re-assayed bulk samples averaged 24.6% zinc, 28.1% lead and 295 g/t silver (2025)",
+    "Historic JORC (2004) resource: 4.4 Mt at 8.6% zinc, 3% lead, 17.9 g/t silver (2008)",
+    "Mining town Maarmorilik once housed several hundred workers"
+   ],
+   "sources": [
+    {
+     "title": "Mining Technology: Amaroq confirms high-grade critical minerals at Black Angel (Nov 2025)",
+     "url": "https://www.mining-technology.com/news/amaroq-high-grade-critical-minerals/"
+    },
+    {
+     "title": "GEUS: The Black Angel (Thomassen 2003)",
+     "url": "https://data.geus.dk/pure-pdf/2003_Thomassen_The_Black_Angel.pdf"
+    }
+   ]
+  },
+  {
+   "id": "disko",
+   "name": "Disko–Nuussuaq Nickel-Copper-PGE Project",
+   "status": "advanced",
+   "lat": 70.091,
+   "lon": -54.501,
+   "geusId": 1265,
+   "region": "Central West Greenland, Disko Island and Nuussuaq",
+   "commodities": [
+    "Nickel",
+    "Copper",
+    "Cobalt",
+    "Platinum group metals",
+    "Native iron"
+   ],
+   "group": "base",
+   "operator": "80 Mile plc (JV partner USFM Corporation)",
+   "licence": "Exploration licence (about 3,015 km²)",
+   "periods": [],
+   "summary": "Flood basalts on Disko and Nuussuaq swallowed carbon-rich sediments, producing rare native (metallic) iron and nickel-copper sulphides, a setting often compared with Norilsk in Siberia. KoBold Metals partnered on the project from 2021; in 2026 80 Mile began drilling holes up to 1,000 m deep with a new US joint-venture partner.",
+   "facts": [
+    "One of only a few places on Earth where native terrestrial iron occurs",
+    "JV partner committing up to US$30 million for drilling"
+   ],
+   "sources": [
+    {
+     "title": "Kalkine: 80 Mile initiates drilling at Disko-Nuussuaq (Jul 2026)",
+     "url": "https://kalkinemedia.com/uk/news/announcements/80-mile-plc-initiates-drilling-at-greenlands-disko-nuussuaq-nickel-copper-project"
+    }
+   ]
+  },
+  {
+   "id": "kangerluarsuk",
+   "name": "Kangerluarsuk Zinc-Lead-Silver Project",
+   "status": "advanced",
+   "lat": 71.326,
+   "lon": -51.429,
+   "geusId": 123950,
+   "region": "Central West Greenland, near Black Angel",
+   "commodities": [
+    "Zinc",
+    "Lead",
+    "Silver"
+   ],
+   "group": "base",
+   "operator": "Amaroq Ltd (from 80 Mile, 2025)",
+   "licence": "Exploration licence",
+   "periods": [],
+   "summary": "Zinc-lead-silver showings in the same carbonate belt that hosts the Black Angel deposit, folded into Amaroq's West Greenland Hub.",
+   "facts": [
+    "Divestment agreement from 80 Mile to Amaroq signed in June 2025"
+   ],
+   "sources": [
+    {
+     "title": "S&P Global (Jan 2026)",
+     "url": "https://www.spglobal.com/energy/en/news-research/latest-news/metals/012126-extreme-climate-limits-extractive-projects-in-greenland-to-a-handful"
+    }
+   ]
+  },
+  {
+   "id": "isua",
+   "name": "Isua Iron Ore Deposit",
+   "status": "dormant",
+   "lat": 65.208,
+   "lon": -49.755,
+   "geusId": 1657,
+   "region": "Southern West Greenland, ice margin north-east of Nuuk",
+   "commodities": [
+    "Iron"
+   ],
+   "group": "ferro",
+   "operator": "None (licence revoked 2021)",
+   "licence": "Exploitation licence revoked November 2021",
+   "periods": [],
+   "summary": "A billion-tonne banded iron formation in the 3.8-billion-year-old Isua greenstone belt, which also holds some of the oldest evidence of life on Earth. London Mining won an exploitation licence in 2013, Hong Kong-based General Nice took over in 2015, and Greenland revoked the licence in 2021 after no work was done.",
+   "facts": [
+    "JORC resource: 1,107 Mt at 32.3% Fe (2011)",
+    "Isua's rocks are among the oldest on Earth, about 3.7–3.8 billion years old"
+   ],
+   "sources": [
+    {
+     "title": "Mining.com: Greenland strips Chinese firm of iron ore licence (Nov 2021)",
+     "url": "https://www.mining.com/web/greenland-strips-chinese-mining-firm-of-licence-to-iron-ore-deposit/"
+    }
+   ]
+  },
+  {
+   "id": "motzfeldt",
+   "name": "Motzfeldt Niobium-Tantalum Deposit",
+   "status": "dormant",
+   "lat": 61.195,
+   "lon": -44.949,
+   "geusId": 1272,
+   "region": "South Greenland, Igaliku complex",
+   "commodities": [
+    "Niobium",
+    "Tantalum",
+    "Zirconium",
+    "Rare earth elements"
+   ],
+   "group": "critical",
+   "operator": "No active developer",
+   "licence": "",
+   "periods": [],
+   "summary": "A huge, low-grade tantalum-niobium-rare earth deposit in a Gardar-age syenite centre, one of several world-class alkaline intrusions that make South Greenland a rare-metal province.",
+   "facts": [
+    "JORC (2012) inferred resource: 340 Mt at 120 g/t Ta₂O₅ and 0.185% Nb₂O₅"
+   ],
+   "sources": [
+    {
+     "title": "GEUS mineral occurrence record",
+     "url": "https://data.geus.dk/greenlanddb/webresources/mineral-resources/geolfeatureid/1272"
+    }
+   ]
+  },
+  {
+   "id": "storo",
+   "name": "Storø Gold Deposit",
+   "status": "advanced",
+   "lat": 64.413,
+   "lon": -51.082,
+   "geusId": 1260,
+   "region": "Nuuk Fjord",
+   "commodities": [
+    "Gold"
+   ],
+   "group": "precious",
+   "operator": "",
+   "licence": "",
+   "periods": [],
+   "summary": "An orogenic gold deposit in Archaean rocks on Storø island, about 40 km from the capital Nuuk. It has been explored by several companies since the 1990s.",
+   "facts": [
+    "NI 43-101 inferred resource: 0.75 Mt at 3.4 g/t gold (2016)"
+   ],
+   "sources": [
+    {
+     "title": "GEUS mineral occurrence record",
+     "url": "https://data.geus.dk/greenlanddb/webresources/mineral-resources/geolfeatureid/1260"
+    }
+   ]
+  },
+  {
+   "id": "nanoq",
+   "name": "Nanoq Gold Project",
+   "status": "advanced",
+   "lat": 61.094,
+   "lon": -43.177,
+   "geusId": 1464,
+   "region": "South-East Greenland",
+   "commodities": [
+    "Gold",
+    "Copper"
+   ],
+   "group": "precious",
+   "operator": "Amaroq Ltd",
+   "licence": "Exploration licence",
+   "periods": [],
+   "summary": "A high-grade gold prospect on the remote south-east coast and one of Amaroq's priority exploration targets in the Ketilidian gold belt.",
+   "facts": [
+    "Drilling in 2025 confirmed significant gold-copper mineralisation"
+   ],
+   "sources": [
+    {
+     "title": "Barchart: Nanoq drilling results",
+     "url": "https://www.barchart.com/story/news/36543189/nanoq-drilling-results-confirm-significant-gold-copper-mineralisation"
+    }
+   ]
+  },
+  {
+   "id": "ivittuut",
+   "name": "Ivittuut Cryolite Mine",
+   "local": "Ivigtut (Danish)",
+   "status": "historic",
+   "lat": 61.206,
+   "lon": -48.175,
+   "geusId": 116453,
+   "region": "South-West Greenland, Arsuk Fjord",
+   "commodities": [
+    "Cryolite",
+    "Fluorite",
+    "Siderite"
+   ],
+   "group": "industrial",
+   "operator": "Kryolitselskabet Øresund A/S (historic)",
+   "licence": "",
+   "periods": [
+    [
+     1854,
+     1987
+    ]
+   ],
+   "summary": "The only significant cryolite deposit ever found on Earth. Cryolite melts aluminium ore at a far lower temperature, so Ivittuut was vital to the aluminium industry. During World War II the United States protected the mine because its cryolite fed Allied aircraft production. Mining ran from 1854 to 1987, by which time the ore was exhausted.",
+   "facts": [
+    "About 3.8 Mt of ore at 58% cryolite was mined from a pit about 270 m across",
+    "Unique cryolite-family minerals such as thomsenolite and pachnolite were first described here",
+    "Cryolite was first described scientifically in 1799 from Ivittuut specimens"
+   ],
+   "sources": [
+    {
+     "title": "GEUS mineral occurrence record",
+     "url": "https://data.geus.dk/greenlanddb/webresources/mineral-resources/geolfeatureid/116453"
+    }
+   ]
+  },
+  {
+   "id": "qullissat",
+   "name": "Qullissat Coal Mine",
+   "status": "historic",
+   "lat": 70.075,
+   "lon": -52.998,
+   "geusId": 2614,
+   "region": "Disko Island",
+   "commodities": [
+    "Coal"
+   ],
+   "group": "energy",
+   "operator": "Danish state (historic)",
+   "licence": "",
+   "periods": [
+    [
+     1924,
+     1972
+    ]
+   ],
+   "summary": "Greenland's largest coal mine, which supplied heat and power to West Greenland towns. At its peak Qullissat was one of Greenland's bigger towns, with well over 1,000 residents. When the Danish state closed the mine in 1972, the entire population was relocated and the town abandoned, an event still remembered in Greenlandic culture.",
+   "facts": [
+    "Cretaceous to Palaeocene coal seams of the Disko–Nuussuaq basin"
+   ],
+   "sources": [
+    {
+     "title": "GEUS mineral occurrence record",
+     "url": "https://data.geus.dk/greenlanddb/webresources/mineral-resources/geolfeatureid/2614"
+    }
+   ]
+  },
+  {
+   "id": "blyklippen",
+   "name": "Blyklippen Lead-Zinc Mine (Mestersvig)",
+   "status": "historic",
+   "lat": 72.19,
+   "lon": -24.123,
+   "geusId": 1281,
+   "region": "Central East Greenland, Mestersvig",
+   "commodities": [
+    "Lead",
+    "Zinc"
+   ],
+   "group": "base",
+   "operator": "Nordisk Mineselskab A/S (historic)",
+   "licence": "",
+   "periods": [
+    [
+     1956,
+     1962
+    ]
+   ],
+   "summary": "A lead-zinc vein mine in remote East Greenland; its airstrip at Mestersvig is still used today. About 545,000 t of ore were mined before the deposit was exhausted.",
+   "facts": [
+    "Ore grade: about 9.3% lead and 8.6% zinc"
+   ],
+   "sources": [
+    {
+     "title": "GEUS mineral occurrence record",
+     "url": "https://data.geus.dk/greenlanddb/webresources/mineral-resources/geolfeatureid/1281"
+    }
+   ]
+  },
+  {
+   "id": "josva",
+   "name": "Josva Copper Mine",
+   "status": "historic",
+   "lat": 60.878,
+   "lon": -48.115,
+   "geusId": 1471,
+   "region": "South Greenland, Kobberminebugt",
+   "commodities": [
+    "Copper",
+    "Gold"
+   ],
+   "group": "base",
+   "operator": "Historic Danish mining companies",
+   "licence": "",
+   "periods": [
+    [
+     1904,
+     1915
+    ],
+    [
+     1953,
+     1955
+    ]
+   ],
+   "summary": "A small, rich copper mine in 'Copper Mine Bay', worked before World War I and briefly reopened in the 1950s.",
+   "facts": [
+    "Historic estimate (1923): 2,500 t at 3.5% copper"
+   ],
+   "sources": [
+    {
+     "title": "GEUS mineral occurrence record",
+     "url": "https://data.geus.dk/greenlanddb/webresources/mineral-resources/geolfeatureid/1471"
+    }
+   ]
+  },
+  {
+   "id": "frederik7",
+   "name": "Frederik VII's Copper Mine",
+   "status": "historic",
+   "lat": 60.717,
+   "lon": -45.922,
+   "geusId": null,
+   "region": "South Greenland, near Qaqortoq",
+   "commodities": [
+    "Copper",
+    "Silver"
+   ],
+   "group": "base",
+   "operator": "",
+   "licence": "",
+   "periods": [
+    [
+     1851,
+     1851
+    ],
+    [
+     1903,
+     1912
+    ]
+   ],
+   "summary": "One of Greenland's earliest mining ventures, named after the Danish king. A small amount of copper ore was shipped in 1851, with more attempts in the early 1900s.",
+   "facts": [
+    "18 t of ore recorded in 1851"
+   ],
+   "sources": [
+    {
+     "title": "GEUS Greenland mineral occurrence map",
+     "url": "https://data.geus.dk/"
+    }
+   ]
+  },
+  {
+   "id": "maarmorilik-marble",
+   "name": "Maarmorilik Marble Quarry",
+   "status": "historic",
+   "lat": 70.957,
+   "lon": -51.905,
+   "geusId": 100027,
+   "region": "Central West Greenland, Uummannaq district",
+   "commodities": [
+    "Marble"
+   ],
+   "group": "industrial",
+   "operator": "",
+   "licence": "",
+   "periods": [
+    [
+     1936,
+     1942
+    ]
+   ],
+   "summary": "Marble quarrying began here in 1936 and lasted only about six years, yet the stone became a showpiece used in landmark public buildings in Copenhagen. The settlement later became the base for the Black Angel mine.",
+   "facts": [
+    "Maarmorilik means 'place of marble'"
+   ],
+   "sources": [
+    {
+     "title": "GEUS mineral occurrence record",
+     "url": "https://data.geus.dk/greenlanddb/webresources/mineral-resources/geolfeatureid/100027"
+    }
+   ]
+  },
+  {
+   "id": "akuliaruseq",
+   "name": "Akuliaruseq Graphite Mine",
+   "status": "historic",
+   "lat": 67.647,
+   "lon": -53.562,
+   "geusId": 1188,
+   "region": "West Greenland, Sisimiut area",
+   "commodities": [
+    "Graphite"
+   ],
+   "group": "industrial",
+   "operator": "",
+   "licence": "",
+   "periods": [
+    [
+     1912,
+     1916
+    ]
+   ],
+   "summary": "A small early-20th-century graphite mine. A modern (2017) estimate suggests about 12.6 Mt of graphite-bearing rock remains.",
+   "facts": [
+    "About 50 t produced 1912–1916"
+   ],
+   "sources": [
+    {
+     "title": "GEUS mineral occurrence record",
+     "url": "https://data.geus.dk/greenlanddb/webresources/mineral-resources/geolfeatureid/1188"
+    }
+   ]
+  },
+  {
+   "id": "seqi",
+   "name": "Seqi Olivine Mine",
+   "status": "historic",
+   "lat": 64.988,
+   "lon": -51.552,
+   "geusId": 1253,
+   "region": "Southern West Greenland, Fiskefjord north of Nuuk",
+   "commodities": [
+    "Olivine"
+   ],
+   "group": "industrial",
+   "operator": "Minelco (historic)",
+   "licence": "",
+   "periods": [
+    [
+     2005,
+     2010
+    ]
+   ],
+   "summary": "An open-pit mine in a body of almost pure olivine (dunite), used as a slag conditioner in steelmaking. It operated from 2005 to 2010.",
+   "facts": [
+    "Historic reserve estimate: about 100 Mt of olivine"
+   ],
+   "sources": [
+    {
+     "title": "GEUS mineral occurrence record",
+     "url": "https://data.geus.dk/greenlanddb/webresources/mineral-resources/geolfeatureid/1253"
+    }
+   ]
+  },
+  {
+   "id": "qaarsut",
+   "name": "Qaarsut Coal and Graphite Workings",
+   "status": "historic",
+   "lat": 70.748,
+   "lon": -52.765,
+   "geusId": 2569,
+   "region": "Nuussuaq Peninsula",
+   "commodities": [
+    "Coal",
+    "Graphite"
+   ],
+   "group": "energy",
+   "operator": "",
+   "licence": "",
+   "periods": [],
+   "summary": "Small-scale local coal workings on the Nuussuaq peninsula, part of the long tradition of using Disko–Nuussuaq coal for heating.",
+   "facts": [],
+   "sources": [
+    {
+     "title": "GEUS mineral occurrence record",
+     "url": "https://data.geus.dk/greenlanddb/webresources/mineral-resources/geolfeatureid/2569"
+    }
+   ]
+  },
+  {
+   "id": "cape-york",
+   "name": "Cape York Meteorite (Savissivik)",
+   "local": "Savissivik (“the place of iron”)",
+   "status": "historic",
+   "lat": 76.02,
+   "lon": -65.08,
+   "geusId": null,
+   "approx": true,
+   "region": "North-West Greenland, Melville Bay",
+   "commodities": [
+    "Meteoritic iron"
+   ],
+   "group": "ferro",
+   "operator": "",
+   "licence": "",
+   "periods": [],
+   "summary": "For centuries the Inughuit of north-west Greenland chipped iron from giant meteorite fragments here to make knife blades and harpoon tips, one of the only Arctic sources of metal. In 1897 Robert Peary shipped the largest piece, the 31-tonne 'Ahnighito', to New York, where it is still on display. The 20-tonne Agpalilik fragment, found in 1963, is now in Copenhagen.",
+   "facts": [
+    "The meteorite fell thousands of years ago and is one of the largest known iron meteorites"
+   ],
+   "sources": [
+    {
+     "title": "American Museum of Natural History: Ahnighito",
+     "url": "https://www.amnh.org/exhibitions/permanent-exhibitions/earth-and-planetary-sciences-halls/arthur-ross-hall-of-meteorites/meteorites/ahnighito"
+    }
+   ]
+  },
+  {
+   "id": "uiffaq",
+   "name": "Uiffaq Native Iron (Disko)",
+   "local": "Ovifak",
+   "status": "historic",
+   "lat": 69.362,
+   "lon": -54.202,
+   "geusId": 2357,
+   "region": "Disko Island",
+   "commodities": [
+    "Native iron"
+   ],
+   "group": "ferro",
+   "operator": "",
+   "licence": "",
+   "periods": [],
+   "summary": "In 1870 the explorer A.E. Nordenskiöld found huge iron boulders on the shore here and took them to be meteorites. They turned out to be native terrestrial iron, formed when basalt magma reduced carbon-rich sediments. It is one of the very few places on Earth where metallic iron forms naturally.",
+   "facts": [],
+   "sources": [
+    {
+     "title": "GEUS mineral occurrence record",
+     "url": "https://data.geus.dk/greenlanddb/webresources/mineral-resources/geolfeatureid/2357"
+    }
+   ]
+  },
+  {
+   "id": "norse",
+   "name": "Norse Eastern Settlement (Brattahlíð)",
+   "status": "historic",
+   "lat": 61.155,
+   "lon": -45.515,
+   "geusId": null,
+   "approx": true,
+   "region": "South Greenland, Qassiarsuk",
+   "commodities": [
+    "Bog iron",
+    "Soapstone"
+   ],
+   "group": "industrial",
+   "operator": "",
+   "licence": "",
+   "periods": [
+    [
+     985,
+     1450
+    ]
+   ],
+   "summary": "Erik the Red's farm, founded around 985. The Norse Greenlanders smelted small amounts of bog iron and carved local soapstone into cooking pots and lamps, Greenland's earliest European 'mining'. The settlements were abandoned in the 1400s. The area is now part of the Kujataa UNESCO World Heritage Site.",
+   "facts": [
+    "Kujataa was inscribed as a UNESCO World Heritage Site in 2017"
+   ],
+   "sources": [
+    {
+     "title": "UNESCO: Kujataa Greenland",
+     "url": "https://whc.unesco.org/en/list/1536/"
+    }
+   ]
+  }
+ ]
+}

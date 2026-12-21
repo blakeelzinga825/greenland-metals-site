@@ -1,0 +1,73 @@
+# Greenland Metals — Mineral Atlas, News Desk & History Guide
+
+A complete, static website for **greenlandmetals.com** with three pages:
+
+| Page | File | What it does |
+|---|---|---|
+| **Mineral Map** | `index.html` | Interactive map of Greenland with all 1,276 official GEUS mineral occurrences (metals, minerals, gemstones, energy minerals, industrial rocks), 31 featured mines and projects (operating, licensed, advanced, suspended, historic), every current mining/exploration licence, GEUS mineral-potential zones, towns, search, filters, statistics, a "time travel" slider (1850–2030) and guided tours. |
+| **In the News** | `news.html` | Auto-updating headline desk: topics (rare earths, critical minerals, gold & gems, uranium, geopolitics, licences, companies, environment), search, project tags that link to the map, coverage chart. |
+| **History & Guide** | `history.html` | 4,500-year mining timeline, a 16-mineral guide, a geology primer, how licensing works, FAQ. |
+
+No build step, no database, no server-side code. It runs on any static web host.
+
+---
+
+## 1. Put it online (recommended: GitHub Pages, free)
+
+GitHub Pages hosts the site for free **and** runs the included robot that refreshes the news every 3 hours and the GEUS map data weekly.
+
+1. Create a free account at github.com and a new **public** repository, e.g. `greenlandmetals-site`.
+2. Upload everything in this folder (including the hidden `.github` folder, `.nojekyll` and `CNAME`).
+   *Easiest:* on the repository page click **Add file → Upload files** and drag the folder contents in.
+3. In the repository go to **Settings → Pages**: Source = *Deploy from a branch*, Branch = `main`, folder `/ (root)`. Save.
+4. In **Settings → Actions → General → Workflow permissions**, choose **Read and write permissions** (lets the robot save new headlines).
+5. Go to the **Actions** tab, open *Update news and map data* and click **Run workflow** once to fill the news archive.
+6. Point your domain at it (GoDaddy, since greenlandmetals.com is currently a GoDaddy parked page):
+   - GoDaddy → My Products → greenlandmetals.com → **DNS**.
+   - Remove the existing "Parked" `A` record(s) for `@`.
+   - Add four `A` records for `@`: `185.199.108.153`, `185.199.109.153`, `185.199.110.153`, `185.199.111.153`.
+   - Add a `CNAME` record: name `www`, value `<your-github-username>.github.io`.
+   - Back in GitHub **Settings → Pages**, enter `greenlandmetals.com` as the custom domain and tick **Enforce HTTPS** once it becomes available (can take up to an hour).
+
+### Alternatives
+* **Netlify / Cloudflare Pages:** drag-and-drop the folder. The site works immediately; for automatic news updates connect it to the GitHub repo above (the Action commits fresh data and the host redeploys).
+* **GoDaddy hosting / cPanel / any web host:** upload the files to `public_html`. To keep headlines fresh, add a cron job: `cd /path/to/site && python3 scripts/update_news.py` every 3 hours (Python 3, no extra packages).
+* **Wix / Squarespace / Shopify:** host this site as above (e.g. on `map.greenlandmetals.com`) and link to it, or embed a page with an `<iframe src="https://map.greenlandmetals.com/">`.
+
+Even without any automation the news page still shows fresh stories: each visitor's browser checks the GDELT news index for the past week's headlines when the page opens.
+
+---
+
+## 2. Updating content
+
+| What | Where |
+|---|---|
+| Featured mines/projects (text, status, facts, sources) | `data/projects.json` |
+| Timeline events | `data/timeline.json` |
+| Mineral guide cards | `data/minerals-guide.json` |
+| Guided map tours | `data/tours.json` |
+| Hand-picked "key story" headlines (always kept) | `data/news-seed.json` |
+| News search terms and RSS feeds | top of `scripts/update_news.py` (`GDELT_QUERIES`, `FEEDS`) |
+
+Project `status` values: `operating`, `development`, `advanced`, `dormant`, `historic`. A project's `geusId` links it to the official GEUS record so the geology and resource tables appear in its panel.
+
+Refresh official data manually any time:
+
+```bash
+python3 scripts/build_geus_data.py     # GEUS occurrences, licences, zones, towns
+python3 scripts/update_news.py         # headlines
+```
+
+To preview locally: `python3 -m http.server 8000` in this folder, then open http://localhost:8000 (opening the HTML file directly won't load the data).
+
+---
+
+## 3. Data sources & credits
+
+* **Mineral occurrences, mineral-potential tracts, licences, towns:** Geological Survey of Denmark and Greenland (GEUS), Greenland Mineral Resources Portal / Greenland Mineral Occurrence Map (GMOM), and the Government of Greenland licence register, via `data.geus.dk`. Keep the attribution on the map page.
+* **Project information:** company announcements and news reports, cited on each project.
+* **Headlines:** the GDELT Project DOC 2.0 API and publisher RSS feeds. Only titles and links are shown; every story links to its publisher.
+* **Map tiles:** Esri World Imagery / Topographic / Ocean basemaps and CARTO Dark (© OpenStreetMap contributors). Esri basemaps require attribution and are subject to Esri's terms of use; for a commercial or high-traffic site, consider an Esri developer account, MapTiler or Stadia Maps (change the URLs at the top of `assets/js/map.js`).
+* **Libraries & fonts (bundled):** Leaflet 1.9.4 (BSD-2), Inter and Fraunces (SIL Open Font License).
+
+The site is educational and not investment advice. Project statuses were current as of December 2026; review `data/projects.json` periodically.
