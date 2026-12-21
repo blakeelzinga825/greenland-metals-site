@@ -61,6 +61,8 @@
   };
   map.createPane("labelsPane").style.zIndex = 420;
   map.getPane("labelsPane").style.pointerEvents = "none";
+  map.createPane("icePane").style.zIndex = 360;
+  map.createPane("provincePane").style.zIndex = 370;
   map.createPane("tractPane").style.zIndex = 380;
   map.createPane("licencePane").style.zIndex = 390;
   map.createPane("occPane").style.zIndex = 450;
@@ -308,6 +310,91 @@
       }
     });
   }
+
+  /* ---------------- geology: provinces + ice (loaded the first time either is switched on) ---------------- */
+  const GEO_CREDIT = 'Geology: <a href="https://www.geus.dk">GEUS</a>';
+  const ICE_COLOR = "#a9dcff", ICEFREE_COLOR = "#f2b84b";
+  let geology = null, geologyPromise = null;
+  function loadGeology() {
+    if (!geologyPromise) geologyPromise = Promise.all([getJSON(DATA + "geology.geojson"), getJSON(DATA + "geology-guide.json")])
+      .then(([gj, guide]) => (geology = buildGeology(gj, guide)))
+      .catch(err => { geologyPromise = null; throw err; });
+    return geologyPromise;
+  }
+  // Keep popups clear of the buttons along the top of the map (two rows on small screens).
+  const geoPopup = () => ({ maxWidth: 300, className: "geo-popup", autoPanPaddingTopLeft: [12, window.innerWidth < 900 ? 104 : 60], autoPanPaddingBottomRight: [12, 12] });
+  function provincePopup(p, guide) {
+    const projects = p.projects.map(id => state.projectById.get(id)).filter(Boolean);
+    return `<h4>${esc(p.name)}</h4><div class="gp-age">${esc(p.age)}</div><p>${esc(p.text)}</p>
+      ${projects.length ? `<div class="gp-projects">${projects.map(x => `<button type="button" class="chip" data-geo-project="${esc(x.id)}">${esc(shortName(x.name))}</button>`).join("")}</div>` : ""}
+      <p class="gp-note">${esc(guide.note)} Source: ${guide.sources.map(s => `<a href="${esc(safeUrl(s.url))}" target="_blank" rel="noopener">${esc(s.title)}</a>`).join(", ")}</p>`;
+  }
+  function buildGeology(gj, guide) {
+    const info = new Map(guide.provinces.map(p => [p.id, p]));
+    const isIce = f => f.properties.id === "ice";
+    const provStyle = f => { const c = info.get(f.properties.id).color; return { color: c, weight: 1, opacity: 0.9, fillColor: c, fillOpacity: 0.5 }; };
+    // With both layers on, the province colours already mark the ice-free land.
+    const iceStyle = f => {
+      const c = isIce(f) ? ICE_COLOR : ICEFREE_COLOR, hide = !isIce(f) && map.hasLayer(provinces);
+      return { color: c, weight: 0.6, opacity: hide ? 0 : 0.6, fillColor: c, fillOpacity: hide ? 0 : isIce(f) ? 0.4 : 0.55 };
+    };
+    const provinces = L.geoJSON(gj, {
+      pane: "provincePane", attribution: GEO_CREDIT, filter: f => !isIce(f) && info.has(f.properties.id), style: provStyle,
+      onEachFeature: (f, layer) => {
+        layer.bindPopup(() => provincePopup(info.get(f.properties.id), guide), geoPopup());
+        layer.on("mouseover", () => layer.setStyle({ weight: 2, fillOpacity: 0.68 }));
+        layer.on("mouseout", () => layer.setStyle(provStyle(f)));
+      }
+    });
+    const ice = L.geoJSON(gj, {
+      pane: "icePane", attribution: 'Ice: Natural Earth, <a href="https://www.geus.dk">GEUS</a>',
+      style: iceStyle,
+      onEachFeature: (f, layer) => {
+        const t = isIce(f) ? guide.ice : guide.icefree;
+        layer.bindPopup(`<h4>${esc(t.name)}</h4><p>${esc(t.text)}</p>`, geoPopup());
+      }
+    });
+    provinces.on("add remove", () => ice.setStyle(iceStyle));
+    return { guide, provinces, ice };
+  }
+  // The layers arrive after a short download, so check the box is still ticked before showing them.
+  function toggleGeology(key, on) {
+    const d = LAYER_DEFS.find(x => x.key === key);
+    if (!on) { if (geology) map.removeLayer(geology[key]); renderGeologyKey(d, false); return; }
+    d.note.textContent = "Loading…";
+    loadGeology().then(g => {
+      d.note.textContent = d.desc;
+      if (!d.cb.checked) return;
+      g[key].addTo(map);
+      renderGeologyKey(d, true); renderLegend();
+    }).catch(err => {
+      console.error(err);
+      d.cb.checked = false; d.on = false; renderLegend();
+      d.note.textContent = "Could not load. Tick to try again.";
+    });
+  }
+  function renderGeologyKey(d, on) {
+    if (d.key !== "provinces") return;
+    if (!d.keyEl) {
+      d.keyEl = document.createElement("div"); d.keyEl.className = "geo-key";
+      d.cb.closest(".layer-row").after(d.keyEl);
+      d.keyEl.addEventListener("click", e => { const b = e.target.closest("[data-prov]"); if (b) showProvince(b.dataset.prov); });
+    }
+    d.keyEl.hidden = !on;
+    if (on) d.keyEl.innerHTML = geology.guide.provinces.map(p => `<button type="button" data-prov="${esc(p.id)}"><span class="lsw" style="background:${p.color}"></span>${esc(p.name)}</button>`).join("");
+  }
+  function showProvince(id) {
+    const p = geology.guide.provinces.find(x => x.id === id);
+    if (window.innerWidth < 900 && !sidebar.classList.contains("collapsed")) sbt.click();
+    closeDrawer(); map.closePopup();
+    map.setView([p.view[0], p.view[1]], p.view[2], { animate: false });
+    L.popup(geoPopup()).setLatLng([p.view[0], p.view[1]]).setContent(provincePopup(p, geology.guide)).openOn(map);
+  }
+  map.getContainer().addEventListener("click", e => {
+    const b = e.target.closest("[data-geo-project]"); if (!b) return;
+    map.closePopup(); select({ type: "project", id: b.dataset.geoProject }, true);
+  });
+
   const townLayer = L.layerGroup();
   function buildTowns(gj) {
     gj.features.forEach(f => {
@@ -337,6 +424,8 @@
     { key: "small-scale", label: LIC_STYLE["small-scale"].label, desc: LIC_STYLE["small-scale"].desc, sw: "#ff7eb6", on: false },
     { key: "application", label: LIC_STYLE.application.label, desc: LIC_STYLE.application.desc, sw: "rgba(255,255,255,.6)", on: false },
     { key: "tracts", label: "Mineral potential zones", desc: "GEUS assessment of undiscovered deposits", sw: "repeating-linear-gradient(45deg,#9887ef 0 3px,transparent 3px 6px)", on: false, add: () => tractLayer && tractLayer.addTo(map), remove: () => tractLayer && map.removeLayer(tractLayer) },
+    { key: "provinces", label: "Geological provinces", desc: "The big rock regions and how they formed", sw: "linear-gradient(90deg,#e58f8f 0 25%,#f0c74f 0 50%,#4fc7b5 0 75%,#a88be0 0)", on: false, add: () => toggleGeology("provinces", true), remove: () => toggleGeology("provinces", false) },
+    { key: "ice", label: "Ice cover & ice-free land", desc: "Where rock is exposed and where ice hides it", sw: `linear-gradient(90deg,${ICE_COLOR} 0 50%,${ICEFREE_COLOR} 0)`, on: false, add: () => toggleGeology("ice", true), remove: () => toggleGeology("ice", false) },
     { key: "towns", label: "Towns & settlements", desc: "", sw: "#ffffff", on: true, add: () => { townLayer.addTo(map); updateTownVisibility(); }, remove: () => map.removeLayer(townLayer) }
   ];
   function buildLayerList() {
@@ -348,7 +437,7 @@
       row.innerHTML = `<input type="checkbox" ${d.on ? "checked" : ""}><span class="lsw" style="background:${d.sw}"></span><span>${esc(d.label)}${d.desc ? `<span class="ld">${esc(d.desc)}</span>` : ""}</span>`;
       const cb = row.querySelector("input");
       cb.addEventListener("change", () => { cb.checked ? d.add() : d.remove(); d.on = cb.checked; renderLegend(); });
-      d.cb = cb;
+      d.cb = cb; d.note = row.querySelector(".ld");
       wrap.appendChild(row);
       if (d.on) d.add();
     });
@@ -462,6 +551,8 @@
   function renderLegend() {
     const el = document.getElementById("legend");
     const min = el.classList.contains("min");
+    const iceOn = geology && LAYER_DEFS.some(d => d.key === "ice" && d.on);
+    const swatch = (color, label) => `<div class="lg-item"><span class="lg-sw" style="background:${color}"></span>${esc(label)}</div>`;
     const licOn = LAYER_DEFS.filter(d => LIC_STYLE[d.key] && d.on);
     el.innerHTML = `<div class="lg-title"><span>Legend</span><button class="linkbtn" id="lg-toggle">${min ? "Show" : "Hide"}</button></div>
       <div class="lg-body">
@@ -469,6 +560,7 @@
         <div class="lg-sec lg-grid">${Object.entries(STATUS).map(([k, s]) => `<div class="lg-item"><span class="pin-sw" style="background:${s.color}"></span>${esc(s.label.split(" /")[0].replace(" & heritage", ""))}</div>`).join("")}</div>
         <div class="lg-sec tiny muted">Bigger symbols = more significant sites. White ring = operating mine, dashed ring = historic mine.</div>
         ${licOn.length ? `<div class="lg-sec lg-grid">${licOn.map(d => `<div class="lg-item"><span style="width:14px;height:10px;border:1.5px solid ${LIC_STYLE[d.key].color};background:${LIC_STYLE[d.key].fillColor}33;border-radius:2px"></span>${esc(d.label.replace(" licences", "").replace("Pending ", ""))}</div>`).join("")}</div>` : ""}
+        ${iceOn ? `<div class="lg-sec lg-grid">${swatch(ICE_COLOR, "Ice")}${map.hasLayer(geology.provinces) ? "" : swatch(ICEFREE_COLOR, "Ice-free land")}</div>` : ""}
       </div>`;
     el.querySelector("#lg-toggle").addEventListener("click", () => { el.classList.toggle("min"); renderLegend(); });
   }

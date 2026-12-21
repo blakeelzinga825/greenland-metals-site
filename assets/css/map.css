@@ -75,6 +75,11 @@ body.map-page { height: 100vh; height: 100dvh; overflow: hidden; }
 .layer-row input { accent-color: var(--accent); width: 15px; height: 15px; }
 .layer-row .lsw { width: 18px; height: 12px; border-radius: 3px; flex: none; }
 .layer-row .ld { font-size: 11.5px; color: var(--muted); display: block; }
+.geo-key { display: grid; gap: 1px; margin: 0 0 6px 31px; }
+.geo-key[hidden] { display: none; }
+.geo-key button { display: flex; align-items: center; gap: 9px; width: 100%; padding: 5px 6px; border: 0; border-radius: 7px; background: none; color: var(--text-2); font-size: 12.5px; text-align: left; cursor: pointer; }
+.geo-key button:hover { background: rgba(255,255,255,0.06); color: var(--text); }
+.geo-key .lsw { width: 12px; height: 12px; border-radius: 3px; flex: none; }
 
 /* projects tab */
 .status-filters { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 12px; }
@@ -153,6 +158,7 @@ body.map-page { height: 100vh; height: 100dvh; overflow: hidden; }
 .legend .lg-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 4px 10px; }
 .legend .lg-item { display: flex; align-items: center; gap: 6px; color: var(--text-2); white-space: nowrap; }
 .legend .lg-sec { margin-top: 8px; padding-top: 7px; border-top: 1px solid var(--line); }
+.legend .lg-sw { width: 14px; height: 10px; border-radius: 2px; flex: none; }
 .legend.min .lg-body { display: none; }
 .legend .pin-sw { width: 12px; height: 12px; border-radius: 50% 50% 50% 0; transform: rotate(-45deg); border: 1.5px solid #fff; }
 
@@ -232,6 +238,12 @@ body.map-page { height: 100vh; height: 100dvh; overflow: hidden; }
 .leaflet-popup-content dl { display: grid; grid-template-columns: auto 1fr; gap: 3px 10px; margin: 0; }
 .leaflet-popup-content dt { color: var(--muted); }
 .leaflet-popup-content dd { margin: 0; }
+.geo-popup p { margin: 0; color: var(--text-2); }
+.geo-popup .gp-age { margin: -2px 0 7px; color: var(--gold); font-size: 12px; font-weight: 550; }
+.geo-popup .gp-projects { display: flex; flex-wrap: wrap; gap: 5px; margin-top: 10px; }
+.geo-popup .gp-projects .chip { padding: 3px 9px; font-size: 12px; }
+.geo-popup a:not(.leaflet-popup-close-button) { color: var(--accent); }
+.geo-popup .gp-note { margin-top: 10px; color: var(--muted); font-size: 11px; }
 .leaflet-container a.leaflet-popup-close-button { color: var(--muted); }
 
 /* ---------- Drawer ---------- */

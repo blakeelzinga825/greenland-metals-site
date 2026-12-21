@@ -46,6 +46,7 @@ Even without any automation the news page still shows fresh stories: each visito
 | Timeline events | `data/timeline.json` |
 | Mineral guide cards | `data/minerals-guide.json` |
 | Guided map tours | `data/tours.json` |
+| Geological province and ice popups (text, colours, linked projects) | `data/geology-guide.json` |
 | Hand-picked "key story" headlines (always kept) | `data/news-seed.json` |
 | News search terms and RSS feeds | top of `scripts/update_news.py` (`GDELT_QUERIES`, `FEEDS`) |
 
@@ -58,6 +59,8 @@ python3 scripts/build_geus_data.py     # GEUS occurrences, licences, zones, town
 python3 scripts/update_news.py         # headlines
 ```
 
+The geology layers (`data/geology.geojson`) do not change over time. Rebuild them only to change the borders, with `scripts/build_geology_layers.py` (the extra Python packages are listed at the top of the file).
+
 To preview locally: `python3 -m http.server 8000` in this folder, then open http://localhost:8000 (opening the HTML file directly won't load the data).
 
 ---
@@ -65,6 +68,7 @@ To preview locally: `python3 -m http.server 8000` in this folder, then open http
 ## 3. Data sources & credits
 
 * **Mineral occurrences, mineral-potential tracts, licences, towns:** Geological Survey of Denmark and Greenland (GEUS), Greenland Mineral Resources Portal / Greenland Mineral Occurrence Map (GMOM), and the Government of Greenland licence register, via `data.geus.dk`. Keep the attribution on the map page.
+* **Geological provinces:** simplified from the GEUS geological map of Greenland 1:500,000 (Kokfelt et al. 2013), with basement borders following Henriksen et al. 2009, GEUS Bulletin 18. **Ice cover:** Natural Earth 1:10m (public domain), adjusted where GEUS maps exposed rock.
 * **Project information:** company announcements and news reports, cited on each project.
 * **Headlines:** the GDELT Project DOC 2.0 API and publisher RSS feeds. Only titles and links are shown; every story links to its publisher.
 * **Map tiles:** Esri World Imagery / Topographic / Ocean basemaps and CARTO Dark (© OpenStreetMap contributors). Esri basemaps require attribution and are subject to Esri's terms of use; for a commercial or high-traffic site, consider an Esri developer account, MapTiler or Stadia Maps (change the URLs at the top of `assets/js/map.js`).

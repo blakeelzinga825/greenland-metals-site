@@ -1,0 +1,57 @@
+{
+  "provinces": [
+    { "id": "craton", "name": "North Atlantic Craton", "color": "#e58f8f", "view": [64.2, -50.5, 5.5],
+      "age": "About 3.8 to 2.6 billion years old",
+      "text": "The ancient core of Greenland. These grey gneisses formed deep in the early Earth's crust and have been stable ever since. The Isua area holds some of the oldest known rocks on the planet, including the iron-rich layers of the Isua deposit. Rubies, olivine, anorthosite and gold also occur here.",
+      "projects": ["isua", "storo", "aappaluttoq", "gam-anorthosite", "seqi"] },
+    { "id": "nagssugtoqidian", "name": "Nagssugtoqidian Belt", "color": "#f0c74f", "view": [67.6, -52, 5.75],
+      "age": "Mountain building about 1.9 to 1.85 billion years ago",
+      "text": "The worn-down roots of a mountain range, made when two old blocks of crust collided. Heat and pressure reworked the older gneiss. The belt disappears under the ice sheet and comes out again on the east coast around Tasiilaq. Graphite is a typical find.",
+      "projects": ["akuliaruseq"] },
+    { "id": "rinkian", "name": "Rinkian Belt", "color": "#8cc152", "view": [71.8, -53, 5.5],
+      "age": "Seabed layers about 2.0 to 1.87 billion years old, then folded",
+      "text": "Thick layers of mud, sand and limestone were laid down on an ancient seabed, then folded and heated during the same era of mountain building as the belt to the south. The limestone, now marble, hosts the zinc and lead of the Black Angel mine.",
+      "projects": ["black-angel", "kangerluarsuk", "maarmorilik-marble"] },
+    { "id": "ketilidian", "name": "Ketilidian Belt", "color": "#62b0e8", "view": [60.7, -45.2, 6.5],
+      "age": "About 1.87 to 1.72 billion years old",
+      "text": "New crust that was added to the southern edge of the craton, much as the Andes are growing today. Huge granite bodies make up most of it. Hot fluids moving through cracks left quartz veins with gold, which is what the Nalunaq mine follows.",
+      "projects": ["nalunaq", "nanoq", "amitsoq", "josva", "frederik7"] },
+    { "id": "gardar", "name": "Gardar Rift", "color": "#e0559f", "view": [61.0, -46.3, 7],
+      "age": "About 1.3 to 1.1 billion years old",
+      "text": "The continent began to pull apart here but never split. Unusual magma, rich in sodium and rare elements, rose into the cracks and cooled slowly. That is why some of the world's largest rare earth deposits, Tanbreez and Kvanefjeld, sit side by side. The intrusions cut through older Ketilidian and craton rock, which is still found between them.",
+      "projects": ["tanbreez", "kvanefjeld", "motzfeldt", "ivittuut"] },
+    { "id": "thule", "name": "Thule and Inglefield Land", "color": "#c08a5a", "view": [77.6, -68, 5.25],
+      "age": "Basement older than 1.7 billion years; layers about 1.27 to 0.9 billion years old",
+      "text": "Very old gneiss lies underneath, covered in places by flat layers of sandstone and shale at least 6 km thick in total. Dark sheets of once-molten rock, called sills, cut through the layers. Waves have worn those sills down into the black, titanium-rich beach sands at Dundas.",
+      "projects": ["dundas"] },
+    { "id": "north", "name": "North Greenland Basins", "color": "#4fc7b5", "view": [81.6, -42, 4.75],
+      "age": "Mostly about 540 to 420 million years old, with sandstone over 1.4 billion years old in the east",
+      "text": "A deep sea and a shallow shelf once lay here, known as the Franklinian Basin. Limestone built up on the shelf while mud settled in deep water, where metal-rich hot springs on the seabed formed the zinc deposit at Citronen Fjord. Much older sandstone and lava appear in the east, around Independence Fjord.",
+      "projects": ["citronen"] },
+    { "id": "caledonian", "name": "East Greenland Caledonides", "color": "#a88be0", "view": [74.8, -24, 4.75],
+      "age": "Mountain building about 430 million years ago",
+      "text": "When Greenland collided with Scandinavia, great sheets of rock were pushed westward and stacked up. The same mountain chain continues in Norway and Scotland. It contains much older gneiss, colourful layered sediments and granite.",
+      "projects": [] },
+    { "id": "rift", "name": "East Greenland Rift Basins", "color": "#f59a4a", "view": [72.3, -23.5, 5.5],
+      "age": "About 390 to 65 million years old",
+      "text": "After the mountains formed, the crust stretched and sank for hundreds of millions of years. The basins filled with sand, mud and salt, and with fossils, including early four-legged animals and dinosaurs. Lead and zinc collected in cracks at Blyklippen. The Malmbjerg molybdenum came much later, with a young granite.",
+      "projects": ["blyklippen", "malmbjerg"] },
+    { "id": "basalt", "name": "Volcanic Basalt Provinces", "color": "#6f7df0", "view": [70.2, -40, 4.25],
+      "age": "Mostly about 62 to 54 million years old",
+      "text": "Vast floods of lava poured out on both coasts as Greenland separated from its neighbours and the North Atlantic opened. Magma that cooled underground formed the Skaergaard intrusion, known for palladium and gold. On Disko, the lava even contains natural iron. Older sandstone with coal lies beneath the lava in the west.",
+      "projects": ["skaergaard", "disko", "uiffaq", "qullissat", "qaarsut"] }
+  ],
+  "ice": {
+    "name": "Ice cover",
+    "text": "Ice covers about four fifths of Greenland and is more than 3 km thick in places. Very little is known about the minerals beneath it, because geologists can rarely reach the rock."
+  },
+  "icefree": {
+    "name": "Ice-free land",
+    "text": "Only about 410,000 km² of Greenland, roughly one fifth, is free of ice. That is still a little larger than Germany. Almost everything known about Greenland's minerals comes from this coastal strip."
+  },
+  "note": "Simplified for the web. Province borders are approximate, and small areas are left out.",
+  "sources": [
+    { "title": "GEUS geological map 1:500 000", "url": "https://pub.geus.dk/en/publications/seamless-geological-map-of-greenland-scale-1500-000/" },
+    { "title": "GEUS Bulletin 18", "url": "https://geusbulletin.org/index.php/geusb/article/download/4993/10663" }
+  ]
+}
