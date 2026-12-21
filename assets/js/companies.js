@@ -1,0 +1,134 @@
+/* Greenland Metals — company directory (companies.html) and profile (company.html?id=…) */
+(function () {
+  "use strict";
+  const { GROUPS, STATUS, esc, safeUrl, fmt, shapeSvg, getJSON } = window.GM;
+  const DATA = "data/";
+  const $ = id => document.getElementById(id);
+  const profileUrl = c => "company.html?id=" + encodeURIComponent(c.id);
+  const licUrl = codes => "index.html#licence=" + encodeURIComponent(codes.join("|"));
+  const mark = (c, size) => `<div class="co-mark" style="--c:${GROUPS[c.group].color}">${shapeSvg(GROUPS[c.group].shape, GROUPS[c.group].color, size)}</div>`;
+  const stage = (key, label) => `<span class="co-stage" style="--s:${STATUS[key].color}"><i></i>${esc(label)}</span>`;
+  const ext = (url, label, cls) => `<a${cls ? ` class="${cls}"` : ""} href="${esc(safeUrl(url))}" target="_blank" rel="noopener">${label}</a>`;
+  const fmtDate = d => new Date(d + (d.length === 10 ? "T12:00:00Z" : "")).toLocaleDateString("en-GB", { day: "numeric", month: "short", year: "numeric" });
+
+  const tidy = t => t.replace(/\s+([,.;:!?%)])/g, "$1").replace(/\(\s+/g, "(").replace(/ - (?=[a-z])/g, "-");
+
+  function licencesOf(c, gj) {
+    const codes = c.codes || [];
+    return gj.features.filter(f => c.owners.includes(f.properties.owner) || codes.includes(f.properties.code))
+      .sort((a, b) => (a.properties.kind === "exploitation" ? 0 : 1) - (b.properties.kind === "exploitation" ? 0 : 1) || Number(b.properties.area) - Number(a.properties.area));
+  }
+
+  /* ---------------- directory ---------------- */
+  function directory(data, lic) {
+    const FILTERS = [["all", "All companies"], ["operating", "Producing"], ["development", "Mining licence"], ["advanced", "Exploring"], ["dormant", "On hold"]];
+    let filter = "all", q = "";
+    const list = data.companies.map(c => ({ c, n: licencesOf(c, lic).length, text: JSON.stringify([c.name, c.legal, c.tickers, c.tagline, c.about, c.extra]).toLowerCase() }));
+    function render() {
+      $("co-filters").innerHTML = FILTERS.map(([k, l]) => `<button type="button" class="chip" data-f="${k}" aria-pressed="${k === filter}">${esc(l)} <span class="count">${k === "all" ? list.length : list.filter(x => x.c.stage === k).length}</span></button>`).join("");
+      const shown = list.filter(x => (filter === "all" || x.c.stage === filter) && x.text.includes(q));
+      $("co-grid").innerHTML = shown.map(({ c, n }) => `<article class="co-card">
+        <div class="co-top">${mark(c, 26)}<div><h2><a href="${profileUrl(c)}">${esc(c.name)}</a></h2><div class="co-hq">${esc(c.hq)}</div></div></div>
+        ${stage(c.stage, c.stageLabel)}
+        <p>${esc(c.tagline)}</p>
+        <div class="co-tags">${c.tickers.length ? c.tickers.slice(0, 2).map(t => `<span class="chip">${esc(t)}</span>`).join("") : `<span class="chip">Private company</span>`}${n ? `<span class="chip">${n} licence${n === 1 ? "" : "s"}</span>` : ""}</div>
+        <div class="co-quick">${ext(c.website, "Website ↗")}${c.ir ? ext(c.ir, "Investors ↗") : ""}${c.email[0] ? `<a href="mailto:${esc(c.email[0][1])}">Email</a>` : ""}</div>
+      </article>`).join("") || `<p class="muted">No companies match. Try another name, mineral or ticker.</p>`;
+    }
+    $("co-filters").addEventListener("click", e => { const b = e.target.closest("[data-f]"); if (b) { filter = b.dataset.f; render(); } });
+    $("co-q").addEventListener("input", e => { q = e.target.value.trim().toLowerCase(); render(); });
+    $("co-checked").textContent = fmtDate(data.checked);
+    render();
+  }
+
+  /* ---------------- profile ---------------- */
+  function profile(data, lic, projects, news) {
+    const c = data.companies.find(x => x.id === new URLSearchParams(location.search).get("id"));
+    if (!c) {
+      $("co-hero").innerHTML = `<a class="co-back" href="companies.html">← All companies</a><h1>Company not found</h1><p class="lede">Pick a company from the full list.</p>`;
+      return;
+    }
+    document.title = `${c.name}: Greenland projects, licences and contacts | Greenland Metals`;
+    document.querySelector('meta[name="description"]').content = c.tagline;
+    const L_ = licencesOf(c, lic), codes = L_.map(f => f.properties.code).filter(Boolean);
+    const km2 = Math.round(L_.reduce((s, f) => s + Number(f.properties.area || 0), 0));
+    const pending = L_.filter(f => f.properties.kind === "application").length;
+    const email = c.email[0];
+
+    $("co-hero").innerHTML = `<a class="co-back" href="companies.html">← All companies</a>
+      <div class="co-top">${mark(c, 38)}<div><h1>${esc(c.name)}</h1><div class="co-hq">${esc(c.legal)} · ${esc(c.hq)}</div></div></div>
+      <p class="lede">${esc(c.tagline)}</p>
+      <div class="co-tags">${stage(c.stage, c.stageLabel)}${c.tickers.map(t => `<span class="chip">${esc(t)}</span>`).join("") || `<span class="chip">Private company</span>`}</div>
+      <div class="co-actions">${ext(c.website, "Visit website ↗", "btn primary")}${c.ir ? ext(c.ir, "Investor relations ↗", "btn") : ""}${email ? `<a class="btn" href="mailto:${esc(email[1])}">Email the company</a>` : ""}</div>`;
+
+    const own = c.projects.map(id => projects.find(p => p.id === id)).filter(Boolean)
+      .map(p => ({ ...p, url: "index.html#project=" + encodeURIComponent(p.id) }))
+      .concat(c.extra.map(p => ({ ...p, url: licUrl([p.licence]) })));
+    const re = new RegExp(c.match, "i"), seen = new Set();
+    const items = c.news.concat(news.filter(a => re.test(a.title)).map(a => ({ date: a.date, title: tidy(a.title), source: a.source, url: a.url })))
+      .filter(a => { const k = a.title.toLowerCase().replace(/[^a-z0-9]/g, "").slice(0, 60); if (seen.has(a.url) || seen.has(k)) return false; seen.add(a.url); seen.add(k); return true; })
+      .sort((a, b) => new Date(b.date) - new Date(a.date)).slice(0, 5);
+
+    $("co-main").innerHTML = `
+      <section><h2>About</h2><p>${esc(c.about)}</p><ul class="co-facts">${c.facts.map(f => `<li>${esc(f)}</li>`).join("")}</ul></section>
+      <section><h2>Projects in Greenland</h2><div class="co-projects">${own.map(p => `<article class="co-proj">${stage(p.status, STATUS[p.status].label)}<h3>${esc(p.name)}</h3><div class="muted small">${esc(p.region)}</div>
+        <div class="co-tags">${p.commodities.slice(0, 4).map(x => `<span class="chip">${esc(x)}</span>`).join("")}</div>
+        <a class="co-go" href="${p.url}">Open on the map →</a></article>`).join("")}</div></section>
+      <section><h2>Licences</h2>${L_.length ? `<p>${L_.length} licence${L_.length === 1 ? "" : "s"} covering about ${fmt(km2)} km²${pending ? `, including ${pending} still listed as pending` : ""}.</p>` : `<p>No active licence is listed for this company in the current register snapshot. The marker shows its project.</p>`}
+        <div class="co-map" id="co-map" aria-label="Map of ${esc(c.name)} licences"></div>
+        ${L_.length ? licenceTable(L_) : ""}
+        ${L_.length ? `<div class="co-more"><a class="btn small" href="${licUrl(codes)}">See ${L_.length === 1 ? "it" : "all " + L_.length} on the mineral map →</a></div>` : ""}
+        ${c.ownerNote ? `<p class="co-src">${esc(c.ownerNote)}</p>` : ""}</section>
+      <section><h2>Latest news</h2>${items.length ? `<ul class="co-news">${items.map(a => `<li>${ext(a.url, esc(a.title))}<div>${esc(a.source)} · ${esc(fmtDate(a.date))}</div></li>`).join("")}</ul>` : `<p>No recent headlines.</p>`}</section>`;
+
+    const row = (label, html) => `<div><dt>${esc(label)}</dt><dd>${html}</dd></div>`;
+    $("co-side").innerHTML = `<div class="co-panel"><h2>Contact</h2><dl class="co-contact">
+        ${c.email.map(([l, v]) => row(l + " email", `<a href="mailto:${esc(v)}">${esc(v)}</a>`)).join("")}
+        ${c.phone.map(([l, v]) => row(l + " phone", `<a href="tel:${esc(v.replace(/[^+\d]/g, ""))}">${esc(v)}</a>`)).join("")}
+        ${c.address.map(([l, v]) => row(l, esc(v))).join("")}</dl>
+        <p class="co-src">Checked ${esc(fmtDate(data.checked))} against ${ext(c.contactSource, esc(c.contactSourceLabel || "the company's own published details"))}.</p></div>
+      <div class="co-panel"><h2>Useful links</h2><ul class="co-links">
+        ${[["Official website", c.website], ["Investor relations", c.ir], ["Contact page", c.contactPage]].concat(c.social.map(s => [s.label, s.url])).filter(x => x[1]).map(([l, u]) => `<li>${ext(u, `<span>${esc(l)}</span><span aria-hidden="true">↗</span>`)}</li>`).join("")}</ul></div>`;
+
+    miniMap(L_, own);
+    const more = document.querySelector("[data-all-lic]");
+    if (more) more.addEventListener("click", () => { document.querySelectorAll(".co-lic tr[hidden]").forEach(r => { r.hidden = false; }); more.remove(); });
+  }
+
+  function licenceTable(list) {
+    const MAX = 6;
+    return `<table class="co-lic"><thead><tr><th>Licence</th><th>Type</th><th class="opt">Holder</th><th class="num">Area</th><th class="num">Expires</th></tr></thead><tbody>${list.map((f, i) => {
+      const p = f.properties, type = /oil/i.test(p.type) ? "Oil exploration" : p.kind === "exploitation" ? "Mining" : p.kind === "application" ? "Pending" : "Exploration";
+      return `<tr${i >= MAX ? " hidden" : ""}><td><a href="${licUrl([p.code])}">${esc(p.code)}</a></td><td>${type}</td><td class="opt">${esc(p.owner || "–")}</td><td class="num">${fmt(Math.round(p.area))} km²</td><td class="num">${esc((p.expires || "–").slice(0, 4))}</td></tr>`;
+    }).join("")}</tbody></table>${list.length > MAX ? `<div class="co-more"><button type="button" class="linkbtn btn small" data-all-lic>Show ${list.length - MAX} more</button></div>` : ""}`;
+  }
+
+  function miniMap(list, own) {
+    const ESRI = "https://server.arcgisonline.com/ArcGIS/rest/services/";
+    const map = L.map("co-map", { scrollWheelZoom: false, zoomSnap: 0.25 }).setView([72, -40], 3);
+    map.attributionControl.setPrefix('<a href="https://leafletjs.com">Leaflet</a>');
+    L.tileLayer(ESRI + "World_Imagery/MapServer/tile/{z}/{y}/{x}", { maxZoom: 13, attribution: "Imagery &copy; Esri, Maxar, Earthstar Geographics" }).addTo(map);
+    const b = L.latLngBounds([]);
+    if (list.length) {
+      const g = L.geoJSON({ type: "FeatureCollection", features: list }, {
+        style: f => f.properties.kind === "exploitation" ? { color: "#ffb347", weight: 2.5, fillOpacity: 0.4 } : { color: "#79c3ff", weight: 2, fillOpacity: 0.35 },
+        onEachFeature: (f, l) => l.bindTooltip(esc(f.properties.code))
+      }).addTo(map);
+      b.extend(g.getBounds());
+    }
+    own.filter(p => p.lat).forEach(p => {
+      L.circleMarker([p.lat, p.lon], { radius: 5, color: "#08101c", weight: 2, fillColor: STATUS[p.status].color, fillOpacity: 1 }).bindTooltip(esc(p.name)).addTo(map);
+      b.extend([p.lat, p.lon]);
+    });
+    map.fitBounds(b, { padding: [28, 28], maxZoom: 8.5 });
+  }
+
+  const isProfile = document.body.dataset.page === "profile";
+  Promise.all([
+    getJSON(DATA + "companies.json"),
+    getJSON(DATA + "licences.geojson").catch(() => ({ features: [] })),
+    isProfile ? getJSON(DATA + "projects.json") : { projects: [] },
+    isProfile ? getJSON(DATA + "news.json").catch(() => ({ articles: [] })) : { articles: [] }
+  ]).then(([data, lic, pr, nw]) => isProfile ? profile(data, lic, pr.projects, nw.articles) : directory(data, lic))
+    .catch(err => { console.error(err); $(isProfile ? "co-main" : "co-grid").innerHTML = `<p class="muted">Sorry, the company data could not be loaded. Please refresh the page.</p>`; });
+})();

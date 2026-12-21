@@ -1,0 +1,72 @@
+/* Greenland Metals — company directory + profiles */
+.co-toolbar { display: flex; gap: 10px; flex-wrap: wrap; padding-top: 28px; }
+.co-toolbar .input-wrap { flex: 1; min-width: 220px; }
+.co-filters { display: flex; flex-wrap: wrap; gap: 6px; margin: 14px 0 20px; }
+.co-filters .chip[aria-pressed="true"] { background: rgba(121,195,255,0.16); border-color: var(--accent); color: var(--accent-2); }
+.co-filters .chip[aria-pressed="false"] { opacity: 1; }
+.co-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(320px, 1fr)); gap: 14px; padding-bottom: 30px; }
+@media (max-width: 400px) { .co-grid { grid-template-columns: 1fr; } }
+.co-card { display: flex; flex-direction: column; gap: 12px; border: 1px solid var(--line); border-radius: 16px; padding: 18px; background: var(--panel-solid); position: relative; transition: border-color .15s, transform .15s; }
+.co-card:hover { border-color: var(--line-strong); transform: translateY(-2px); }
+.co-top { display: flex; gap: 12px; align-items: center; }
+.co-mark { width: 46px; height: 46px; border-radius: 12px; flex: none; display: flex; align-items: center; justify-content: center; background: color-mix(in srgb, var(--c) 18%, transparent); border: 1px solid color-mix(in srgb, var(--c) 45%, transparent); }
+.co-card h2 { font-size: 20px; }
+.co-card h2 a { color: var(--text); }
+.co-card h2 a::after { content: ""; position: absolute; inset: 0; border-radius: 16px; }
+.co-card h2 a:hover { text-decoration: none; color: var(--accent-2); }
+.co-hq { color: var(--muted); font-size: 12.5px; margin-top: 3px; }
+.co-card p { margin: 0; color: var(--text-2); font-size: 14px; }
+.co-tags { display: flex; flex-wrap: wrap; gap: 6px; }
+.co-stage { display: inline-flex; align-items: center; gap: 7px; font-size: 13px; color: var(--text-2); }
+.co-stage i { width: 9px; height: 9px; border-radius: 50%; background: var(--s); flex: none; }
+.co-quick { margin-top: auto; padding-top: 12px; border-top: 1px solid var(--line); display: flex; flex-wrap: wrap; gap: 4px 16px; font-size: 13px; position: relative; z-index: 1; }
+.co-quick a { padding: 4px 0; }
+.co-note { color: var(--muted); font-size: 13px; padding-bottom: 56px; max-width: 760px; }
+
+.co-hero { padding-top: 34px; }
+.co-back { display: inline-block; font-size: 13.5px; margin-bottom: 22px; }
+.co-hero .co-top { gap: 18px; }
+.co-hero .co-mark { width: 68px; height: 68px; border-radius: 16px; }
+.co-hero h1 { margin: 0; font-size: clamp(30px, 4.6vw, 50px); }
+.co-hero .co-hq { font-size: 14px; margin-top: 6px; }
+.co-hero p.lede { margin-top: 18px; }
+.co-hero .co-tags { margin-top: 18px; align-items: center; }
+.co-actions { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 22px; }
+.co-layout { display: grid; grid-template-columns: minmax(0, 1fr) 350px; gap: 34px; padding-top: 34px; padding-bottom: 60px; align-items: start; }
+.co-main { display: grid; gap: 40px; min-width: 0; }
+.co-main h2 { font-size: 26px; margin-bottom: 14px; }
+.co-main p { margin: 0 0 12px; color: var(--text-2); font-size: 16px; }
+.co-facts { margin: 0; padding-left: 20px; color: var(--text-2); display: grid; gap: 6px; }
+.co-facts li::marker { color: var(--gold); }
+.co-side { display: grid; gap: 14px; position: sticky; top: calc(var(--nav-h) + 18px); }
+.co-panel { border: 1px solid var(--line); border-radius: 16px; background: var(--panel-solid); padding: 18px; }
+.co-panel h2 { font-size: 21px; margin-bottom: 14px; }
+.co-contact { margin: 0; display: grid; gap: 14px; }
+.co-contact dt { color: var(--muted); font-size: 12.5px; margin-bottom: 2px; }
+.co-contact dd { margin: 0; overflow-wrap: anywhere; }
+.co-links { list-style: none; margin: 0; padding: 0; }
+.co-links li + li { border-top: 1px solid var(--line); }
+.co-links a { display: flex; justify-content: space-between; gap: 10px; padding: 10px 0; }
+.co-panel .co-src, .co-main .co-src { color: var(--muted); font-size: 12px; margin: 14px 0 0; }
+.co-map { height: 320px; border-radius: 16px; border: 1px solid var(--line); background: var(--panel-2); z-index: 0; }
+.co-map .leaflet-control-attribution { background: rgba(8,16,28,.75); color: var(--muted); font-size: 10px; }
+.co-projects { display: grid; grid-template-columns: repeat(auto-fit, minmax(270px, 1fr)); gap: 12px; }
+.co-proj { border: 1px solid var(--line); border-radius: 14px; padding: 16px; background: rgba(255,255,255,0.02); display: flex; flex-direction: column; gap: 9px; }
+.co-proj h3 { font-size: 18px; }
+.co-proj p { font-size: 13.5px; margin: 0; }
+.co-proj .co-go { margin-top: auto; font-size: 13.5px; }
+.co-lic { width: 100%; border-collapse: collapse; font-size: 13.5px; margin-top: 14px; font-variant-numeric: tabular-nums; }
+.co-lic th { text-align: left; color: var(--muted); font-weight: 500; font-size: 12.5px; padding: 6px 10px 6px 0; }
+.co-lic td { border-top: 1px solid var(--line); padding: 9px 10px 9px 0; color: var(--text-2); }
+.co-lic .num { text-align: right; }
+.co-lic th:last-child, .co-lic td:last-child { padding-right: 0; }
+.co-lic td:first-child { white-space: nowrap; }
+.co-more { margin-top: 12px; }
+.co-news { list-style: none; margin: 0; padding: 0; }
+.co-news li { padding: 13px 0; border-top: 1px solid var(--line); }
+.co-news li:first-child { border-top: 0; padding-top: 0; }
+.co-news a { color: var(--text); font-weight: 600; }
+.co-news a:hover { color: var(--accent-2); text-decoration: none; }
+.co-news div { color: var(--muted); font-size: 12.5px; margin-top: 3px; }
+@media (max-width: 960px) { .co-layout { grid-template-columns: minmax(0, 1fr); } .co-side { position: static; order: -1; } }
+@media (max-width: 560px) { .co-lic .opt { display: none; } .co-map { height: 260px; } .co-hero .co-mark { width: 52px; height: 52px; } .co-hero .co-top { gap: 14px; } }

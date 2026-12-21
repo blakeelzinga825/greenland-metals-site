@@ -1,0 +1,957 @@
+{
+ "checked": "2026-12-21",
+ "note": "Contact details come only from each company's own website, announcements or reports. Personal staff contacts are left out on purpose.",
+ "companies": [
+  {
+   "id": "amaroq",
+   "name": "Amaroq",
+   "legal": "Amaroq Ltd.",
+   "group": "precious",
+   "stage": "operating",
+   "stageLabel": "Producing gold",
+   "hq": "Toronto, Canada · offices in Nuuk and Reykjavik",
+   "tickers": [
+    "LSE: AMRQ",
+    "Nasdaq Iceland: AMRQ",
+    "OTCQX: AMRQF"
+   ],
+   "tagline": "Runs Nalunaq, Greenland's producing gold mine, and is redeveloping the Black Angel zinc-lead-silver mine.",
+   "about": "Amaroq owns 100% of the Nalunaq gold mine in South Greenland, which produced 12,600 oz in the third quarter of 2026. Its West Greenland Hub covers the past-producing Black Angel mine and the Kangerluarsuk licence. It also holds 51% of the Gardaq joint venture, which explores for strategic minerals.",
+   "facts": [
+    "2026 guidance: 25,000–35,000 oz of gold; 21,600 oz produced in the first nine months",
+    "Terms of reference for the Black Angel environmental and social studies submitted October 2026"
+   ],
+   "projects": [
+    "nalunaq",
+    "black-angel",
+    "nanoq",
+    "kangerluarsuk"
+   ],
+   "extra": [],
+   "owners": [
+    "Nalunaq A/S",
+    "Black Angel Mining A/S",
+    "Amaroq Ltd. (Greenland)",
+    "Gardaq A/S"
+   ],
+   "ownerNote": "Includes Gardaq A/S, the joint venture in which Amaroq holds 51%.",
+   "website": "https://www.amaroqminerals.com/",
+   "ir": "https://www.amaroqminerals.com/investors/",
+   "contactPage": "https://www.amaroqminerals.com/contact/",
+   "email": [
+    [
+     "General",
+     "info@amaroqminerals.com"
+    ]
+   ],
+   "phone": [],
+   "address": [
+    [
+     "Registered office",
+     "100 King Street West, Suite 3400, 1 First Canadian Place, Toronto, Ontario M5X 1A4, Canada"
+    ],
+    [
+     "Nuuk office",
+     "Nalunaq A/S, c/o Nuna Advokater, Qullilerfik 2, 6., Postboks 59, 3900 Nuuk, Greenland"
+    ],
+    [
+     "Reykjavik office",
+     "Fríkirkjuvegur 3, 101 Reykjavik, Iceland"
+    ]
+   ],
+   "social": [
+    {
+     "label": "LinkedIn",
+     "url": "https://www.linkedin.com/company/aexgold/"
+    },
+    {
+     "label": "X",
+     "url": "https://twitter.com/Amaroq_Minerals"
+    }
+   ],
+   "contactSource": "https://www.amaroqminerals.com/contact/",
+   "match": "amaroq|nalunaq",
+   "news": [
+    {
+     "date": "2026-12-01",
+     "title": "Nalunaq Mountain grab sampling returns high gold grades",
+     "source": "GlobeNewswire",
+     "url": "https://www.globenewswire.com/news-release/2026/12/01/3412600/0/en/nalunaq-mountain-grab-sampling-returns-high-gold-grades.html"
+    },
+    {
+     "date": "2026-11-12",
+     "title": "Q3 2026 operational and financial results",
+     "source": "GlobeNewswire",
+     "url": "https://globenewswire.com/news-release/2026/11/12/3401242/0/en/q3-2026-operational-and-financial-results.html"
+    }
+   ]
+  },
+  {
+   "id": "lumina",
+   "name": "Lumina",
+   "legal": "Lumina Sustainable Materials A/S",
+   "group": "industrial",
+   "stage": "operating",
+   "stageLabel": "Operating mine",
+   "hq": "Nuuk, Greenland",
+   "tickers": [],
+   "tagline": "Mines bright white anorthosite at White Mountain, near Kangerlussuaq.",
+   "about": "Lumina runs the Qaqortorsuaq (White Mountain) mine in West Greenland and sells anorthosite for glass, paints, plastics and insulation. Its mining permit was recently expanded from 280,000 to 400,000 tonnes a year, and the company says it employs about 45 people in Greenland.",
+   "facts": [
+    "Added a 400 t/h crushing plant and a 650 t/h screening plant",
+    "Also holds an exploration licence granted in 2026"
+   ],
+   "projects": [
+    "white-mountain"
+   ],
+   "extra": [],
+   "owners": [
+    "Lumina Sustainable Materials A/S"
+   ],
+   "website": "https://www.lumina.gl/",
+   "ir": null,
+   "contactPage": "https://www.lumina.gl/contact-us",
+   "email": [
+    [
+     "Press",
+     "press@lumina.gl"
+    ]
+   ],
+   "phone": [
+    [
+     "Greenland",
+     "+299 84 32 11"
+    ],
+    [
+     "USA",
+     "+1 502 338 6767"
+    ]
+   ],
+   "address": [
+    [
+     "Greenland office",
+     "Issortarfimmut 2, 3900 Nuuk, Greenland"
+    ]
+   ],
+   "social": [],
+   "contactSource": "https://www.lumina.gl/contact-us",
+   "match": "lumina (sustainable|strategic)|white mountain|qaqortorsuaq|only fully operational mine",
+   "news": [
+    {
+     "date": "2026-03-31",
+     "title": "Lumina Strategic Minerals Group showcased as leading Greenland mine operator at PDAC 2026",
+     "source": "GlobeNewswire",
+     "url": "https://www.globenewswire.com/news-release/2026/03/31/3265689/0/en/Lumina-Strategic-Minerals-Group-Showcased-as-Leading-Greenland-Mine-Operator-at-PDAC-2026.html"
+    }
+   ]
+  },
+  {
+   "id": "critical-metals",
+   "name": "Critical Metals Corp",
+   "legal": "Critical Metals Corp.",
+   "group": "critical",
+   "stage": "development",
+   "stageLabel": "Mining licence, in development",
+   "hq": "Washington, DC, USA",
+   "tickers": [
+    "Nasdaq: CRML"
+   ],
+   "tagline": "Owns 100% of Tanbreez, one of the world's largest rare earth deposits.",
+   "about": "Critical Metals took full ownership of the Tanbreez rare earth project in November 2026. Greenland approved the mining and closure plans in October 2026, running to 2050, and the company finished building its pilot plant in December.",
+   "facts": [
+    "Definitive feasibility study due by Q4 2027",
+    "First ore targeted for late 2028 to early 2029",
+    "52 holes (8,385 m) drilled in 2026"
+   ],
+   "projects": [
+    "tanbreez"
+   ],
+   "extra": [],
+   "owners": [
+    "TANBREEZ MINING GREENLAND A/S"
+   ],
+   "website": "https://www.criticalmetalscorp.com/",
+   "ir": "https://criticalmetalscorp.com/ir-resources/",
+   "contactPage": "https://criticalmetalscorp.com/ir-resources/contact-ir/",
+   "email": [
+    [
+     "Investors",
+     "ir@criticalmetalscorp.com"
+    ],
+    [
+     "Media",
+     "pr@criticalmetalscorp.com"
+    ]
+   ],
+   "phone": [
+    [
+     "Investor relations",
+     "+1 631 802 2765"
+    ]
+   ],
+   "address": [
+    [
+     "Office",
+     "1500 K Street NW, Suite 200, Washington, DC 20005, USA"
+    ]
+   ],
+   "social": [
+    {
+     "label": "LinkedIn",
+     "url": "https://www.linkedin.com/company/critical-metals-corp"
+    },
+    {
+     "label": "X",
+     "url": "https://twitter.com/CriticalMet"
+    },
+    {
+     "label": "YouTube",
+     "url": "https://www.youtube.com/channel/UCCR5KpAVjWpTzs93F6zoP8g"
+    }
+   ],
+   "contactSource": "https://criticalmetalscorp.com/ir-resources/contact-ir/",
+   "match": "critical metals|tanbreez",
+   "news": [
+    {
+     "date": "2026-12-04",
+     "title": "Critical Metals completes Tanbreez pilot plant installation and brings laboratory into full operation",
+     "source": "GlobeNewswire",
+     "url": "https://www.globenewswire.com/news-release/2026/12/04/3415520/0/en/critical-metals-corp-nasdaq-crml-completes-mechanical-construction-and-installation-of-tanbreez-pilot-plant-and-brings-laboratory-into-full-operation-in-greenland.html"
+    },
+    {
+     "date": "2026-11-11",
+     "title": "Critical Metals delivers 2026 objectives: 100% of Tanbreez, US$264.5 million in cash; sets 2027 roadmap",
+     "source": "Stock Titan",
+     "url": "https://www.stocktitan.net/news/CRML/critical-metals-corp-nasdaq-crml-delivers-2026-objectives-100-of-q8dmfge28bmn.html"
+    }
+   ]
+  },
+  {
+   "id": "greenland-resources",
+   "name": "Greenland Resources",
+   "legal": "Greenland Resources Inc.",
+   "group": "ferro",
+   "stage": "development",
+   "stageLabel": "Mining licence, in development",
+   "hq": "Toronto, Canada · office in Nuuk",
+   "tickers": [
+    "TSX: MOLY",
+    "OTCQX: GRLRF",
+    "Frankfurt: M0LY"
+   ],
+   "tagline": "Developing the Malmbjerg molybdenum mine in East Greenland.",
+   "about": "Greenland Resources holds a 30-year exploitation licence for Malmbjerg, a planned open-pit molybdenum mine aimed at European steelmakers. It is raising construction finance and working to turn steel-company agreements into firm offtake contracts.",
+   "facts": [
+    "Reserves: 245 Mt at 0.176% MoS₂",
+    "Detailed preconstruction engineering began in mid-2026"
+   ],
+   "projects": [
+    "malmbjerg"
+   ],
+   "extra": [],
+   "owners": [
+    "Greenland Resources A/S"
+   ],
+   "website": "https://greenlandresources.ca/",
+   "ir": "https://greenlandresources.ca/data/news-financial.html",
+   "contactPage": "https://greenlandresources.ca/data/contact.html",
+   "email": [
+    [
+     "General",
+     "info@greenlandresourcesinc.com"
+    ]
+   ],
+   "phone": [
+    [
+     "Toll-free",
+     "+1 844 252 0532"
+    ]
+   ],
+   "address": [
+    [
+     "Toronto office",
+     "25 York Street, Suite 1810, Toronto, Ontario M5J 2V5, Canada"
+    ],
+    [
+     "Greenland office",
+     "Qullilerfik 26, 3900 Nuuk, Greenland"
+    ]
+   ],
+   "social": [],
+   "contactSource": "https://greenlandresources.ca/data/contact.html",
+   "match": "greenland resources|malmbjerg",
+   "news": [
+    {
+     "date": "2026-11-23",
+     "title": "Greenland Resources provides update and invites for live investor webinar",
+     "source": "Business Wire",
+     "url": "https://www.financialcontent.com/article/bizwire-2026-11-23-greenland-resources-provides-update-and-invites-for-live-investor-webinar"
+    },
+    {
+     "date": "2026-09-21",
+     "title": "Greenland Resources updates on Greenland-Denmark-US agreement",
+     "source": "BNN Bloomberg",
+     "url": "https://www.bnnbloomberg.ca/press-releases/2026/09/21/greenland-resources-updates-on-greenland-denmark-us-agreement/"
+    }
+   ]
+  },
+  {
+   "id": "greenroc",
+   "name": "GreenRoc",
+   "legal": "GreenRoc Strategic Materials plc",
+   "group": "industrial",
+   "stage": "development",
+   "stageLabel": "Mining licence, in development",
+   "hq": "United Kingdom",
+   "tickers": [
+    "AIM: GROC"
+   ],
+   "tagline": "Developing the high-grade Amitsoq graphite project in South Greenland.",
+   "about": "GreenRoc was granted a 30-year exploitation licence for Amitsoq in December 2025. In December 2026 it reported high-grade graphite from its Phase III drilling, and it plans to begin a pre-feasibility study in early 2027. It also has a project to process graphite into battery anode material in Scandinavia.",
+   "facts": [
+    "Resource: 23.05 Mt at 23.1% graphite",
+    "Best new intercept: 10.2 m at 20.98% graphitic carbon"
+   ],
+   "projects": [
+    "amitsoq"
+   ],
+   "extra": [],
+   "owners": [
+    "Greenland Graphite A/S",
+    "Greenroc Graphite Limited"
+   ],
+   "website": "https://greenrocplc.com/",
+   "ir": "https://greenrocplc.com/regulatory-news",
+   "contactPage": "https://greenrocplc.com/contact-us",
+   "email": [
+    [
+     "General",
+     "info@greenrocplc.com"
+    ]
+   ],
+   "phone": [
+    [
+     "Office",
+     "+44 20 3950 0724"
+    ]
+   ],
+   "address": [],
+   "social": [],
+   "contactSource": "https://greenrocplc.com/announcements/vvn7kM-greenroc-strategic-replacement-amitsoq-update",
+   "match": "greenroc|amitsoq",
+   "news": [
+    {
+     "date": "2026-12-15",
+     "title": "Amitsoq Phase III assays: high-grade graphite",
+     "source": "6ix / RNS",
+     "url": "https://6ix.com/news/amitsoq-phase-iii-assays-high-grade-graphite"
+    },
+    {
+     "date": "2026-09-29",
+     "title": "Amitsoq update: concentrate test work and bulk sample",
+     "source": "GreenRoc",
+     "url": "https://greenrocplc.com/announcements/vvn7kM-greenroc-strategic-replacement-amitsoq-update"
+    }
+   ]
+  },
+  {
+   "id": "greenland-anorthosite-mining",
+   "name": "Greenland Anorthosite Mining",
+   "legal": "Greenland Anorthosite Mining A/S",
+   "group": "industrial",
+   "stage": "development",
+   "stageLabel": "Mining licence, in development",
+   "hq": "Nuuk, Greenland · office in Denmark",
+   "tickers": [],
+   "tagline": "Planning an anorthosite mine in South-West Greenland for the glass-fibre industry.",
+   "about": "Greenland Anorthosite Mining received a 30-year exploitation licence in May 2025. Its Impact Benefit Agreement, which sets out commitments on local jobs and business, was signed in 2026.",
+   "facts": [
+    "Backed by the Jean Boulle Group with Greenlandic and Danish state funds"
+   ],
+   "projects": [
+    "gam-anorthosite"
+   ],
+   "extra": [],
+   "owners": [
+    "Greenland Anorthosite Mining A/S"
+   ],
+   "website": "https://gam.gl/",
+   "ir": null,
+   "contactPage": "https://gam.gl/contacts/",
+   "email": [
+    [
+     "General",
+     "info@gam.gl"
+    ]
+   ],
+   "phone": [
+    [
+     "Main line",
+     "+45 22 73 66 99"
+    ],
+    [
+     "Greenland office",
+     "+299 25 55 52"
+    ]
+   ],
+   "address": [
+    [
+     "Greenland office",
+     "Naternaq 17, 3900 Nuuk, Greenland"
+    ],
+    [
+     "Denmark office",
+     "Korskildelund 6, 2670 Greve, Denmark"
+    ]
+   ],
+   "social": [
+    {
+     "label": "LinkedIn",
+     "url": "https://www.linkedin.com/company/greenland-anorthosite-resources-a-s/"
+    }
+   ],
+   "contactSource": "https://gam.gl/contacts/",
+   "match": "greenland anorthosite mining|danish-french group",
+   "news": [
+    {
+     "date": "2026-09-02",
+     "title": "Impact Benefit Agreement signed (press release, in Danish)",
+     "source": "Greenland Anorthosite Mining",
+     "url": "https://gam.gl/media/"
+    }
+   ]
+  },
+  {
+   "id": "80-mile",
+   "name": "80 Mile",
+   "legal": "80 Mile plc",
+   "group": "base",
+   "stage": "advanced",
+   "stageLabel": "Exploring",
+   "hq": "London, UK",
+   "tickers": [
+    "AIM: 80M"
+   ],
+   "tagline": "Exploring for nickel and copper at Disko-Nuussuaq, with the permitted Dundas ilmenite project.",
+   "about": "80 Mile finished a ten-hole, 3,926 m drill programme at Disko-Nuussuaq in 2026, funded by partner USFM Corporation, and is waiting for assays. It also owns the permitted Dundas ilmenite project and holds oil licences in the Jameson Land Basin.",
+   "facts": [
+    "Has agreed an all-share combination with Greenland Energy Company; shareholders vote on 15 January 2027",
+    "If the deal completes, its AIM listing will be cancelled"
+   ],
+   "projects": [
+    "disko",
+    "dundas"
+   ],
+   "extra": [],
+   "owners": [
+    "Disko Exploration Ltd.",
+    "Nikkeli Greenland A/S",
+    "Dundas Titanium A/S",
+    "White Flame Energy A/S"
+   ],
+   "ownerNote": "Held through subsidiaries. A majority stake in the Disko-Nuussuaq and Nikkeli holdings is being transferred to USFM, subject to approval.",
+   "website": "https://www.80mile.com/",
+   "ir": "https://www.80mile.com/investor-relations",
+   "contactPage": "https://www.80mile.com/contact",
+   "email": [
+    [
+     "General",
+     "enquiry@80mile.com"
+    ]
+   ],
+   "phone": [],
+   "address": [
+    [
+     "Registered office",
+     "6 Heddon Street, London W1B 4BT, UK"
+    ]
+   ],
+   "social": [],
+   "contactSource": "https://cf.flint-platform.com/sites/default/files/2026-09/80%20Mile%20Interim%20Results%202026.pdf",
+   "contactSourceLabel": "the company's 2026 interim report",
+   "match": "80 mile",
+   "news": [
+    {
+     "date": "2026-12-10",
+     "title": "Publication of the scheme document: combination with Greenland Energy",
+     "source": "Investegate / RNS",
+     "url": "https://www.investegate.co.uk/announcement/rns/80-mile--80m/publication-of-the-scheme-document/9920044"
+    },
+    {
+     "date": "2026-11-02",
+     "title": "Disko-Nuussuaq project update: 2026 drilling concluded",
+     "source": "TradingView / RNS",
+     "url": "https://www.tradingview.com/news/reuters.com,2026-11-02:newsml_RSB4461Ba:0-reg-80-mile-plc-disko-nuussuaq-project-update/"
+    }
+   ]
+  },
+  {
+   "id": "greenland-mines",
+   "name": "Greenland Mines",
+   "legal": "Greenland Mines Ltd",
+   "group": "precious",
+   "stage": "advanced",
+   "stageLabel": "Advanced exploration",
+   "hq": "Charlotte, North Carolina, USA",
+   "tickers": [
+    "Nasdaq: GRML",
+    "Xetra: HK6"
+   ],
+   "tagline": "Advancing Skaergaard (palladium, gold, platinum) and the Sarfartoq rare earth project.",
+   "about": "Greenland Mines is developing the Skaergaard palladium, gold and platinum deposit in East Greenland. It bought the Sarfartoq rare earth project in September 2026 and has since expanded its exploration ground there. It also owns 19.9% of anorthosite company AnorTech.",
+   "facts": [
+    "Skaergaard: 15.0 Moz palladium-equivalent Indicated (July 2026)",
+    "Sarfartoq ground expanded to about 454 km² in November 2026"
+   ],
+   "projects": [
+    "skaergaard",
+    "sarfartoq"
+   ],
+   "extra": [],
+   "owners": [
+    "Major Precious Greenland A/S"
+   ],
+   "codes": [
+    "MEL 2020-32",
+    "MEL 2027-02"
+   ],
+   "ownerNote": "The register snapshot still lists Sarfartoq (MEL 2020-32) under another holder name, and MEL 2027-02 as pending. The company says it owns the first and has been granted the second.",
+   "website": "https://greenlandmines.com/",
+   "ir": "https://ir.greenlandmines.com/",
+   "contactPage": "https://greenlandmines.com/contact/",
+   "email": [
+    [
+     "Investors",
+     "IR@greenlandmines.com"
+    ],
+    [
+     "General",
+     "contact@greenlandmines.com"
+    ]
+   ],
+   "phone": [
+    [
+     "Toll-free",
+     "+1 833 931 6330"
+    ]
+   ],
+   "address": [
+    [
+     "Corporate office",
+     "1300 South Boulevard, Suite D, Charlotte, NC 28203, USA"
+    ]
+   ],
+   "social": [],
+   "contactSource": "https://greenlandmines.com/contact/",
+   "match": "greenland mines|skaergaard|sarfartoq",
+   "news": [
+    {
+     "date": "2026-12-17",
+     "title": "Sedgman named process engineering advisor for Skaergaard",
+     "source": "Greenland Mines",
+     "url": "https://greenlandmines.com/news/2026-12-17-sedgman-skaergaard-process-engineering-advisor"
+    },
+    {
+     "date": "2026-12-15",
+     "title": "Letter of intent with HS Orka to evaluate renewable energy",
+     "source": "Greenland Mines",
+     "url": "https://greenlandmines.com/news/2026-12-15-hs-orka-renewable-energy-loi"
+    },
+    {
+     "date": "2026-11-30",
+     "title": "Sarfartoq exploration footprint expands to about 454 km²",
+     "source": "Greenland Mines",
+     "url": "https://greenlandmines.com/news/2026-11-30-sarfartoq-new-exploration-license"
+    }
+   ]
+  },
+  {
+   "id": "eclipse-metals",
+   "name": "Eclipse Metals",
+   "legal": "Eclipse Metals Ltd",
+   "group": "critical",
+   "stage": "advanced",
+   "stageLabel": "Advanced exploration",
+   "hq": "Perth, Australia",
+   "tickers": [
+    "ASX: EPM",
+    "Frankfurt: 9EU",
+    "OTC: EPMFF"
+   ],
+   "tagline": "Drilling the Grønnedal rare earth project beside the historic Ivittuut cryolite mine.",
+   "about": "Eclipse Metals holds the licence covering the Grønnedal rare earth deposit and the old Ivittuut (Ivigtût) cryolite mine in South-West Greenland. It completed seven diamond holes at Grønnedal in November 2026.",
+   "facts": [
+    "Grønnedal resource: 208 Mt at 7,239 ppm rare earth oxides, mostly Inferred",
+    "Latest drill assays expected February 2027"
+   ],
+   "projects": [],
+   "extra": [
+    {
+     "name": "Grønnedal and Ivittuut",
+     "status": "advanced",
+     "commodities": [
+      "Rare earth elements",
+      "Cryolite",
+      "Fluorite"
+     ],
+     "region": "South-West Greenland",
+     "summary": "Rare earth carbonatite deposit less than 10 km from the historic cryolite pit.",
+     "licence": "MEL 2007-45"
+    }
+   ],
+   "owners": [
+    "Eclipse Metals Greenland ApS"
+   ],
+   "website": "https://www.eclipsemetals.com.au/",
+   "ir": "https://www.eclipsemetals.com.au/investors/announcements/",
+   "contactPage": "http://www.eclipsemetals.com.au/contact-us/",
+   "email": [
+    [
+     "General",
+     "info@eclipsemetals.com.au"
+    ]
+   ],
+   "phone": [
+    [
+     "Office",
+     "+61 8 9480 0420"
+    ]
+   ],
+   "address": [
+    [
+     "Registered office",
+     "Level 3, 1060 Hay Street, West Perth WA 6005, Australia"
+    ]
+   ],
+   "social": [
+    {
+     "label": "LinkedIn",
+     "url": "https://au.linkedin.com/company/eclipsemetals"
+    },
+    {
+     "label": "Facebook",
+     "url": "https://www.facebook.com/eclipsemetals/"
+    }
+   ],
+   "contactSource": "http://www.eclipsemetals.com.au/contact-us/",
+   "match": "eclipse metals|gronnedal|grønnedal",
+   "news": []
+  },
+  {
+   "id": "greenx-metals",
+   "name": "GreenX Metals",
+   "legal": "GreenX Metals Limited",
+   "group": "precious",
+   "stage": "advanced",
+   "stageLabel": "Exploring",
+   "hq": "Perth, Australia · office in London",
+   "tickers": [
+    "ASX: GRX",
+    "LSE: GRX"
+   ],
+   "tagline": "Exploring for gold, antimony and tungsten at Eleonore North in East Greenland.",
+   "about": "GreenX Metals explores the Eleonore North project, which grew to four licences and about 2,100 km² in August 2026. Samples from its July 2026 field season went for assay, and the next step is to define drill targets.",
+   "facts": [
+    "Targets gold, antimony and tungsten",
+    "Early-stage exploration, with no current mineral resource"
+   ],
+   "projects": [],
+   "extra": [
+    {
+     "name": "Eleonore North",
+     "status": "advanced",
+     "commodities": [
+      "Gold",
+      "Antimony",
+      "Tungsten"
+     ],
+     "region": "East Greenland, Ymer Island and Strindbergland",
+     "summary": "Early-stage gold system with antimony and tungsten prospects at Noa and Margeries.",
+     "licence": "MEL 2023-39"
+    }
+   ],
+   "owners": [
+    "Greenx Holdings Greenland"
+   ],
+   "website": "https://greenxmetals.com/",
+   "ir": "https://greenxmetals.com/investors/",
+   "contactPage": "https://greenxmetals.com/contact/",
+   "email": [
+    [
+     "General",
+     "info@greenxmetals.com"
+    ]
+   ],
+   "phone": [
+    [
+     "London",
+     "+44 207 478 3900"
+    ],
+    [
+     "Perth",
+     "+61 8 9322 6322"
+    ]
+   ],
+   "address": [
+    [
+     "London office",
+     "Unit 3C, 38 Jermyn Street, London SW1Y 6DN, UK"
+    ],
+    [
+     "Registered office",
+     "Level 9, BGC Centre, 28 The Esplanade, Perth WA 6000, Australia"
+    ]
+   ],
+   "social": [
+    {
+     "label": "LinkedIn",
+     "url": "https://www.linkedin.com/company/greenx-metals-limited/"
+    },
+    {
+     "label": "X",
+     "url": "https://twitter.com/GreenxMetals"
+    }
+   ],
+   "contactSource": "https://greenxmetals.com/contact/",
+   "match": "greenx",
+   "news": [
+    {
+     "date": "2026-08-04",
+     "title": "GreenX expands Greenland gold, critical minerals portfolio",
+     "source": "Mining Weekly",
+     "url": "https://www.miningweekly.com/article/greenx-expands-greenland-gold-critical-minerals-portfolio-2026-08-04"
+    }
+   ]
+  },
+  {
+   "id": "dalaroo-metals",
+   "name": "Dalaroo Metals",
+   "legal": "Dalaroo Metals Ltd",
+   "group": "critical",
+   "stage": "advanced",
+   "stageLabel": "Exploring",
+   "hq": "Perth, Australia",
+   "tickers": [
+    "ASX: DAL"
+   ],
+   "tagline": "Exploring the Blue Lagoon rare earth and zirconium project in South Greenland.",
+   "about": "Dalaroo owns 100% of Blue Lagoon in South Greenland. Its 2026 field programme identified four new rare earth target areas, and in December 2026 it hired Altris Engineering to plan the next metallurgical steps.",
+   "facts": [
+    "About 200 samples from the 2026 programme are awaiting assay",
+    "No mineral resource defined yet"
+   ],
+   "projects": [],
+   "extra": [
+    {
+     "name": "Blue Lagoon",
+     "status": "advanced",
+     "commodities": [
+      "Rare earth elements",
+      "Zirconium",
+      "Hafnium"
+     ],
+     "region": "South Greenland",
+     "summary": "Rare earth, zirconium and hafnium system on land and in nearby lagoon sediments.",
+     "licence": "MEL 2022-07"
+    }
+   ],
+   "owners": [
+    "DALAROO METALS LTD Greenland"
+   ],
+   "website": "https://dalaroometals.com.au/",
+   "ir": "https://dalaroometals.com.au/announcements",
+   "contactPage": "https://dalaroometals.com.au/contact-us",
+   "email": [
+    [
+     "General",
+     "info@dalaroometals.com.au"
+    ]
+   ],
+   "phone": [
+    [
+     "Office",
+     "+61 8 6380 9675"
+    ]
+   ],
+   "address": [
+    [
+     "Registered office",
+     "Level 50, 108 St Georges Terrace, Perth WA 6000, Australia"
+    ]
+   ],
+   "social": [
+    {
+     "label": "X",
+     "url": "https://x.com/Dalaroo_Metals"
+    }
+   ],
+   "contactSource": "https://dalaroometals.com.au/announcements/MQN89J-blue-lagoon-defines-ree-system-and-multiple-new-targets",
+   "match": "dalaroo",
+   "news": [
+    {
+     "date": "2026-12-15",
+     "title": "Dalaroo engages Altris for Blue Lagoon REE assessment",
+     "source": "Mining Technology",
+     "url": "https://www.mining-technology.com/news/dalaroo-engages-altris-blue-lagoon-assessment/"
+    },
+    {
+     "date": "2026-07-13",
+     "title": "Blue Lagoon defines REE system and multiple new targets",
+     "source": "Dalaroo Metals",
+     "url": "https://dalaroometals.com.au/announcements/MQN89J-blue-lagoon-defines-ree-system-and-multiple-new-targets"
+    }
+   ]
+  },
+  {
+   "id": "pulsar-helium",
+   "name": "Pulsar Helium",
+   "legal": "Pulsar Helium Inc.",
+   "group": "energy",
+   "stage": "advanced",
+   "stageLabel": "Exploring",
+   "hq": "Cascais, Portugal",
+   "tickers": [
+    "AIM: PLSR",
+    "TSXV: PLSR",
+    "OTCQB: PSRHF"
+   ],
+   "tagline": "Exploring for helium and geothermal energy at Tunu in East Greenland.",
+   "about": "Pulsar owns 100% of the Tunu project, near Ittoqqortoormiit. It is studying helium together with geothermal heat, and ran drone surveys and mapping in 2026 to rank targets ahead of drilling. Its main project, Topaz, is in Minnesota, USA.",
+   "facts": [
+    "Hot springs at Tunu returned up to 0.8% helium",
+    "Expected geothermal temperatures of 80–130°C"
+   ],
+   "projects": [],
+   "extra": [
+    {
+     "name": "Tunu",
+     "status": "advanced",
+     "commodities": [
+      "Helium",
+      "Geothermal"
+     ],
+     "region": "Liverpool Land, East Greenland",
+     "summary": "Helium and geothermal exploration about 5 km from Ittoqqortoormiit.",
+     "licence": "MEL 2025-101"
+    }
+   ],
+   "owners": [
+    "Pulsar Helium (GL) Inc."
+   ],
+   "website": "https://pulsarhelium.com/",
+   "ir": "https://pulsarhelium.com/investors/news/",
+   "contactPage": "https://pulsarhelium.com/contact/",
+   "email": [
+    [
+     "Investors",
+     "connect@pulsarhelium.com"
+    ]
+   ],
+   "phone": [
+    [
+     "North America",
+     "+1 218 203 5301"
+    ],
+    [
+     "United Kingdom",
+     "+44 20 3355 9889"
+    ]
+   ],
+   "address": [
+    [
+     "Head office",
+     "Rua Frederico Arouca, nº 251, 2º frente, 2750-356 Cascais, Portugal"
+    ],
+    [
+     "Registered office",
+     "Unit 1, 15782 Marine Drive, White Rock, BC V4B 1E6, Canada"
+    ]
+   ],
+   "social": [
+    {
+     "label": "LinkedIn",
+     "url": "https://www.linkedin.com/company/pulsar-helium-inc/"
+    },
+    {
+     "label": "X",
+     "url": "https://x.com/pulsarhelium"
+    },
+    {
+     "label": "Bluesky",
+     "url": "https://bsky.app/profile/pulsarhelium.com"
+    }
+   ],
+   "contactSource": "https://pulsarhelium.com/contact/",
+   "match": "pulsar helium",
+   "news": []
+  },
+  {
+   "id": "energy-transition-minerals",
+   "name": "Energy Transition Minerals",
+   "legal": "Energy Transition Minerals Ltd",
+   "group": "critical",
+   "stage": "dormant",
+   "stageLabel": "Blocked, in court",
+   "hq": "Perth, Australia · office in Narsaq",
+   "tickers": [
+    "ASX: ETM"
+   ],
+   "tagline": "In a legal dispute with Greenland over the Kvanefjeld rare earth and uranium project.",
+   "about": "Energy Transition Minerals wants to develop Kvanefjeld, which has been blocked since Greenland's 2021 uranium law. Its exploration licence has expired. The company says it had earned the right to a mining licence; Greenland's government denies this in the defence it filed with the High Court of Greenland on 15 December 2026.",
+   "facts": [
+    "Resource: 673 Mt at 0.86% rare earths",
+    "No active licence appears in the current register snapshot"
+   ],
+   "projects": [
+    "kvanefjeld"
+   ],
+   "extra": [],
+   "owners": [],
+   "website": "https://etransmin.com/",
+   "ir": "https://etransmin.com/investors/",
+   "contactPage": "https://etransmin.com/contact/",
+   "email": [
+    [
+     "General",
+     "info@etransmin.com"
+    ]
+   ],
+   "phone": [
+    [
+     "Head office",
+     "+61 8 9382 2322"
+    ]
+   ],
+   "address": [
+    [
+     "Head office",
+     "Ground Floor, Suite 2, 28 Ord Street, West Perth WA 6005, Australia"
+    ],
+    [
+     "Greenland office",
+     "Nuugaarmiunt 523B, 3921 Narsaq, Greenland"
+    ]
+   ],
+   "social": [
+    {
+     "label": "LinkedIn",
+     "url": "https://au.linkedin.com/company/energy-transition-minerals"
+    },
+    {
+     "label": "X",
+     "url": "https://x.com/ETM__ASX"
+    }
+   ],
+   "contactSource": "https://etransmin.com/contact/",
+   "match": "energy transition minerals|kvanefjeld",
+   "news": [
+    {
+     "date": "2026-12-16",
+     "title": "Greenland files defence in Kvanefjeld rare earths dispute, denying licence right",
+     "source": "Mining South East Europe",
+     "url": "https://www.miningsee.eu/greenland-files-defence-in-kvanefjeld-rare-earths-dispute-denying-licence-right/"
+    }
+   ]
+  }
+ ]
+}

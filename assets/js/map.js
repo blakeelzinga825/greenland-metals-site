@@ -669,7 +669,7 @@
   }
 
   function renderProjectDrawer(p) {
-    const o = p.geusId ? state.occById.get(p.geusId) : null;
+    const o = p.geusId ? state.occById.get(p.geusId) : null, co = state.companyByProject.get(p.id);
     drawerBody.innerHTML = `
       <div class="d-hero">
         <div class="d-badges">${statusBadge(p.status)}${groupBadge(p.group)}</div>
@@ -682,7 +682,7 @@
       <div class="d-sec"><h3>At a glance</h3><dl class="d-meta">
         <dt>Location</dt><dd>${esc(p.region)}</dd>
         <dt>Coordinates</dt><dd>${fmtCoord(p.lat, p.lon)}${p.approx ? " (approx.)" : ""}</dd>
-        ${p.operator ? `<dt>Company</dt><dd>${esc(p.operator)}</dd>` : ""}
+        ${p.operator ? `<dt>Company</dt><dd>${esc(p.operator)}${co ? `<br><a href="company.html?id=${encodeURIComponent(co.id)}">Company profile and contacts →</a>` : ""}</dd>` : ""}
         ${p.licence ? `<dt>Licence</dt><dd>${esc(p.licence)}</dd>` : ""}
         ${o ? `<dt>Deposit type</dt><dd>${esc(o.m || "–")}</dd>` : ""}
       </dl></div>
@@ -866,6 +866,17 @@
   }
   function endTour() { tourCard.hidden = true; state.tour = null; state.selected = null; refreshPins(); }
 
+  /* ---------------- licence links (from company profiles) ---------------- */
+  function showLicences(codes) {
+    const found = [];
+    Object.keys(licLayers).forEach(kind => licLayers[kind].eachLayer(l => { if (codes.includes(l.feature.properties.code)) found.push({ kind, l }); }));
+    if (!found.length) return;
+    const b = L.latLngBounds([]);
+    found.forEach(({ kind, l }) => { setLayer(kind, true); l.setStyle({ color: "#ffffff", weight: 2.5, fillOpacity: 0.3 }); b.extend(l.getBounds()); });
+    map.fitBounds(b, { paddingTopLeft: [40, 70], paddingBottomRight: [40, 90], maxZoom: 9 });
+    if (found.length === 1) found[0].l.openPopup();
+  }
+
   /* ---------------- URL hash ---------------- */
   let hashLock = false;
   function writeHash() {
@@ -884,7 +895,8 @@
     if (h.get("groups")) { state.groups = new Set(h.get("groups").split(",").filter(g => GROUPS[g])); syncGroupButtons(); }
     renderCommodityList(); applyFilters();
     hashLock = false;
-    if (h.get("project")) select({ type: "project", id: h.get("project") }, true);
+    if (h.get("licence")) showLicences(h.get("licence").split("|"));
+    else if (h.get("project")) select({ type: "project", id: h.get("project") }, true);
     else if (h.get("site")) select({ type: "occ", id: Number(h.get("site")) }, true);
     else writeHash();
   }
@@ -902,11 +914,13 @@
     getJSON(DATA + "towns.geojson").catch(() => ({ features: [] })),
     getJSON(DATA + "meta.json").catch(() => ({})),
     getJSON(DATA + "tours.json").catch(() => []),
-    getJSON(DATA + "timeline.json").catch(() => [])
-  ]).then(([occ, projects, lic, tracts, towns, meta, tours, timeline]) => {
+    getJSON(DATA + "timeline.json").catch(() => []),
+    getJSON(DATA + "companies.json").catch(() => ({ companies: [] }))
+  ]).then(([occ, projects, lic, tracts, towns, meta, tours, timeline, companies]) => {
     state.occ = occ;
     state.occById = new Map(occ.map(o => [o.id, o]));
     state.projects = projects.projects;
+    state.companyByProject = new Map(companies.companies.flatMap(c => c.projects.map(id => [id, c])));
     state.projectById = new Map(state.projects.map(p => [p.id, p]));
     state.tours = tours; state.timeline = timeline.sort((a, b) => a.sort - b.sort);
     state.towns = towns.features.filter(f => f.properties.name).map(f => ({ name: f.properties.name, danish: f.properties.danish, type: f.properties.type, lat: f.geometry.coordinates[1], lon: f.geometry.coordinates[0] }));
