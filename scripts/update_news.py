@@ -42,7 +42,9 @@ GDELT_QUERIES = [
     'greenland (mining OR mine OR miner OR minerals OR "rare earth" OR "rare earths" OR "critical minerals")',
     'greenland (uranium OR graphite OR gold OR zinc OR molybdenum OR titanium OR anorthosite OR ruby)',
     # Greenland-focused companies and projects: their headlines often leave out the word "Greenland"
-    '(Tanbreez OR Kvanefjeld OR Nalunaq OR Amaroq OR Malmbjerg OR Skaergaard OR Sarfartoq OR Amitsoq OR GreenRoc OR "Critical Metals Corp" OR "Energy Transition Minerals" OR "Greenland Resources" OR "Greenland Mines" OR "Eclipse Metals" OR "GreenX Metals" OR Dalaroo)',
+    # (two queries, because GDELT refuses long ones)
+    '(Tanbreez OR Kvanefjeld OR Nalunaq OR Amaroq OR Malmbjerg OR Skaergaard OR Sarfartoq OR Amitsoq OR GreenRoc OR Dalaroo)',
+    '("Critical Metals Corp" OR "Energy Transition Minerals" OR "Greenland Resources" OR "Greenland Mines" OR "Eclipse Metals" OR "GreenX Metals")',
 ]
 
 FEEDS = [
@@ -87,7 +89,8 @@ def relevant(title, desc=""):
     t = (title + " " + desc).lower()
     if any(re.search(p, t) for p in PROJECT_KEYS.values()):
         return True
-    if re.search(r"eclipse metals|gr\u00f8nnedal|gronnedal|dalaroo|pulsar helium|amaroq|greenroc|greenland mines|greenland resources|critical metals corp|greenx metals", t):
+    # Eclipse, Dalaroo and GreenX also work in other countries, so their name alone is not enough
+    if re.search(r"gr\u00f8nnedal|gronnedal|blue lagoon|eleonore north|pulsar helium|amaroq|greenroc|greenland mines|greenland resources|critical metals corp", t):
         return True
     if re.search(r"greenland|gr\u00f8nland|kalaallit", t) and re.search(MINING_WORDS, t):
         return True
