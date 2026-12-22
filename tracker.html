@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Greenland Mining Licence Tracker | Expiries, Extensions &amp; Projects | Greenland Metals</title>
+<meta name="description" content="Track Greenland mineral licences: which are ending, extended, newly granted or expired, and the stage of every major mining project. Checked daily against the official register.">
+<meta property="og:title" content="Greenland licence and project tracker | Greenland Metals">
+<meta name="theme-color" content="#08101c">
+<link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
+<link rel="preload" href="assets/fonts/inter-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="assets/css/site.css">
+<link rel="stylesheet" href="assets/css/tracker.css">
+</head>
+<body>
+<header class="site-nav">
+  <a class="brand" href="index.html" aria-label="Greenland Metals home"><span data-logo></span><span class="brand-name">Greenland <b>Metals</b></span></a>
+  <button class="nav-toggle" aria-expanded="false" aria-controls="nav-links">Menu</button>
+  <nav class="nav-links" id="nav-links" aria-label="Main">
+    <a href="index.html">Mineral Map</a>
+    <a href="companies.html">Companies</a>
+    <a href="tracker.html" aria-current="page">Tracker</a>
+    <a href="news.html">In the News</a>
+    <a href="history.html">History &amp; Guide</a>
+    <a href="contact.html">Contact</a>
+  </nav>
+</header>
+
+<section class="page-hero">
+  <div class="inner">
+    <h1>Licence and project tracker</h1>
+    <p class="lede">Which Greenland mineral licences are ending, which get extended, and where each project stands.</p>
+    <p class="tr-checked" id="tr-checked">Loading the licence register…</p>
+  </div>
+</section>
+
+<main class="container tr-main">
+  <div id="tr-watch"></div>
+
+  <section aria-labelledby="h-changes">
+    <h2 id="h-changes">What changed</h2>
+    <p class="tr-intro" id="tr-since"></p>
+    <div class="tr-filters" id="tr-change-filters" role="group" aria-label="Type of change"></div>
+    <ul class="tr-changes" id="tr-changes"></ul>
+  </section>
+
+  <section aria-labelledby="h-projects">
+    <h2 id="h-projects">Where each project stands</h2>
+    <p class="tr-intro">Stages are our own summary of company announcements and news. Holders and end dates come from the licence register.</p>
+    <div class="tr-filters" id="tr-stage-filters" role="group" aria-label="Project stage"></div>
+    <div id="tr-projects"></div>
+  </section>
+
+  <section aria-labelledby="h-reading" class="tr-reading">
+    <h2 id="h-reading">Reading the register</h2>
+    <dl>
+      <div><dt>Active, no new date yet</dt><dd>The licence is on the active list and its end date hasn't changed. Any extension request isn't visible in the public data.</dd></div>
+      <div><dt>Date passed, still active</dt><dd>The end date is behind us but the register still lists the licence as active. We don't treat it as lapsed.</dd></div>
+      <div><dt>Extended</dt><dd>The register now shows a later end date.</dd></div>
+      <div><dt>Listed as expired</dt><dd>The licence has moved to the register's own list of expired licences.</dd></div>
+      <div><dt>Off the active list</dt><dd>The licence is no longer listed as active, and the register doesn't say why. It could have been given up, merged or replaced.</dd></div>
+      <div><dt>New holder</dt><dd>The holder's name changed. That can be a transfer or just a company renaming itself.</dd></div>
+    </dl>
+    <p class="tr-note">Under Greenland's <a href="https://faolex.fao.org/docs/pdf/grl237102eng.pdf" target="_blank" rel="noopener">2023 Mineral Activities Act</a>, an exploration licence runs for five years and can be extended, up to 22 years in total. Older licences may have different terms.</p>
+    <p class="tr-note">Licence data: Government of Greenland register via <a href="https://data.geus.dk" target="_blank" rel="noopener">GEUS</a>, checked once a day. Changes carry the date we first saw them, which can be later than the decision. This is not an official record or investment advice. Seen a mistake? <a href="contact.html?topic=correction">Tell us</a>.</p>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <div class="inner">
+    <div><a class="brand" href="index.html"><span data-logo></span><span class="brand-name">Greenland <b>Metals</b></span></a>
+      <p>An educational guide to Greenland's minerals, mining and natural wealth. Not investment advice.</p></div>
+    <div><h4>Explore</h4><ul><li><a href="index.html">Interactive mineral map</a></li><li><a href="companies.html">Mining companies</a></li><li><a href="tracker.html">Licence tracker</a></li><li><a href="news.html">Mining news</a></li><li><a href="history.html">History &amp; mineral guide</a></li><li><a href="contact.html">Contact</a></li></ul></div>
+    <div><h4>Sources</h4><ul><li>Licences: Government of Greenland via GEUS</li><li>Project stages: company announcements and news</li></ul></div>
+  </div>
+</footer>
+
+<script src="assets/js/common.js"></script>
+<script src="assets/js/tracker.js"></script>
+<script data-goatcounter="https://greenlandmetals.goatcounter.com/count"
+        async src="//gc.zgo.at/count.js"></script>
+</body>
+</html>

@@ -7,6 +7,7 @@ A complete, static website for **greenlandmetals.com** with three pages:
 | **Mineral Map** | `index.html` | Interactive map of Greenland with all 1,276 official GEUS mineral occurrences (metals, minerals, gemstones, energy minerals, industrial rocks), 31 featured mines and projects (operating, licensed, advanced, suspended, historic), every current mining/exploration licence, GEUS mineral-potential zones, towns, search, filters, statistics, a "time travel" slider (1850–2030) and guided tours. |
 | **In the News** | `news.html` | Auto-updating headline desk: topics (rare earths, critical minerals, gold & gems, uranium, geopolitics, licences, companies, environment), search, project tags that link to the map, coverage chart. |
 | **History & Guide** | `history.html` | 4,500-year mining timeline, a 16-mineral guide, a geology primer, how licensing works, FAQ. |
+| **Licence tracker** | `tracker.html` | Licences near their end date and what happened to them, a log of register changes (granted, extended, expired, new holder), and the stage and licence of every current project. |
 | **Contact** | `contact.html` | Contact form delivered by Formspree (the form ID is in the form's `action`), plus a LinkedIn link. `?topic=advertise`, `domain`, `correction` or `company` preselects the subject. |
 
 No build step, no database, no server-side code. It runs on any static web host.
@@ -15,7 +16,7 @@ No build step, no database, no server-side code. It runs on any static web host.
 
 ## 1. Put it online (recommended: GitHub Pages, free)
 
-GitHub Pages hosts the site for free **and** runs the included robot that refreshes the news every 3 hours and the GEUS map data weekly.
+GitHub Pages hosts the site for free **and** runs the included robot that refreshes the news every 3 hours, the licence register daily and the GEUS map data weekly.
 
 1. Create a free account at github.com and a new **public** repository, e.g. `greenlandmetals-site`.
 2. Upload everything in this folder (including the hidden `.github` folder, `.nojekyll` and `CNAME`).
@@ -51,16 +52,19 @@ Even without any automation the news page still shows fresh stories: each visito
 | Hand-picked "key story" headlines (always kept) | `data/news-seed.json` |
 | News search terms and RSS feeds | top of `scripts/update_news.py` (`GDELT_QUERIES`, `FEEDS`) |
 
-Project `status` values: `operating`, `development`, `advanced`, `dormant`, `historic`. A project's `geusId` links it to the official GEUS record so the geology and resource tables appear in its panel.
+Project `status` values: `operating`, `development`, `advanced`, `dormant`, `historic`. A project's `licenceCodes` lists the licences covering it, which the tracker page looks up in the register. A project's `geusId` links it to the official GEUS record so the geology and resource tables appear in its panel.
 
 Refresh official data manually any time:
 
 ```bash
-python3 scripts/build_geus_data.py     # GEUS occurrences, licences, zones, towns
+python3 scripts/build_geus_data.py     # GEUS occurrences, zones, towns
+python3 scripts/update_licences.py     # licence register and tracker change log
 python3 scripts/update_news.py         # headlines
 ```
 
 The geology layers (`data/geology.geojson`) do not change over time. Rebuild them only to change the borders, with `scripts/build_geology_layers.py` (the extra Python packages are listed at the top of the file).
+
+The tracker compares each check with the newest file in `data/licence-snapshots/`, so keep that folder. The GEUS server sometimes answers with the wrong layer; the script checks every reply and leaves the old data in place if it can't get a clean one. If more than 40% of licences disappear at once it stops, and `--force` accepts the result. Tests: `python3 -m unittest discover tests`.
 
 To preview locally: `python3 -m http.server 8000` in this folder, then open http://localhost:8000 (opening the HTML file directly won't load the data).
 

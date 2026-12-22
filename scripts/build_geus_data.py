@@ -7,7 +7,6 @@ and writes compact files the map page reads:
 
   data/occurrences.json          every mineral occurrence (lite, for the map)
   data/occurrence-details.json   long-form geology text, loaded on demand
-  data/licences.geojson          current mineral licences + applications
   data/tracts.geojson            GEUS mineral-potential tracts (simplified)
   data/towns.geojson             towns and settlements
   data/meta.json                 snapshot date and record counts
@@ -18,7 +17,8 @@ Standard library only. Run from the site root:
     python3 scripts/build_geus_data.py --cache DIR  # use previously downloaded *.json files
 
 Data: GEUS / Greenland Mineral Resources Portal (data.geus.dk). Please keep the
-attribution on the map page if you republish.
+attribution on the map page if you republish. Licences are refreshed separately,
+by scripts/update_licences.py.
 """
 import argparse
 import datetime as dt
@@ -33,15 +33,13 @@ WFS = ("https://data.geus.dk/geusmap/ows/4326.jsp?nocache=nocache&whoami=data@ge
        "&mapname=greenland_portal&service=WFS&version=1.0.0&request=GetFeature"
        "&outputformat=geojson&typename=")
 
-LAYERS = [
-    "mineral_occurrences_v3_external",
-    "grl_lic_minerals_exploitation",
-    "grl_lic_minerals_exploration",
-    "grl_lic_minerals_exploration_small",
-    "grl_lic_applications",
-    "gmom_tracts",
-    "byer_og_bygder",
-]
+# layer -> a field only that layer has. The GEUS server sometimes answers with a
+# different layer, so a reply without the field is not used.
+LAYERS = {
+    "mineral_occurrences_v3_external": "occurrence_name",
+    "gmom_tracts": "tract_name",
+    "byer_og_bygder": "new_greenlandic_name",
+}
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 OUT = os.path.join(ROOT, "data")
@@ -194,19 +192,33 @@ def geom_round(g, tol=None, nd=4):
     return g
 
 
+def dump(name, obj, indent=None):
+    path = os.path.join(OUT, name)
+    with open(path, "w", encoding="utf-8") as fh:
+        json.dump(obj, fh, ensure_ascii=False, indent=indent, separators=None if indent else (",", ":"))
+    print(f"wrote {name}: {os.path.getsize(path)/1024:.0f} KB", file=sys.stderr)
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--cache", help="directory holding <layer>.json downloads")
     a = ap.parse_args()
     os.makedirs(OUT, exist_ok=True)
     raw = {}
-    for layer in LAYERS:
+    for layer, field in LAYERS.items():
         print("fetching", layer, file=sys.stderr)
-        try:
-            raw[layer] = fetch(layer, a.cache)
-        except Exception as e:  # keep going; the map tolerates a missing layer
-            print("  failed:", e, file=sys.stderr)
-            raw[layer] = {"features": []}
+        for _ in range(4):
+            try:
+                feats = fetch(layer, a.cache)["features"]
+            except Exception as e:
+                print("  failed:", e, file=sys.stderr)
+                continue
+            if feats and all(field in f["properties"] for f in feats):
+                raw[layer] = {"features": feats}
+                break
+            print("  reply was empty or from another layer", file=sys.stderr)
+        else:
+            sys.exit(f"Could not get {layer}; keeping the previous map data.")
 
     # ---- occurrences --------------------------------------------------------
     occ, details = [], {}
@@ -261,35 +273,6 @@ def main():
         occ.append(rec)
     occ.sort(key=lambda r: SIGNIFICANCE.get(r["s"], ("", 0))[1])
 
-    # ---- licences -----------------------------------------------------------
-    lic_feats = []
-    kinds = {
-        "grl_lic_minerals_exploitation": "exploitation",
-        "grl_lic_minerals_exploration": "exploration",
-        "grl_lic_minerals_exploration_small": "small-scale",
-        "grl_lic_applications": "application",
-    }
-    for layer, kind in kinds.items():
-        for f in raw[layer]["features"]:
-            p = f["properties"]
-            if not f.get("geometry"):
-                continue
-            lic_feats.append({
-                "type": "Feature",
-                "geometry": geom_round(f["geometry"], tol=0.002 if kind == "exploration" else None),
-                "properties": {
-                    "kind": kind,
-                    "code": clean(p.get("liccode")),
-                    "owner": clean(p.get("ownername")),
-                    "status": clean(p.get("licstatus")),
-                    "type": clean(p.get("lictype")),
-                    "area": p.get("area"),
-                    "granted": clean(p.get("grantdate")),
-                    "expires": clean(p.get("expirydate")),
-                    "applied": clean(p.get("applicdate")),
-                },
-            })
-
     # ---- tracts -------------------------------------------------------------
     tracts = []
     for f in raw["gmom_tracts"]["features"]:
@@ -327,21 +310,13 @@ def main():
             },
         })
 
-    def dump(name, obj):
-        path = os.path.join(OUT, name)
-        with open(path, "w", encoding="utf-8") as fh:
-            json.dump(obj, fh, ensure_ascii=False, separators=(",", ":"))
-        print(f"wrote {name}: {os.path.getsize(path)/1024:.0f} KB", file=sys.stderr)
-
     dump("occurrences.json", occ)
     dump("occurrence-details.json", details)
-    dump("licences.geojson", {"type": "FeatureCollection", "features": lic_feats})
     dump("tracts.geojson", {"type": "FeatureCollection", "features": tracts})
     dump("towns.geojson", {"type": "FeatureCollection", "features": towns})
     dump("meta.json", {
         "geusSnapshot": dt.date.today().isoformat(),
-        "counts": {"occurrences": len(occ), "licences": len(lic_feats),
-                   "tracts": len(tracts), "towns": len(towns)},
+        "counts": {"occurrences": len(occ), "tracts": len(tracts), "towns": len(towns)},
         "source": "GEUS Greenland Mineral Resources Portal (data.geus.dk)",
     })
 

@@ -4,6 +4,7 @@ on:
   schedule:
     - cron: "17 */3 * * *"     # news headlines every 3 hours
     - cron: "40 4 * * 1"       # GEUS map data every Monday
+    - cron: "50 5 * * *"       # licence register every day
   workflow_dispatch: {}
 
 permissions:
@@ -27,6 +28,11 @@ jobs:
       - name: Refresh GEUS map data (weekly run or manual)
         if: github.event.schedule == '40 4 * * 1' || github.event_name == 'workflow_dispatch'
         run: python3 scripts/build_geus_data.py
+        continue-on-error: true   # still save the headlines; the previous map data stays
+      - name: Check the licence register (daily run or manual)
+        if: github.event.schedule == '50 5 * * *' || github.event_name == 'workflow_dispatch'
+        run: python3 scripts/update_licences.py
+        continue-on-error: true
       - name: Commit changes
         run: |
           git config user.name "greenlandmetals-bot"

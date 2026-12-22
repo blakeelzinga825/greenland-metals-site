@@ -1,0 +1,196 @@
+{
+ "since": "2026-12-22",
+ "changes": [],
+ "watch": [
+  {
+   "id": "M-2",
+   "code": "MEL 2006-10",
+   "kind": "exploration",
+   "owner": "Nalunaq A/S",
+   "area": "32.31",
+   "end": "2026-12-31",
+   "outcome": "listed"
+  },
+  {
+   "id": "M-22",
+   "code": "MEL 2012-25",
+   "kind": "exploration",
+   "owner": "Major Precious Greenland A/S",
+   "area": "16",
+   "end": "2026-12-31",
+   "outcome": "listed"
+  },
+  {
+   "id": "M-24",
+   "code": "MEL 2012-29",
+   "kind": "exploration",
+   "owner": "Nikkeli Greenland A/S",
+   "area": "194",
+   "end": "2026-12-31",
+   "outcome": "listed"
+  },
+  {
+   "id": "M-36",
+   "code": "MEL 2015-08",
+   "kind": "exploration",
+   "owner": "Dundas Titanium A/S",
+   "area": "2697.85",
+   "end": "2026-12-31",
+   "outcome": "listed"
+  },
+  {
+   "id": "M-37",
+   "code": "MEL 2015-17",
+   "kind": "exploration",
+   "owner": "Nalunaq A/S",
+   "area": "78",
+   "end": "2026-12-31",
+   "outcome": "listed"
+  },
+  {
+   "id": "M-76",
+   "code": "MEL 2019-59",
+   "kind": "exploration",
+   "owner": "NAIP West Exploration A/S",
+   "area": "827",
+   "end": "2026-12-31",
+   "outcome": "listed"
+  },
+  {
+   "id": "M-99",
+   "code": "MEL 2020-03",
+   "kind": "exploration",
+   "owner": "Disko Exploration Ltd.",
+   "area": "920.16",
+   "end": "2026-12-31",
+   "outcome": "listed"
+  },
+  {
+   "id": "M-MLSA-238",
+   "code": "MEL 2020-06",
+   "kind": "exploration",
+   "owner": "Black Angel Mining A/S",
+   "area": "77.67",
+   "end": "2026-12-31",
+   "outcome": "listed"
+  },
+  {
+   "id": "M-MLSA-106",
+   "code": "MEL 2020-10",
+   "kind": "exploration",
+   "owner": "Nikkeli Greenland A/S",
+   "area": "288",
+   "end": "2026-12-31",
+   "outcome": "listed"
+  },
+  {
+   "id": "M-MLSA-237",
+   "code": "MEL 2020-26",
+   "kind": "exploration",
+   "owner": "Black Angel Mining A/S",
+   "area": "52",
+   "end": "2026-12-31",
+   "outcome": "listed"
+  },
+  {
+   "id": "M-MLSA-254",
+   "code": "MEL 2020-32",
+   "kind": "exploration",
+   "owner": "Qaatsuitsup Ulloriaa",
+   "area": "192.29",
+   "end": "2026-12-31",
+   "outcome": "listed"
+  },
+  {
+   "id": "M-MLSA-271",
+   "code": "MEL 2020-36",
+   "kind": "exploration",
+   "owner": "Nalunaq A/S",
+   "area": "182.68",
+   "end": "2026-12-31",
+   "outcome": "listed"
+  },
+  {
+   "id": "M-252",
+   "code": "MEL 2020-64",
+   "kind": "exploration",
+   "owner": "Longland Resources Limited",
+   "area": "264",
+   "end": "2026-12-31",
+   "outcome": "listed"
+  },
+  {
+   "id": "M-MLSA-285",
+   "code": "MEL 2021-01",
+   "kind": "exploration",
+   "owner": "Copenhagen Minerals Inc.",
+   "area": "540",
+   "end": "2026-12-31",
+   "outcome": "listed"
+  },
+  {
+   "id": "M-MLSA-286",
+   "code": "MEL 2021-02",
+   "kind": "exploration",
+   "owner": "Gardaq A/S",
+   "area": "384.61",
+   "end": "2026-12-31",
+   "outcome": "listed"
+  },
+  {
+   "id": "M-MLSA-292",
+   "code": "MEL 2021-10",
+   "kind": "exploration",
+   "owner": "Major Precious Greenland A/S",
+   "area": "754",
+   "end": "2026-12-31",
+   "outcome": "listed"
+  },
+  {
+   "id": "M-MLSA-306",
+   "code": "MEL 2021-56",
+   "kind": "exploration",
+   "owner": "Anortech Inc.",
+   "area": "10.36",
+   "end": "2026-12-31",
+   "outcome": "listed"
+  },
+  {
+   "id": "M-MLSA-310",
+   "code": "MEL 2022-01",
+   "kind": "exploration",
+   "owner": "Gardaq A/S",
+   "area": "68.36",
+   "end": "2026-12-31",
+   "outcome": "listed"
+  },
+  {
+   "id": "M-MLSA-315",
+   "code": "MEL 2022-03",
+   "kind": "exploration",
+   "owner": "Greenroc Graphite Limited",
+   "area": "114.01",
+   "end": "2026-12-31",
+   "outcome": "listed"
+  },
+  {
+   "id": "M-MLSA-325",
+   "code": "MEL 2022-07",
+   "kind": "exploration",
+   "owner": "DALAROO METALS LTD Greenland",
+   "area": "17",
+   "end": "2026-12-31",
+   "outcome": "listed"
+  },
+  {
+   "id": "M-MLSA-322",
+   "code": "MEL 2022-08",
+   "kind": "exploration",
+   "owner": "Nalunaq A/S",
+   "area": "8.36",
+   "end": "2026-12-31",
+   "outcome": "listed"
+  }
+ ],
+ "checked": "2026-12-22"
+}
