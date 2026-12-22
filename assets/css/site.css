@@ -101,7 +101,7 @@ figcaption a { color: inherit; }
 .map-page .site-nav { padding: 0 18px 6px; }
 .brand { display: flex; align-items: center; gap: 12px; color: #fff; text-decoration: none; white-space: nowrap; font: 700 21px/1 var(--display); }
 .brand:hover { color: #fff; }
-.brand svg { display: block; height: 46px; width: auto; flex: none; }
+.brand svg { display: block; height: 50px; width: auto; flex: none; }
 .nav-links { display: flex; gap: clamp(13px, 1.75vw, 26px); margin-left: auto; font-size: 15px; }
 .nav-links a { color: #e4eae9; text-decoration: none; padding: 8px 0 6px; border-bottom: 3px solid transparent; }
 .nav-links a:hover { color: #fff; border-color: #64757c; }
@@ -115,7 +115,11 @@ figcaption a { color: inherit; }
   .nav-links a, .nav-links a:hover { padding: 12px 0; border-bottom: 1px solid #3b4d57; }
   .nav-links a[aria-current="page"] { border-color: #d98a60; }
   .brand { font-size: 19px; gap: 10px; }
-  .brand svg { height: 40px; }
+  .brand svg { height: 42px; }
+}
+@media (max-width: 350px) {
+  .brand { font-size: 17px; gap: 8px; }
+  .brand svg { height: 36px; }
 }
 
 /* ---------- controls ---------- */
