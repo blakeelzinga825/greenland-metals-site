@@ -83,9 +83,44 @@
     return out;
   }
 
-  function imgHtml(a, cls) {
-    if (!a.image || !/^https:\/\//.test(a.image)) return "";
-    return `<div class="${cls}"><img src="${esc(a.image)}" alt="" loading="lazy" referrerpolicy="no-referrer"></div>`;
+  /* ---------- pictures ---------- */
+  // Every story starts with our own small map. A publisher's picture replaces it once it has loaded.
+  const LOCATOR = { x0: -2414, x1: 2354, y0: -1480, y1: 1500 };   // frame of locator.svg, see scripts/build_locator_map.py
+  const MIN_PHOTO = 120;   // px: anything smaller is a tracking pixel or an icon
+  const places = { projects: new Map(), companies: [] };
+  function spot(lat, lon) {   // Lambert azimuthal equal area, km from 72 N 41 W
+    const r = Math.PI / 180, a = lat * r, o = (lon + 41) * r, c = 72 * r;
+    const k = 6371 * Math.sqrt(2 / (1 + Math.sin(c) * Math.sin(a) + Math.cos(c) * Math.cos(a) * Math.cos(o)));
+    const x = k * Math.cos(a) * Math.sin(o), y = -k * (Math.cos(c) * Math.sin(a) - Math.sin(c) * Math.cos(a) * Math.cos(o));
+    return [(x - LOCATOR.x0) / (LOCATOR.x1 - LOCATOR.x0) * 100, (y - LOCATOR.y0) / (LOCATOR.y1 - LOCATOR.y0) * 100];
+  }
+  function whereIs(a) {   // the projects a story names, or else where the company it names holds licences
+    const named = a.projects.map(k => places.projects.get(k)).filter(Boolean);
+    if (named.length) return { label: named.map(p => p.short).slice(0, 2).join(", "), at: named.map(p => [p.lat, p.lon]) };
+    const co = places.companies.find(c => c.id === a.company) || places.companies.find(c => c.re.test(a.title));
+    return co && co.at.length ? { label: co.name + (co.licences ? " licences" : " projects"), at: co.at } : { label: "Greenland", at: [] };
+  }
+  function pictureHtml(a, cls) {
+    const w = whereIs(a), photo = /^https:\/\//.test(a.image || "") && !/globenewswire\.com\/newsroom\/ti\b/.test(a.image);
+    return `<figure class="${cls} pic"><div class="loc"><img src="assets/img/locator.svg" alt="">${w.at.map(p => { const [x, y] = spot(p[0], p[1]); return `<i style="left:${x.toFixed(1)}%;top:${y.toFixed(1)}%"></i>`; }).join("")}${
+      photo ? `<img class="photo" src="${esc(a.image)}" alt="" loading="lazy" referrerpolicy="no-referrer">` : ""}</div><figcaption>Map: ${esc(w.label)}</figcaption></figure>`;
+  }
+  function showPhoto(img) {
+    const ok = img.naturalWidth >= MIN_PHOTO && img.naturalHeight >= MIN_PHOTO / 2;
+    if (ok) img.closest(".pic").classList.add("has-photo"); else img.remove();
+  }
+  async function loadPlaces() {
+    const [pr, co, lic] = await Promise.all([getJSON("data/projects.json"), getJSON("data/companies.json"), getJSON("data/licences.geojson")]);
+    pr.projects.forEach(p => places.projects.set(p.id, { short: PROJECTS[p.id] ? PROJECTS[p.id].name : p.name, lat: p.lat, lon: p.lon }));
+    places.companies = co.companies.map(c => {
+      const own = (c.projects || []).map(id => places.projects.get(id)).filter(Boolean).map(p => [p.lat, p.lon]);
+      const held = own.length ? [] : lic.features.filter(f => c.owners.includes(f.properties.owner)).map(f => { const b = bounds(f.geometry); return [(b[1] + b[3]) / 2, (b[0] + b[2]) / 2]; });
+      return { id: c.id, name: c.name, re: new RegExp(c.match, "i"), at: own.length ? own : held, licences: !own.length };
+    });
+  }
+  function bounds(g) {
+    const pts = g.coordinates.flat(g.type === "Polygon" ? 1 : 2), xs = pts.map(p => p[0]), ys = pts.map(p => p[1]);
+    return [Math.min(...xs), Math.min(...ys), Math.max(...xs), Math.max(...ys)];
   }
   function tagsHtml(a) {
     const t = a.topics.filter(x => TOPIC_LABEL[x]).slice(0, 2).map(x => `<button type="button" class="tag" data-topic="${x}">${esc(TOPIC_LABEL[x])}</button>`);
@@ -106,20 +141,18 @@
       document.getElementById("more").hidden = true;
       return;
     }
-    // lead = most recent story with an image among the first 6 (or the first)
-    const leadA = list.slice(0, 6).find(a => a.image) || list[0];
-    lead.innerHTML = `${imgHtml(leadA, "img")}<div class="body">
+    const leadA = list[0];
+    lead.innerHTML = `${pictureHtml(leadA, "img")}<div class="body">
       <h2><a href="${esc(safeUrl(leadA.url))}" target="_blank" rel="noopener">${esc(leadA.title)}</a></h2>${metaHtml(leadA)}<div class="tags">${tagsHtml(leadA)}</div></div>`;
-    lead.classList.toggle("no-img", !lead.querySelector("img"));
-    const rest = list.filter(a => a !== leadA);
-    grid.innerHTML = rest.slice(0, state.shown).map(a => `<article class="ncard"><div class="nbody">${metaHtml(a)}<h3><a href="${esc(safeUrl(a.url))}" target="_blank" rel="noopener">${esc(a.title)}</a></h3><div class="tags">${tagsHtml(a)}</div></div>${imgHtml(a, "thumb")}</article>`).join("");
+    const rest = list.slice(1);
+    grid.innerHTML = rest.slice(0, state.shown).map(a => `<article class="ncard"><div class="nbody">${metaHtml(a)}<h3><a href="${esc(safeUrl(a.url))}" target="_blank" rel="noopener">${esc(a.title)}</a></h3><div class="tags">${tagsHtml(a)}</div></div>${pictureHtml(a, "thumb")}</article>`).join("");
     document.getElementById("result-line").textContent = `${fmt(list.length)} headline${list.length === 1 ? "" : "s"}${state.project ? " mentioning " + PROJECTS[state.project].name : ""}${state.topic !== "all" ? " in " + TOPIC_LABEL[state.topic] : ""}`;
     document.getElementById("more").hidden = rest.length <= state.shown;
-    /* a publisher's picture that won't load is taken out, leaving the text */
-    document.querySelectorAll("#lead img, #grid img").forEach(img => img.addEventListener("error", () => {
-      if (lead.contains(img)) lead.classList.add("no-img");
-      img.parentElement.remove();
-    }, { once: true }));
+    document.querySelectorAll("#lead .photo, #grid .photo").forEach(img => {
+      if (img.complete && img.naturalWidth) return showPhoto(img);
+      img.addEventListener("load", () => showPhoto(img), { once: true });
+      img.addEventListener("error", () => img.remove(), { once: true });
+    });
   }
 
   function renderTopics() {
@@ -209,7 +242,8 @@
   /* ---------- boot ---------- */
   document.getElementById("grid").innerHTML = '<div class="skeleton"></div>';
   renderMilestones();
-  getJSON("data/news.json").then(d => {
+  // without the place data the maps are simply left unmarked
+  Promise.all([getJSON("data/news.json"), loadPlaces().catch(console.error)]).then(([d]) => {
     merge(d.articles || [], false);
     if (state.all.length && (Date.now() - state.all[0]._d) / 864e5 > 30 && state.range < 90) state.range = 365;
     renderAll(d.updated);

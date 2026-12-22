@@ -58,6 +58,7 @@ Even without any automation the news page still shows fresh stories: each visito
 | Photos, captions and photo credits | `data/images.json`, files in `assets/img/photos/` |
 | Colours, fonts and shared styles | top of `assets/css/site.css` |
 | Link preview pictures (1200 × 630) | `assets/img/share/` |
+| Small map beside news stories (shown unless the publisher's own picture loads) | `assets/img/locator.svg`, drawn by `scripts/build_locator_map.py` |
 | News search terms and RSS feeds | top of `scripts/update_news.py` (`GDELT_QUERIES`, `FEEDS`) |
 
 Project `status` values: `operating`, `development`, `advanced`, `dormant`, `historic`. A project's `licenceCodes` lists the licences covering it, which the tracker page looks up in the register. A project's `geusId` links it to the official GEUS record so the geology and resource tables appear in its panel.

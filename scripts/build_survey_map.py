@@ -48,7 +48,9 @@ def path(g, mn=.8, e=.45):
     polys = [g["coordinates"]] if g["type"] == "Polygon" else g["coordinates"]
     out = []
     for poly in polys:
-        if min(c[1] for c in poly[0]) < -50: continue  # Antarctica wraps the projection's edge
+        if max(c[1] for c in poly[0]) < 0: continue  # Antarctica wraps the projection's edge
+        poly = [q for q in ([c for c in r if c[1] > 20] for r in poly) if len(q) > 2]  # far south of the frame
+        if not poly: continue
         b = [P(*c[:2]) for c in poly[0]]
         if max(p[0] for p in b) < 0 or min(p[0] for p in b) > W or max(p[1] for p in b) < 0 or min(p[1] for p in b) > H: continue
         for i, r in enumerate(poly):
