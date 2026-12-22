@@ -17,6 +17,9 @@
    "group": "precious",
    "operator": "Amaroq Ltd (Nalunaq A/S)",
    "licence": "MIN 2003-05 (exploitation, expires 2033)",
+   "licenceCodes": [
+    "MIN 2003-05"
+   ],
    "periods": [
     [
      2004,
@@ -61,6 +64,9 @@
    "group": "industrial",
    "operator": "Lumina Sustainable Materials A/S",
    "licence": "MIN 2015-39 (exploitation, expires 2045)",
+   "licenceCodes": [
+    "MIN 2015-39"
+   ],
    "periods": [
     [
      2019,
@@ -99,6 +105,9 @@
    "group": "critical",
    "operator": "Critical Metals Corp (Nasdaq: CRML)",
    "licence": "MIN 2020-54 (exploitation, expires 2050)",
+   "licenceCodes": [
+    "MIN 2020-54"
+   ],
    "periods": [],
    "summary": "One of the world's largest rare earth deposits, hosted in layered eudialyte-rich kakortokite of the 1.16-billion-year-old Ilimaussaq intrusion. The deposit is notably rich in heavy rare earths (dysprosium, terbium, yttrium) and low in uranium. Greenland's government approved the mining and closure plans in October 2026, valid through 2050.",
    "facts": [
@@ -138,6 +147,9 @@
    "group": "ferro",
    "operator": "Greenland Resources Inc. (TSX: MOLY)",
    "licence": "MIN 2025-115 (30-year exploitation licence, granted June 2025)",
+   "licenceCodes": [
+    "MIN 2025-115"
+   ],
    "periods": [],
    "summary": "A large porphyry molybdenum deposit in the mountains of East Greenland, planned as an open-pit mine supplying European steelmakers. A definitive feasibility study by Tetra Tech underpins the plan, and the project is listed as a priority under the EU's RESourceEU plan.",
    "facts": [
@@ -175,6 +187,9 @@
    "group": "industrial",
    "operator": "GreenRoc Strategic Materials (Greenland Graphite A/S)",
    "licence": "MIN 2026-03 (30-year exploitation licence, granted Dec 2025)",
+   "licenceCodes": [
+    "MIN 2026-03"
+   ],
    "periods": [
     [
      1915,
@@ -213,6 +228,9 @@
    "group": "industrial",
    "operator": "Greenland Anorthosite Mining A/S (Jean Boulle Group with Greenlandic and Danish state funds)",
    "licence": "MIN 2025-63 (30-year exploitation licence, granted May 2025)",
+   "licenceCodes": [
+    "MIN 2025-63"
+   ],
    "periods": [],
    "summary": "A planned anorthosite quarry whose crushed rock would replace kaolin in the glass-fibre industry and could one day offer a lower-carbon route to aluminium than bauxite. Greenland's minister hoped the mine would be operating within about five years of the 2025 licence.",
    "facts": [
@@ -246,6 +264,9 @@
    "group": "ferro",
    "operator": "80 Mile plc (Dundas Titanium A/S)",
    "licence": "MIN 2021-08 (exploitation, expires 2050)",
+   "licenceCodes": [
+    "MIN 2021-08"
+   ],
    "periods": [],
    "summary": "Ilmenite-rich black beach sands, eroded from dark igneous sills and concentrated in raised beaches along the coast of Melville Bay. A trial shipment was made in 2019, but bulk production awaits a permanent port.",
    "facts": [
@@ -279,6 +300,9 @@
    "group": "base",
    "operator": "Ironbark A/S (exploitation licence holder)",
    "licence": "MIN 2016-30 (exploitation, expires 2046)",
+   "licenceCodes": [
+    "MIN 2016-30"
+   ],
    "periods": [],
    "summary": "One of the world's largest undeveloped zinc deposits and among the most northerly mineral deposits on Earth, only about 800 km from the North Pole. Shipping is limited to a few weeks a year, and the project remains undeveloped; reporting in early 2026 noted a relinquishment notice filed in December 2025.",
    "facts": [
@@ -313,6 +337,9 @@
    "group": "gem",
    "operator": "Greenland Ruby A/S (in bankruptcy administration)",
    "licence": "MIN 2014-21 (exploitation)",
+   "licenceCodes": [
+    "MIN 2014-21"
+   ],
    "periods": [
     [
      2017,
@@ -347,14 +374,14 @@
    ],
    "group": "critical",
    "operator": "Energy Transition Minerals (Greenland Minerals A/S)",
-   "licence": "Exploration licence; renewal proposed for rejection (2026)",
+   "licence": "None current; renewal request rejected June 2026",
    "periods": [
     [
      1958,
      1980
     ]
    ],
-   "summary": "A giant rare earth deposit that also contains uranium. Uranium was found here in 1955, and test mining and a trial adit followed between 1958 and 1980. After Greenland's 2021 election the Uranium Act banned uranium exploration and mining, effectively blocking the project; the company launched arbitration in 2023, and in April 2026 the government issued a draft decision to decline renewing its licence.",
+   "summary": "A giant rare earth deposit that also contains uranium. Uranium was found here in 1955, and test mining and a trial adit followed between 1958 and 1980. After Greenland's 2021 election the Uranium Act banned uranium exploration and mining, effectively blocking the project; the company launched arbitration in 2023, and in June 2026 the government rejected its request to renew the exploration licence.",
    "facts": [
     "JORC (2012) resource: 673 Mt at 0.86% rare earths, about 1 billion t across the Ilimaussaq zones",
     "Uranium Act (December 2021) bans uranium above 100 ppm in exploration and mining",
@@ -362,8 +389,8 @@
    ],
    "sources": [
     {
-     "title": "Kitco/Reuters: ETM faces likely licence renewal rejection (Apr 2026)",
-     "url": "https://www.kitco.com/news/off-the-wire/2026-04-07/energy-transition-minerals-faces-likely-licence-renewal-rejection"
+     "title": "Kitco/Reuters: Greenland rejects ETM's request for licence renewal (Jun 2026)",
+     "url": "https://www.kitco.com/news/off-the-wire/2026-06-26/greenland-rejects-energy-transition-minerals-request-licence-renewal"
     },
     {
      "title": "Mining Weekly: Key procedural decision in Kvanefjeld case (Oct 2025)",
@@ -389,6 +416,9 @@
    "group": "precious",
    "operator": "Greenland Mines Ltd (Nasdaq: GRML)",
    "licence": "Exploration licence",
+   "licenceCodes": [
+    "MEL 2007-01"
+   ],
    "periods": [],
    "summary": "The Skaergaard intrusion is one of the most studied rock bodies in geology, first described by Lawrence Wager after the 1930–31 British Arctic Air Route Expedition. A thin, continuous 'Platinova reef' of palladium, gold and platinum runs through its layered gabbro. Greenland Mines drilled an expanded programme in 2026.",
    "facts": [
@@ -418,6 +448,9 @@
    "group": "critical",
    "operator": "Greenland Mines Ltd (acquired from Neo Performance Materials, 2026)",
    "licence": "Exploration licence (191 km²)",
+   "licenceCodes": [
+    "MEL 2020-32"
+   ],
    "periods": [],
    "summary": "A carbonatite complex enriched in neodymium and praseodymium, the rare earths used in permanent magnets. Greenland Mines closed its $35 million acquisition in September 2026 and is working toward a pre-feasibility study.",
    "facts": [
@@ -451,6 +484,9 @@
    "group": "base",
    "operator": "Amaroq Ltd (West Greenland Hub)",
    "licence": "Exploration licences (Black Angel Mining A/S)",
+   "licenceCodes": [
+    "MEL 2020-26"
+   ],
    "periods": [
     [
      1973,
@@ -492,6 +528,14 @@
    "group": "base",
    "operator": "80 Mile plc (JV partner USFM Corporation)",
    "licence": "Exploration licence (about 3,015 km²)",
+   "licenceCodes": [
+    "MEL 2012-29",
+    "MEL 2017-01",
+    "MEL 2018-16",
+    "MEL 2019-116",
+    "MEL 2020-10",
+    "MEL 2024-30"
+   ],
    "periods": [],
    "summary": "Flood basalts on Disko and Nuussuaq swallowed carbon-rich sediments, producing rare native (metallic) iron and nickel-copper sulphides, a setting often compared with Norilsk in Siberia. KoBold Metals partnered on the project from 2021; in 2026 80 Mile began drilling holes up to 1,000 m deep with a new US joint-venture partner.",
    "facts": [
@@ -521,6 +565,9 @@
    "group": "base",
    "operator": "Amaroq Ltd (from 80 Mile, 2025)",
    "licence": "Exploration licence",
+   "licenceCodes": [
+    "MEL 2011-31"
+   ],
    "periods": [],
    "summary": "Zinc-lead-silver showings in the same carbonate belt that hosts the Black Angel deposit, folded into Amaroq's West Greenland Hub.",
    "facts": [
@@ -577,6 +624,9 @@
    "group": "critical",
    "operator": "No active developer",
    "licence": "",
+   "licenceCodes": [
+    "MEL 2019-18"
+   ],
    "periods": [],
    "summary": "A huge, low-grade tantalum-niobium-rare earth deposit in a Gardar-age syenite centre, one of several world-class alkaline intrusions that make South Greenland a rare-metal province.",
    "facts": [
@@ -630,6 +680,9 @@
    "group": "precious",
    "operator": "Amaroq Ltd",
    "licence": "Exploration licence",
+   "licenceCodes": [
+    "MEL 2019-113"
+   ],
    "periods": [],
    "summary": "A high-grade gold prospect on the remote south-east coast and one of Amaroq's priority exploration targets in the Ketilidian gold belt.",
    "facts": [
