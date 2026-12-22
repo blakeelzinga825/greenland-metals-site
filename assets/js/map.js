@@ -8,6 +8,7 @@
 
   const CURRENT_YEAR = new Date().getFullYear();
   const GL_BOUNDS = L.latLngBounds([59.2, -74], [83.8, -11]);
+  const GL_FIT = { paddingTopLeft: [20, 60], paddingBottomRight: [20, 80] };
   const DATA = "data/";
 
   const state = {
@@ -27,11 +28,12 @@
 
   /* ---------------- map + basemaps ---------------- */
   const map = L.map("map", {
-    zoomControl: false, minZoom: 2, maxZoom: 15, worldCopyJump: false,
+    zoomControl: false, maxZoom: 15, worldCopyJump: false,
     zoomSnap: 0.25, zoomDelta: 0.5,
     attributionControl: true
   });
   window.GM.wheelZoom(map, { surface: document.querySelector(".map-wrap") });
+  window.GM.limitMap(map, GL_BOUNDS, GL_FIT);
   L.control.zoom({ position: "bottomright" }).addTo(map);
   L.control.scale({ position: "bottomright", imperial: false }).addTo(map);
   map.attributionControl.setPrefix('<a href="https://leafletjs.com">Leaflet</a>');
@@ -153,7 +155,7 @@
   fitGreenland(false);
 
   function fitGreenland(animate) {
-    map.fitBounds(GL_BOUNDS, { animate: !!animate, paddingTopLeft: [20, 60], paddingBottomRight: [20, 80] });
+    map.fitBounds(GL_BOUNDS, { animate: !!animate, ...GL_FIT });
   }
 
   /* ---------------- canvas occurrence layer ---------------- */

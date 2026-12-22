@@ -117,6 +117,7 @@
   function miniMap(list, own) {
     const map = L.map("co-map", { scrollWheelZoom: false, zoomSnap: 0.25, maxZoom: 13 }).setView([72, -40], 3);
     window.GM.wheelZoom(map, { pageScrolls: true });
+    window.GM.limitMap(map, L.latLngBounds([59.2, -74], [83.8, -11]), { padding: [10, 10] });
     map.attributionControl.setPrefix('<a href="https://leafletjs.com">Leaflet</a>');
     map.createPane("landPane").style.zIndex = 300;
     getJSON(DATA + "basemap-dark.geojson").then(gj => L.geoJSON(gj, {
