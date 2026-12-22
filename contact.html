@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Contact | Greenland Metals</title>
+<meta name="description" content="Get in touch with Greenland Metals: questions, corrections, news tips, advertising and sponsorship, or enquiries about the greenlandmetals.com domain.">
+<meta name="theme-color" content="#08101c">
+<link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
+<link rel="preload" href="assets/fonts/inter-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="assets/css/site.css">
+<link rel="stylesheet" href="assets/css/contact.css">
+</head>
+<body>
+<header class="site-nav">
+  <a class="brand" href="index.html" aria-label="Greenland Metals home"><span data-logo></span><span class="brand-name">Greenland <b>Metals</b></span></a>
+  <button class="nav-toggle" aria-expanded="false" aria-controls="nav-links">Menu</button>
+  <nav class="nav-links" id="nav-links" aria-label="Main">
+    <a href="index.html">Mineral Map</a>
+    <a href="companies.html">Companies</a>
+    <a href="news.html">In the News</a>
+    <a href="history.html">History &amp; Guide</a>
+    <a href="contact.html" aria-current="page">Contact</a>
+  </nav>
+</header>
+
+<section class="page-hero">
+  <div class="inner">
+    <div class="kicker">Contact</div>
+    <h1>Get in touch</h1>
+    <p class="lede">Have a question, spotted a mistake, or want to work together? Send a message and it goes straight to the person who runs this site.</p>
+  </div>
+</section>
+
+<main class="container contact-layout">
+  <section class="contact-card" aria-labelledby="form-title">
+    <h2 id="form-title">Send a message</h2>
+    <!-- Messages are delivered by Formspree. The form ID at the end of "action" decides whose inbox they reach. -->
+    <form id="contact-form" action="https://formspree.io/f/xwlbrjdj" method="POST">
+      <div class="row">
+        <div class="field"><label for="c-name">Name</label>
+          <input class="input" id="c-name" name="name" type="text" autocomplete="name" maxlength="120" required></div>
+        <div class="field"><label for="c-email">Email</label>
+          <input class="input" id="c-email" name="email" type="email" autocomplete="email" maxlength="200" required></div>
+      </div>
+      <div class="field"><label for="c-topic">What is it about?</label>
+        <select class="select" id="c-topic" name="topic">
+          <option value="General question" data-key="general">General question</option>
+          <option value="Correction or news tip" data-key="correction">Correction or news tip</option>
+          <option value="Company profile update" data-key="company">Company profile update</option>
+          <option value="Advertise or sponsor" data-key="advertise">Advertise or sponsor</option>
+          <option value="Interested in this domain" data-key="domain">Interested in this domain</option>
+        </select></div>
+      <div class="field"><label for="c-message">Message</label>
+        <textarea class="input" id="c-message" name="message" rows="7" maxlength="5000" required></textarea></div>
+      <div class="extra-field" aria-hidden="true"><label for="c-extra">Leave this empty</label>
+        <input id="c-extra" name="_gotcha" type="text" tabindex="-1" autocomplete="off"></div>
+      <div class="send-row">
+        <button class="btn primary" type="submit" id="c-send">Send message</button>
+        <p class="tiny muted">Your details are only used to reply to you. Messages are delivered by <a href="https://formspree.io/" target="_blank" rel="noopener">Formspree</a>.</p>
+      </div>
+      <p class="form-status" id="c-status" role="status" hidden></p>
+    </form>
+    <div class="form-done" id="c-done" tabindex="-1" hidden>
+      <h3>Message sent</h3>
+      <p>Thank you. Your message has been sent, and any reply will go to the email address you gave.</p>
+      <button class="btn" type="button" id="c-again">Send another message</button>
+    </div>
+  </section>
+
+  <aside class="contact-side" aria-label="Other ways to get in touch">
+    <div class="side-block"><h3>Connect on LinkedIn</h3>
+      <p>Prefer LinkedIn? Connect or send a message there.</p>
+      <a class="btn" href="https://www.linkedin.com/in/blake-elzinga/" target="_blank" rel="noopener">Open LinkedIn profile</a></div>
+    <div class="side-block"><h3>Advertise or sponsor</h3>
+      <p>Reach readers who follow Greenland's mines, metals and exploration companies.</p>
+      <a href="#contact-form" data-topic="advertise">Ask about advertising</a></div>
+    <div class="side-block"><h3>Interested in this domain?</h3>
+      <p>Enquiries about greenlandmetals.com are welcome.</p>
+      <a href="#contact-form" data-topic="domain">Ask about the domain</a></div>
+    <div class="side-block"><h3>Looking for a mining company?</h3>
+      <p>This site is independent of the companies it covers. Their own contact details are on their profiles.</p>
+      <a href="companies.html">Browse companies</a></div>
+  </aside>
+</main>
+
+<footer class="site-footer">
+  <div class="inner">
+    <div><a class="brand" href="index.html"><span data-logo></span><span class="brand-name">Greenland <b>Metals</b></span></a>
+      <p>An educational guide to Greenland's minerals, mining and natural wealth. Not investment advice.</p></div>
+    <div><h4>Explore</h4><ul><li><a href="index.html">Interactive mineral map</a></li><li><a href="companies.html">Mining companies</a></li><li><a href="news.html">Mining news</a></li><li><a href="history.html">History &amp; mineral guide</a></li><li><a href="contact.html">Contact</a></li></ul></div>
+    <div><h4>Get in touch</h4><ul><li><a href="contact.html?topic=correction">Report a correction</a></li><li><a href="contact.html?topic=advertise">Advertise or sponsor</a></li><li><a href="contact.html?topic=domain">Domain enquiries</a></li></ul></div>
+  </div>
+</footer>
+
+<script src="assets/js/common.js"></script>
+<script src="assets/js/contact.js"></script>
+<script data-goatcounter="https://greenlandmetals.goatcounter.com/count"
+        async src="//gc.zgo.at/count.js"></script>
+</body>
+</html>
