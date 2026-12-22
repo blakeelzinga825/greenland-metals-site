@@ -59,10 +59,13 @@
   .ar-facts dd { padding-bottom: 6pt; }
   figcaption, .data, .data th, .data tbody th, .ar-note, .small, .ar-quote footer, .ar-facts .small { font-size: 8.5pt; }
   .data td, .data tbody th { padding-block: 4pt; }
-  .data tr, .ar-projects article, .ar-quote, .ar-end > div { break-inside: avoid; }
+  .data tr, .ar-quote, .ar-end > div { break-inside: avoid; }
+  #ar-body .data .num { white-space: nowrap; }
+  #ar-body .data thead .num { white-space: normal; }
   .data thead { display: table-header-group; }
   .ar-projects { grid-template-columns: 1fr 1fr; gap: 12pt 18pt; margin-top: 8pt; }
   .ar-end { grid-template-columns: 1fr 1fr; }
+  .ar-projects p { orphans: 3; widows: 3; }
   a { color: inherit; text-decoration: none; }
   .sym, .mine { print-color-adjust: exact; -webkit-print-color-adjust: exact; }
 }
