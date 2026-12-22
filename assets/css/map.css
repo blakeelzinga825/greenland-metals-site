@@ -125,7 +125,9 @@ body.map-page { height: 100vh; height: 100dvh; overflow: hidden; }
 .tour-item .tsteps { font-size: 11.5px; color: var(--accent); margin-top: 8px; }
 
 /* ---------- Map area ---------- */
-.map-wrap { position: relative; flex: 1; min-width: 0; }
+/* isolation keeps the map's own buttons underneath the side panels */
+.map-wrap { position: relative; flex: 1; min-width: 0; isolation: isolate; }
+#btn-mapopts { display: none; }
 #map { position: absolute; inset: 0; background: #0a1422; }
 .leaflet-container { font-family: var(--font); background: #0a1422; }
 .leaflet-control-attribution { background: rgba(8,16,28,0.75) !important; color: var(--muted) !important; font-size: 10.5px; }
@@ -311,8 +313,15 @@ body.map-page { height: 100vh; height: 100dvh; overflow: hidden; }
   .legend .lg-grid { grid-template-columns: 1fr; }
 }
 @media (max-width: 560px) {
-  .map-topright .basemaps { display: none; }
-  .legend { display: none; }
+  #btn-mapopts { display: inline-flex; }
+  .map-topright .basemaps, .legend { display: none; }
+  .opts-open .count-pill { display: none; }
+  .opts-open .map-topright .basemaps { display: flex; position: absolute; top: 44px; right: 0; background: var(--panel-solid); }
+  .opts-open .basemaps button { padding: 9px 12px; font-size: 13.5px; }
+  .opts-open .legend { display: block; top: 106px; bottom: auto; left: 12px; right: 12px; max-width: none; background: var(--panel-solid); }
+  .opts-open .legend .lg-grid { grid-template-columns: 1fr 1fr; }
+  .opts-open .legend.min .lg-body { display: block; }
+  .opts-open .legend #lg-toggle { display: none; }
   .timebar.on { width: calc(100% - 24px); }
   .tour-card { left: 12px; right: 12px; width: auto; bottom: 80px; }
 }

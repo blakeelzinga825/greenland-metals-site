@@ -49,6 +49,8 @@ Even without any automation the news page still shows fresh stories: each visito
 | Guided map tours | `data/tours.json` |
 | Geological province and ice popups (text, colours, linked projects) | `data/geology-guide.json` |
 | Hand-picked "key story" headlines (always kept) | `data/news-seed.json` |
+| Google sitemap (add a line for every new page or company profile) | `sitemap.xml` |
+| Link preview pictures (1200 × 630) | `assets/img/share/` |
 | News search terms and RSS feeds | top of `scripts/update_news.py` (`GDELT_QUERIES`, `FEEDS`) |
 
 Project `status` values: `operating`, `development`, `advanced`, `dormant`, `historic`. A project's `geusId` links it to the official GEUS record so the geology and resource tables appear in its panel.
