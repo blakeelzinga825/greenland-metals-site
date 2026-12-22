@@ -1,0 +1,68 @@
+/* Greenland Metals: area report, on screen and on paper */
+.ar-meta { margin-top: 14px; color: var(--text-2); font-size: 15px; }
+.ar-form { display: flex; flex-wrap: wrap; align-items: end; gap: 12px; margin-top: 24px; }
+.ar-form label { font-size: 14px; font-weight: 600; width: 150px; }
+.ar-form .input, .ar-form .select { display: block; margin-top: 4px; font-weight: 400; font-size: 16px; }
+.ar-error { margin-top: 12px; color: var(--claim); font-weight: 600; }
+.page-hero #ar-actions { margin-top: 14px; }
+#ar-body > section { padding-block: clamp(30px, 3.6vw, 52px); border-top: 1px solid var(--navy); }
+.ar-cols { display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr); gap: clamp(26px, 4vw, 60px); align-items: start; }
+.ar-map { display: block; width: 100%; max-width: 640px; height: auto; print-color-adjust: exact; -webkit-print-color-adjust: exact; }
+.ar-map text { font-family: var(--font); fill: var(--navy); text-anchor: middle; paint-order: stroke; stroke: #f8faf9; stroke-width: 3.5px; stroke-linejoin: round; }
+.ar-map .ar-l-project { font-family: var(--display); font-weight: 700; }
+.ar-map .ar-l-town { font-weight: 600; }
+.ar-map .ar-l-no { font-weight: 600; fill: var(--claim); }
+.ar-map .ar-l-licence { font-style: italic; fill: var(--text-2); }
+.ar-facts { margin: 18px 0 0; border-top: 2px solid var(--navy); }
+.ar-facts dt { font: 700 17px/1.4 var(--display); padding-top: 12px; }
+.ar-facts dd { margin: 3px 0 0; padding-bottom: 12px; border-bottom: 1px solid var(--line); }
+.ar-projects { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 330px), 1fr)); gap: 26px clamp(24px, 3vw, 44px); margin-top: 20px; }
+.ar-projects h3 { display: flex; align-items: center; gap: 9px; }
+.ar-projects .mine { flex: none; }
+.ar-projects p { margin-top: 6px; }
+#ar-body .wide { margin-top: 20px; }
+.ar-sites .ar-no { color: var(--claim); font-weight: 600; width: 46px; }
+.ar-com .sym { vertical-align: -2px; margin-right: 7px; }
+.ar-note { margin-top: 12px; font-size: 14.5px; color: var(--muted); }
+#ar-quote h3 { margin-top: 34px; }
+.ar-quote { margin: 10px 0 0; max-width: 46em; }
+.ar-quote footer { margin-top: 8px; font-size: 14.5px; color: var(--muted); }
+.ar-end { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 30px clamp(26px, 4vw, 60px); }
+.ar-end h2 { font-size: 24px; }
+.ar-end ul { margin: 14px 0; padding-left: 18px; }
+.ar-end li { margin-bottom: 7px; }
+
+@media (max-width: 900px) { .ar-cols, .ar-end { grid-template-columns: minmax(0, 1fr); } }
+@media (max-width: 760px) {
+  .ar-form label { flex: 1 1 130px; width: auto; }
+  .ar-sites .ar-no { float: left; width: auto; margin-right: 8px; }
+  #ar-body td[data-label]::before { content: attr(data-label) ": "; color: var(--muted); }
+}
+
+@media print {
+  @page { size: A4; margin: 14mm 13mm; }
+  :root { --bg: #fff; --paper: #fff; }
+  body { font-size: 10pt; line-height: 1.4; }
+  .site-nav, .site-footer, .ar-form, .ar-error, #ar-actions, #ar-more button { display: none !important; }
+  .container, .page-hero .inner { padding-inline: 0; max-width: none; }
+  .page-hero { padding: 0 0 10pt; }
+  .page-hero h1 { font-size: 24pt; }
+  .page-hero p.lede { font-size: 11.5pt; margin-top: 6pt; max-width: none; }
+  .ar-meta { margin-top: 5pt; font-size: 10pt; }
+  #ar-body > section { padding-block: 12pt; }
+  main h2, .ar-end h2 { font-size: 15pt; }
+  main h2, main h3 { break-after: avoid; }
+  main h3 { font-size: 12pt; }
+  .ar-cols { grid-template-columns: 10.2cm minmax(0, 1fr); gap: 16pt; }
+  .ar-facts { margin-top: 8pt; }
+  .ar-facts dt { font-size: 11pt; padding-top: 6pt; }
+  .ar-facts dd { padding-bottom: 6pt; }
+  figcaption, .data, .data th, .data tbody th, .ar-note, .small, .ar-quote footer, .ar-facts .small { font-size: 8.5pt; }
+  .data td, .data tbody th { padding-block: 4pt; }
+  .data tr, .ar-projects article, .ar-quote, .ar-end > div { break-inside: avoid; }
+  .data thead { display: table-header-group; }
+  .ar-projects { grid-template-columns: 1fr 1fr; gap: 12pt 18pt; margin-top: 8pt; }
+  .ar-end { grid-template-columns: 1fr 1fr; }
+  a { color: inherit; text-decoration: none; }
+  .sym, .mine { print-color-adjust: exact; -webkit-print-color-adjust: exact; }
+}

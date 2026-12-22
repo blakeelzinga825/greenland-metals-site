@@ -181,7 +181,17 @@ body.map-page { height: 100vh; height: 100dvh; overflow: hidden; }
 .timebar { padding: 0; }
 .timebar.on { padding: 8px 10px; }
 .timebar:not(.on) #time-toggle { border: 0; padding: 9px 14px; }
-#time-toggle[aria-pressed="true"] { background: var(--text); border-color: var(--text); color: #fff; }
+.timebar:not(.on) #report-pick { border-width: 0 0 0 1px; padding: 9px 14px; }
+.timebar:not(.on) { gap: 0; }
+.timebar.on #report-pick { display: none; }
+.timebar .btn { white-space: nowrap; }
+.pick-note {
+  position: absolute; left: 50%; bottom: 74px; transform: translateX(-50%); z-index: 475; width: max-content; max-width: calc(100% - 24px);
+  background: var(--navy); color: #fff; padding: 9px 14px; font-size: 14.5px;
+}
+.pick-note :is(a, button) { color: #f0b08c; margin-left: 8px; font-size: inherit; }
+.picking #map, .picking #map * { cursor: crosshair !important; }
+#report-pick[aria-pressed="true"], #time-toggle[aria-pressed="true"] { background: var(--text); border-color: var(--text); color: #fff; }
 
 /* tour card */
 .tour-card {
@@ -318,6 +328,8 @@ body.map-page { height: 100vh; height: 100dvh; overflow: hidden; }
   .opts-open .legend.min .lg-body { display: block; }
   .opts-open .legend #lg-toggle { display: none; }
   .timebar { bottom: 42px; }
+  .pick-note { top: 58px; bottom: auto; }
+  .picking .count-pill { display: none; }
   .timebar.on { right: 12px; }
   .tour-card { left: 12px; right: 12px; width: auto; bottom: 80px; }
 }

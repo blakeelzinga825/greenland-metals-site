@@ -147,6 +147,10 @@
         <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>
         Mines by year
       </button>
+      <button class="btn small" id="report-pick" aria-pressed="false" title="Pick a spot and get a printable page about it">
+        <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="7"/><path d="M12 2v6M12 16v6M2 12h6M16 12h6"/></svg>
+        <span>Area report</span>
+      </button>
       <div class="time-controls" hidden>
         <button class="icon-btn btn small" id="time-play" aria-label="Play">▶</button>
         <div class="time-year" id="time-year">1950</div>
@@ -154,6 +158,8 @@
         <div class="time-caption" id="time-caption"></div>
       </div>
     </div>
+
+    <div class="pick-note" id="pick-note" role="status" hidden>Click a spot on the map to get a report on it. <button class="linkbtn" id="pick-cancel">Cancel</button> <a href="report.html">Type coordinates</a></div>
 
     <!-- tour card -->
     <div class="tour-card" id="tour-card" hidden>
