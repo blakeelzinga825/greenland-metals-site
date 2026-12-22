@@ -71,7 +71,8 @@ To preview locally: `python3 -m http.server 8000` in this folder, then open http
 * **Geological provinces:** simplified from the GEUS geological map of Greenland 1:500,000 (Kokfelt et al. 2013), with basement borders following Henriksen et al. 2009, GEUS Bulletin 18. **Ice cover:** Natural Earth 1:10m (public domain), adjusted where GEUS maps exposed rock.
 * **Project information:** company announcements and news reports, cited on each project.
 * **Headlines:** the GDELT Project DOC 2.0 API and publisher RSS feeds. Only titles and links are shown; every story links to its publisher.
-* **Map tiles:** Esri World Imagery / Topographic / Ocean basemaps and CARTO Dark (© OpenStreetMap contributors). Esri basemaps require attribution and are subject to Esri's terms of use; for a commercial or high-traffic site, consider an Esri developer account, MapTiler or Stadia Maps (change the URLs at the top of `assets/js/map.js`).
+* **Map tiles:** Esri World Imagery / Topographic / Ocean basemaps. Esri basemaps require attribution and are subject to Esri's terms of use; for a commercial or high-traffic site, consider an Esri developer account, MapTiler or Stadia Maps (change the URLs at the top of `assets/js/map.js`).
+* **Dark basemap:** `data/basemap-dark.geojson`, hosted with the site and built by `scripts/build_dark_basemap.py`. Coastline © OpenStreetMap contributors, under the [Open Database License](https://opendatacommons.org/licenses/odbl/1-0/); keep the attribution on the map page. Ice and distant land: Natural Earth (public domain) and GEUS.
 * **Libraries & fonts (bundled):** Leaflet 1.9.4 (BSD-2), Inter and Fraunces (SIL Open Font License).
 
 The site is educational and not investment advice. Project statuses were current as of December 2026; review `data/projects.json` periodically.
