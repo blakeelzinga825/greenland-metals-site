@@ -12,6 +12,7 @@ A complete, static website for **greenlandmetals.com** with these pages:
 | **Companies** | `companies.html`, `company.html?id=` | Register of the companies, with a profile for each. |
 | **Sources and methods** | `sources.html` | What occurrence, deposit, resource and reserve mean, how the data are processed, where published sources disagree, bibliography, photo credits. |
 | **Resource table** | `resources.html` | Published resource and reserve estimates side by side, with class, date, code, cut-off and source. Downloads as CSV. |
+| **Area report** | `report.html?lat=…&lon=…&r=…` | One printable page about any spot: occurrences, projects and licences within 10 to 100 km, the rock province, GEUS assessments and the closest towns. Opened from the map (*Area report*) or by typing coordinates. Reads the same data files as the map, so it needs no upkeep of its own. |
 | **Licence tracker** | `tracker.html` | Licences near their end date and what happened to them, a log of register changes (granted, extended, expired, new holder), and the stage and licence of every current project. |
 | **Contact** | `contact.html` | Contact form delivered by Formspree (the form ID is in the form's `action`), plus a LinkedIn link. `?topic=advertise`, `domain`, `correction` or `company` preselects the subject. |
 

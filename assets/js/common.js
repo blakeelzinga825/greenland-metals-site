@@ -112,6 +112,9 @@
     return date.toLocaleDateString("en-GB", { day: "numeric", month: "short", year: "numeric" });
   }
 
+  /* "Tanbreez" for "Tanbreez Rare Earth Project", for labels on maps */
+  function shortName(n) { return n.replace(/ (Rare Earth|Gold|Molybdenum|Graphite|Anorthosite|Ilmenite|Zinc|Ruby|Iron Ore|Coal|Copper|Lead-Zinc|Olivine|Marble|Niobium-Tantalum|Nickel-Copper-PGE|PGM–Gold|Zinc-Lead-Silver).*$/, "").replace(/\s*\(.*\)$/, ""); }
+
   /* Photo with a caption giving its date, collection, author and licence. key = an entry in data/images.json */
   function photo(images, key, cls, prefix) {
     const i = images[key];
@@ -133,6 +136,6 @@
     if (el) el.scrollIntoView();
   }
 
-  global.GM = { GROUPS, SIGNIFICANCE, STATUS, esc, safeUrl, fmt, drawSymbol, shapeSvg, mineSvg, initNav, getJSON, timeAgo, photo, cite, scrollToHash };
+  global.GM = { GROUPS, SIGNIFICANCE, STATUS, esc, safeUrl, fmt, drawSymbol, shapeSvg, mineSvg, shortName, initNav, getJSON, timeAgo, photo, cite, scrollToHash };
   document.addEventListener("DOMContentLoaded", initNav);
 })(window);

@@ -3,7 +3,7 @@
  */
 (function () {
   "use strict";
-  const { GROUPS, SIGNIFICANCE, STATUS, esc, safeUrl, fmt, drawSymbol, shapeSvg, mineSvg, getJSON, photo } = window.GM;
+  const { GROUPS, SIGNIFICANCE, STATUS, esc, safeUrl, fmt, drawSymbol, shapeSvg, mineSvg, shortName, getJSON, photo } = window.GM;
   let images = {}, references = {};
 
   const CURRENT_YEAR = new Date().getFullYear();
@@ -291,7 +291,6 @@
       html: `<div class="pin ${p.status} ${extraClass || ""}">${mineSvg(p.status, 24)}<div class="pin-label">${esc(shortName(p.name))} <i>${esc(PROJECT_CODE[p.id] || "")}</i></div></div>`
     });
   }
-  function shortName(n) { return n.replace(/ (Rare Earth|Gold|Molybdenum|Graphite|Anorthosite|Ilmenite|Zinc|Ruby|Iron Ore|Coal|Copper|Lead-Zinc|Olivine|Marble|Niobium-Tantalum|Nickel-Copper-PGE|PGM–Gold|Zinc-Lead-Silver).*$/, "").replace(/\s*\(.*\)$/, ""); }
 
   function buildPins() {
     state.projects.forEach(p => {
@@ -842,7 +841,7 @@
       <div id="d-geus"></div>
       ${p.sources && p.sources.length ? `<div class="d-sec"><h3>Sources</h3><div class="d-sources">${p.sources.map(s => `<a href="${esc(safeUrl(s.url))}" target="_blank" rel="noopener">${esc(s.title)}</a>`).join("")}${(p.refs || []).filter(id => references[id]).map(id => `<a href="sources.html#ref-${esc(id)}">${esc(references[id].short)}, in the bibliography</a>`).join("")}</div></div>` : ""}
       ${nearbyHtml(p.lat, p.lon, p.geusId)}
-      <div class="d-actions"><button class="btn small" data-zoom>Zoom here</button>${o ? `<button class="btn small" data-occ="${o.id}">Open GEUS record</button>` : ""}<button class="btn small" data-share>Copy link</button></div>`;
+      <div class="d-actions"><button class="btn small" data-zoom>Zoom here</button>${o ? `<button class="btn small" data-occ="${o.id}">Open GEUS record</button>` : ""}<button class="btn small" data-share>Copy link</button><a class="btn small" href="${reportUrl(p.lat, p.lon)}">Area report</a></div>`;
     if (o && o.d) loadDetails().then(d => {
       if (!state.selected || state.selected.id !== p.id) return;
       const el = document.getElementById("d-geus");
@@ -870,7 +869,7 @@
       </dl></div>
       <div id="d-geus">${o.d ? `<div class="d-sec"><span class="spinner" style="display:inline-block;vertical-align:middle"></span> <span class="muted small">Loading GEUS geology…</span></div>` : `<div class="d-sec"><p class="muted small">GEUS records the location and commodity of this site but publishes no description.</p></div>`}</div>
       ${nearbyHtml(o.lat, o.lon, o.id)}
-      <div class="d-actions"><button class="btn small" data-zoom>Zoom here</button><button class="btn small" data-share>Copy link</button>
+      <div class="d-actions"><button class="btn small" data-zoom>Zoom here</button><button class="btn small" data-share>Copy link</button><a class="btn small" href="${reportUrl(o.lat, o.lon)}">Area report</a>
       <a class="btn small" href="https://data.geus.dk/greenlanddb/webresources/mineral-resources/geolfeatureid/${encodeURIComponent(o.id)}" target="_blank" rel="noopener">GEUS database</a></div>
       <div class="d-sec tiny muted" style="border:0">Source: GEUS, Greenland Mineral Occurrence Map (GMOM).</div>`;
     if (o.d) loadDetails().then(d => {
@@ -1035,6 +1034,33 @@
     if (found.length === 1) found[0].l.openPopup();
   }
 
+  /* ---------------- area report: pick a spot, then open report.html for it ---------------- */
+  const reportUrl = (lat, lon) => `report.html?lat=${+lat.toFixed(4)}&lon=${+lon.toFixed(4)}`;
+  const pickBtn = document.getElementById("report-pick");
+  function setPicking(on) {
+    if (on) {
+      if (state.time.on) setTime(false);
+      if (state.tour) endTour();
+      closeDrawer(); map.closePopup();
+      if (window.innerWidth < 900 && !sidebar.classList.contains("collapsed")) sbt.click();
+    }
+    state.picking = on;
+    pickBtn.setAttribute("aria-pressed", on);
+    mapWrap.classList.toggle("picking", on);
+    document.getElementById("pick-note").hidden = !on;
+  }
+  pickBtn.addEventListener("click", () => setPicking(!state.picking));
+  document.getElementById("pick-cancel").addEventListener("click", () => setPicking(false));
+  document.addEventListener("keydown", e => { if (e.key === "Escape" && state.picking) setPicking(false); });
+  // caught before the markers and licences see it, so any spot can be picked
+  map.getContainer().addEventListener("click", e => {
+    if (!state.picking || e.target.closest(".leaflet-control") || map.dragging.moved()) return;
+    e.stopPropagation(); e.preventDefault();
+    const spot = map.mouseEventToLatLng(e);
+    setPicking(false);
+    location.href = reportUrl(spot.lat, spot.lng);
+  }, true);
+
   /* ---------------- URL hash ---------------- */
   let hashLock = false;
   function writeHash() {
@@ -1056,6 +1082,12 @@
     if (h.get("licence")) showLicences(h.get("licence").split("|"));
     else if (h.get("project")) select({ type: "project", id: h.get("project") }, true);
     else if (h.get("site")) select({ type: "occ", id: Number(h.get("site")) }, true);
+    else if (h.has("at") || h.has("pick")) {
+      const [lat, lon] = (h.get("at") || h.get("pick")).split(",").map(parseFloat);
+      if (isFinite(lat) && isFinite(lon)) map.setView([lat, lon], 8, { animate: false });
+      if (h.has("pick")) setPicking(true);
+      writeHash();
+    }
     else writeHash();
   }
 
