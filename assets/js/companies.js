@@ -105,15 +105,19 @@
   }
 
   function miniMap(list, own) {
-    const ESRI = "https://server.arcgisonline.com/ArcGIS/rest/services/";
-    const map = L.map("co-map", { scrollWheelZoom: false, zoomSnap: 0.25 }).setView([72, -40], 3);
+    const map = L.map("co-map", { scrollWheelZoom: false, zoomSnap: 0.25, maxZoom: 13 }).setView([72, -40], 3);
     window.GM.wheelZoom(map, { pageScrolls: true });
     map.attributionControl.setPrefix('<a href="https://leafletjs.com">Leaflet</a>');
-    L.tileLayer(ESRI + "World_Imagery/MapServer/tile/{z}/{y}/{x}", { maxZoom: 13, attribution: "Imagery &copy; Esri, Maxar, Earthstar Geographics" }).addTo(map);
+    map.createPane("landPane").style.zIndex = 300;
+    getJSON(DATA + "basemap-dark.geojson").then(gj => L.geoJSON(gj, {
+      renderer: L.canvas({ pane: "landPane", padding: 0.5 }), interactive: false,
+      attribution: 'Coastline &copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap contributors</a>, ice: Natural Earth, GEUS',
+      style: f => f.properties.id === "ice" ? { color: "#8fa5a9", weight: 0.7, fillOpacity: 1, fillColor: "#fbfcfb" } : { color: "#3a4a52", weight: 0.8, fillOpacity: 1, fillColor: "#d9d5c6" }
+    }).addTo(map)).catch(console.error);
     const b = L.latLngBounds([]);
     if (list.length) {
       const g = L.geoJSON({ type: "FeatureCollection", features: list }, {
-        style: f => f.properties.kind === "exploitation" ? { color: "#ffb48c", weight: 2.5, fillOpacity: 0.4 } : { color: "#ffffff", weight: 1.6, fillOpacity: 0.25 },
+        style: f => f.properties.kind === "exploitation" ? { color: "#8a4522", weight: 2.5, fillOpacity: 0.3 } : { color: "#1f4c60", weight: 1.6, fillOpacity: 0.2 },
         onEachFeature: (f, l) => l.bindTooltip(esc(f.properties.code))
       }).addTo(map);
       b.extend(g.getBounds());
