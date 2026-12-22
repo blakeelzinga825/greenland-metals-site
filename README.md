@@ -7,6 +7,7 @@ A complete, static website for **greenlandmetals.com** with three pages:
 | **Mineral Map** | `index.html` | Interactive map of Greenland with all 1,276 official GEUS mineral occurrences (metals, minerals, gemstones, energy minerals, industrial rocks), 31 featured mines and projects (operating, licensed, advanced, suspended, historic), every current mining/exploration licence, GEUS mineral-potential zones, towns, search, filters, statistics, a "time travel" slider (1850–2030) and guided tours. |
 | **In the News** | `news.html` | Auto-updating headline desk: topics (rare earths, critical minerals, gold & gems, uranium, geopolitics, licences, companies, environment), search, project tags that link to the map, coverage chart. |
 | **History & Guide** | `history.html` | 4,500-year mining timeline, a 16-mineral guide, a geology primer, how licensing works, FAQ. |
+| **Contact** | `contact.html` | Contact form delivered by Formspree (the form ID is in the form's `action`), plus a LinkedIn link. `?topic=advertise`, `domain`, `correction` or `company` preselects the subject. |
 
 No build step, no database, no server-side code. It runs on any static web host.
 
