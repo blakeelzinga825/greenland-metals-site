@@ -54,6 +54,7 @@ Even without any automation the news page still shows fresh stories: each visito
 | Commodity table on the geology page | `data/minerals-guide.json` |
 | Bibliography (a project, timeline entry or page cites an entry by its id) | `data/references.json` |
 | Resource table | `data/resources.json`. Type figures from the source document, not from a summary or the GEUS database, which has errors. Update `checked`, and the matching facts in `data/projects.json` and `data/companies.json` |
+| Company profiles | `data/companies.json`. Each statement in `about` and `facts` lists the keys of its `sources`. `kind` is `company` for the company's own statements, `independent` for news reports, `partner` or `register`. Update `sourcesChecked` after rechecking them |
 | Deposit profiles | The page itself, e.g. `kvanefjeld.html`. Update the “Checked against sources” date with it. Its map is drawn by `scripts/build_deposit_map.py`, and `page` in `data/projects.json` links it from the map |
 | Guided map tours | `data/tours.json` |
 | Geological provinces: text, colours (also used by both maps), linked projects | `data/geology-guide.json` |

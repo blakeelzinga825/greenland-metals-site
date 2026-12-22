@@ -12,6 +12,13 @@
 
   const tidy = t => t.replace(/\s+([,.;:!?%)])/g, "$1").replace(/\(\s+/g, "(").replace(/ - (?=[a-z])/g, "-");
 
+  /* every statement in a profile names its sources by key; "kind" says whose statement it is */
+  const KIND = { company: "Company", partner: "Partner company", register: "Register", independent: "" };
+  const KIND_NOTE = { company: "the company's own statement", partner: "a partner company's statement", register: "government register", independent: "independent site" };
+  const srcDate = d => !d ? "" : d.length === 7 ? new Date(d + "-15T12:00:00Z").toLocaleDateString("en-GB", { month: "short", year: "numeric" }) : fmtDate(d);
+  const srcLink = (s, label) => /^https?:/.test(s.url) ? ext(s.url, label) : `<a href="${esc(s.url)}">${label}</a>`;
+  const cited = c => x => `${esc(x.text.replace(/\.$/, ""))} <span class="cite">(${x.src.map(k => { const s = c.sources[k]; return srcLink(s, esc([KIND[s.kind] || s.title, srcDate(s.date)].filter(Boolean).join(", "))); }).join("; ")})</span>${x.text.endsWith(".") ? "." : ""}`;
+
   function licencesOf(c, gj) {
     const codes = c.codes || [];
     return gj.features.filter(f => c.owners.includes(f.properties.owner) || codes.includes(f.properties.code))
@@ -22,7 +29,7 @@
   function directory(data, lic) {
     const FILTERS = [["all", "All companies"], ["operating", "Producing"], ["development", "Mining licence"], ["advanced", "Exploring"], ["dormant", "Suspended"]];
     let filter = "all", q = "";
-    const list = data.companies.map(c => ({ c, n: licencesOf(c, lic).length, text: JSON.stringify([c.name, c.legal, c.tickers, c.tagline, c.about, c.extra]).toLowerCase() }));
+    const list = data.companies.map(c => ({ c, n: licencesOf(c, lic).length, text: JSON.stringify([c.name, c.legal, c.tickers, c.tagline, c.about.map(x => x.text), c.extra]).toLowerCase() }));
     function render() {
       $("co-filters").innerHTML = FILTERS.map(([k, l]) => `<button type="button" class="chip" data-f="${k}" aria-pressed="${k === filter}">${esc(l)} <span class="count">${k === "all" ? list.length : list.filter(x => x.c.stage === k).length}</span></button>`).join("");
       const shown = list.filter(x => (filter === "all" || x.c.stage === filter) && x.text.includes(q));
@@ -70,7 +77,8 @@
       .sort((a, b) => new Date(b.date) - new Date(a.date)).slice(0, 5);
 
     $("co-main").innerHTML = `
-      <section><h2>About</h2><p>${esc(c.about)}</p><ul class="co-facts">${c.facts.map(f => `<li>${esc(f)}</li>`).join("")}</ul></section>
+      <section><h2>About</h2><p>${c.about.map(cited(c)).join(" ")}</p><ul class="co-facts">${c.facts.map(f => `<li>${cited(c)(f)}</li>`).join("")}</ul>
+        <p class="co-src">“Company” marks the company's own statements. We checked that the source says this, not that it is correct.</p></section>
       <section><h2>Projects in Greenland</h2><div class="co-projects">${own.map(p => `<article class="co-proj">${stage(p.status, STATUS[p.status].label)}<h3>${esc(p.name)}</h3><div class="muted small">${esc(p.region)}</div>
         <div class="facts-row">${esc(p.commodities.slice(0, 4).join(", "))}</div>
         <a href="${p.url}">Open on the map</a></article>`).join("")}</div></section>
@@ -79,8 +87,10 @@
         ${L_.length ? licenceTable(L_) : ""}
         ${L_.length ? `<div class="co-more"><a class="btn small" href="${licUrl(codes)}">See ${L_.length === 1 ? "it" : "all " + L_.length} on the mineral map</a></div>` : ""}
         ${registerChecked ? `<p class="co-src">From the government licence register, last checked ${esc(fmtDate(registerChecked))}. <a href="tracker.html">See recent changes</a></p>` : ""}
-        ${c.ownerNote ? `<p class="co-src">${esc(c.ownerNote)}</p>` : ""}</section>
-      <section><h2>Latest news</h2>${items.length ? `<ul class="co-news">${items.map(a => `<li>${ext(a.url, esc(a.title))}<div>${esc(a.source)}, ${esc(fmtDate(a.date))}</div></li>`).join("")}</ul>` : `<p>No recent headlines.</p>`}</section>`;
+        ${c.ownerNote ? `<p class="co-src">${cited(c)(c.ownerNote)}</p>` : ""}</section>
+      <section><h2>Latest news</h2>${items.length ? `<ul class="co-news">${items.map(a => `<li>${ext(a.url, esc(a.title))}<div>${esc(a.source)}, ${esc(fmtDate(a.date))}</div></li>`).join("")}</ul>` : `<p>No recent headlines.</p>`}</section>
+      <section><h2>Sources</h2><ul class="co-sources">${Object.values(c.sources).map(s => `<li>${srcLink(s, esc(s.title))}<div>${esc([srcDate(s.date), KIND_NOTE[s.kind]].filter(Boolean).join(", "))}</div></li>`).join("")}</ul>
+        <p class="co-src">Last checked ${esc(fmtDate(data.sourcesChecked))}.</p></section>`;
 
     const row = (label, html) => `<div><dt>${esc(label)}</dt><dd>${html}</dd></div>`;
     $("co-side").innerHTML = `<div class="co-panel"><h2>Contact</h2><dl class="co-contact">

@@ -28,6 +28,8 @@
 .co-main h2 { font-size: 28px; margin-bottom: 14px; }
 .co-main section > p { margin: 0 0 12px; max-width: 42em; }
 .co-facts { margin: 0; padding-left: 20px; display: grid; gap: 6px; max-width: 42em; }
+.co-sources { list-style: none; margin: 0; padding: 0; display: grid; gap: 10px; }
+.co-sources div { color: var(--muted); font-size: 14px; }
 .co-facts li::marker { color: var(--muted); }
 .co-side { display: grid; gap: 34px; }
 .co-panel h2 { font-size: 21px; padding-bottom: 10px; border-bottom: 1px solid var(--line-strong); margin-bottom: 14px; }
