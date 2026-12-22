@@ -11,13 +11,13 @@
 select.select.narrow { width: auto; min-width: 140px; }
 .topic-row { display: flex; flex-wrap: wrap; gap: 6px; margin: 14px 0 26px; }
 
-.lead-story { display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); gap: 28px; margin-bottom: 26px; }
+.lead-story { margin-bottom: 26px; }
+.lead-inner.has-img { display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); gap: 28px; }
 .lead-story:empty { display: none; }
-.lead-story.no-img { grid-template-columns: minmax(0, 1fr); }
-.lead-story .img img { width: 100%; aspect-ratio: 16 / 10; object-fit: cover; }
+.lead-story .img img { display: block; width: 100%; aspect-ratio: 16 / 10; object-fit: cover; }
 .lead-story .body { display: flex; flex-direction: column; gap: 10px; }
 .lead-story h2 { font-size: clamp(25px, 2.6vw, 34px); }
-@media (max-width: 700px) { .lead-story { grid-template-columns: minmax(0, 1fr); gap: 14px; } }
+@media (max-width: 700px) { .lead-inner.has-img { grid-template-columns: minmax(0, 1fr); gap: 14px; } }
 .lead-story h2 a, .ncard h3 a { color: var(--text); text-decoration: none; }
 .lead-story h2 a:hover, .ncard h3 a:hover { color: var(--claim); text-decoration: underline; text-decoration-thickness: 1px; }
 
@@ -26,9 +26,9 @@ select.select.narrow { width: auto; min-width: 140px; }
 .ncard { display: flex; gap: 22px; justify-content: space-between; border-top: 1px solid var(--line); padding: 15px 0 16px; }
 .ncard .nbody { display: flex; flex-direction: column; gap: 5px; min-width: 0; }
 .ncard .thumb { flex: none; width: 150px; }
-.ncard .thumb img { width: 150px; height: 94px; object-fit: cover; }
+.ncard .thumb img { display: block; width: 100%; aspect-ratio: 16 / 10; object-fit: cover; }
 .ncard h3 { font-family: var(--font); font-size: 18px; font-weight: 650; line-height: 1.32; letter-spacing: 0; text-wrap: pretty; }
-@media (max-width: 560px) { .ncard { gap: 14px; } .ncard .thumb, .ncard .thumb img { width: 96px; } .ncard .thumb img { height: 72px; } .ncard h3 { font-size: 16.5px; } }
+@media (max-width: 560px) { .ncard { gap: 14px; } .ncard .thumb { width: 104px; } .ncard h3 { font-size: 16.5px; } }
 .meta { display: flex; flex-wrap: wrap; align-items: center; gap: 2px 12px; font-size: 14px; color: var(--muted); }
 .meta .src { color: var(--text-2); }
 .meta .key, .badge-live { color: var(--claim); font-weight: 650; }

@@ -139,11 +139,16 @@ def gdelt(query, days):
             "url": a.get("url", ""),
             "source": a.get("domain", ""),
             "date": d.isoformat().replace("+00:00", "Z"),
-            "image": a.get("socialimage") or "",
+            "image": real_picture(a.get("socialimage")),
             "country": a.get("sourcecountry", ""),
             "via": "gdelt",
         })
     return out
+
+
+def real_picture(url):
+    """Drops GlobeNewswire's tracking pixel, which GDELT reports as the story's picture."""
+    return "" if not url or "globenewswire.com/newsroom/ti?" in url else url
 
 
 def rss(url):

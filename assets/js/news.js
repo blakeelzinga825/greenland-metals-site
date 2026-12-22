@@ -83,9 +83,20 @@
     return out;
   }
 
-  function imgHtml(a, cls) {
-    if (!a.image || !/^https:\/\//.test(a.image)) return "";
-    return `<div class="${cls}"><img src="${esc(a.image)}" alt="" loading="lazy" referrerpolicy="no-referrer"></div>`;
+  /* A publisher's picture joins its story once it has loaded. Stories without one are text only. */
+  const MIN_PHOTO = 120;   // px: anything smaller is a tracking pixel or an icon
+  function addPhoto(box, a, cls) {
+    if (!/^https:\/\//.test(a.image || "")) return;
+    const img = new Image();
+    img.alt = ""; img.referrerPolicy = "no-referrer";
+    img.onload = () => {
+      if (img.naturalWidth < MIN_PHOTO || img.naturalHeight < MIN_PHOTO / 2) return;
+      const pic = document.createElement("div");
+      pic.className = cls; pic.append(img);
+      if (cls === "img") box.prepend(pic); else box.append(pic);
+      box.classList.add("has-img");
+    };
+    img.src = a.image;
   }
   function tagsHtml(a) {
     const t = a.topics.filter(x => TOPIC_LABEL[x]).slice(0, 2).map(x => `<button type="button" class="tag" data-topic="${x}">${esc(TOPIC_LABEL[x])}</button>`);
@@ -106,20 +117,16 @@
       document.getElementById("more").hidden = true;
       return;
     }
-    // lead = most recent story with an image among the first 6 (or the first)
-    const leadA = list.slice(0, 6).find(a => a.image) || list[0];
-    lead.innerHTML = `${imgHtml(leadA, "img")}<div class="body">
-      <h2><a href="${esc(safeUrl(leadA.url))}" target="_blank" rel="noopener">${esc(leadA.title)}</a></h2>${metaHtml(leadA)}<div class="tags">${tagsHtml(leadA)}</div></div>`;
-    lead.classList.toggle("no-img", !lead.querySelector("img"));
-    const rest = list.filter(a => a !== leadA);
-    grid.innerHTML = rest.slice(0, state.shown).map(a => `<article class="ncard"><div class="nbody">${metaHtml(a)}<h3><a href="${esc(safeUrl(a.url))}" target="_blank" rel="noopener">${esc(a.title)}</a></h3><div class="tags">${tagsHtml(a)}</div></div>${imgHtml(a, "thumb")}</article>`).join("");
+    const leadA = list[0];
+    lead.innerHTML = `<article class="lead-inner"><div class="body">
+      <h2><a href="${esc(safeUrl(leadA.url))}" target="_blank" rel="noopener">${esc(leadA.title)}</a></h2>${metaHtml(leadA)}<div class="tags">${tagsHtml(leadA)}</div></div></article>`;
+    const rest = list.slice(1);
+    grid.innerHTML = rest.slice(0, state.shown).map(a => `<article class="ncard"><div class="nbody">${metaHtml(a)}<h3><a href="${esc(safeUrl(a.url))}" target="_blank" rel="noopener">${esc(a.title)}</a></h3><div class="tags">${tagsHtml(a)}</div></div></article>`).join("");
     document.getElementById("result-line").textContent = `${fmt(list.length)} headline${list.length === 1 ? "" : "s"}${state.project ? " mentioning " + PROJECTS[state.project].name : ""}${state.topic !== "all" ? " in " + TOPIC_LABEL[state.topic] : ""}`;
     document.getElementById("more").hidden = rest.length <= state.shown;
-    /* a publisher's picture that won't load is taken out, leaving the text */
-    document.querySelectorAll("#lead img, #grid img").forEach(img => img.addEventListener("error", () => {
-      if (lead.contains(img)) lead.classList.add("no-img");
-      img.parentElement.remove();
-    }, { once: true }));
+    // each pass gets a new inner box, so a slow picture from an earlier pass can't join the wrong story
+    addPhoto(lead.firstElementChild, leadA, "img");
+    rest.slice(0, state.shown).forEach((a, i) => addPhoto(grid.children[i], a, "thumb"));
   }
 
   function renderTopics() {
@@ -209,6 +216,7 @@
   /* ---------- boot ---------- */
   document.getElementById("grid").innerHTML = '<div class="skeleton"></div>';
   renderMilestones();
+  // without the place data the maps are simply left unmarked
   getJSON("data/news.json").then(d => {
     merge(d.articles || [], false);
     if (state.all.length && (Date.now() - state.all[0]._d) / 864e5 > 30 && state.range < 90) state.range = 365;
