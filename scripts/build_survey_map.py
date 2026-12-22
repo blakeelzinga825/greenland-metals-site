@@ -1,11 +1,11 @@
 #!/usr/bin/env python3
-"""Draws data/survey-map.svg, the geological map at the top of the History page.
+"""Draws data/survey-map.svg, the geological map at the top of the Geology page.
 
 It shows the rock provinces (geology.geojson), ice and coastline, every recorded mineral
 occurrence and the current licences. update_licences.py and build_geus_data.py call it after
 they save new data, so the picture stays in step. By hand: python3 scripts/build_survey_map.py
 
-The place labels are SVG text in history.html and share this file's 1000 x 1360 frame; if the
+The place labels are SVG text in geology.html and share this file's 1000 x 1360 frame; if the
 frame or projection below changes, move them too. No extra packages needed.
 """
 import json
@@ -63,21 +63,20 @@ def path(g, mn=.8, e=.45):
 def draw():
     base = {f["properties"]["id"]: f["geometry"] for f in load("basemap-dark.geojson")["features"]}
     geo = {f["properties"]["id"]: f["geometry"] for f in load("geology.geojson")["features"]}
-    COL = dict(craton="#e99a98", nagssugtoqidian="#f3cf62", rinkian="#a3c97f", ketilidian="#ee9f6b", gardar="#b01e5f", thule="#b98e68",
-               north="#7cc4b6", caledonian="#b299d4", rift="#e7d9a0", basalt="#6f7fc2")
-    s = [f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {W} {H}"><rect width="{W}" height="{H}" fill="#d3e6ec"/>']
+    COL = {p["id"]: p["color"] for p in load("geology-guide.json")["provinces"]}
+    s = [f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {W} {H}"><rect width="{W}" height="{H}" fill="#d8e0df"/>']
     grat = ""
     for lon in range(-100, 21, 10): grat += "M" + "L".join("%.1f %.1f" % P(lon, la) for la in range(56, 87, 1))
     for lat in range(55, 86, 5): grat += "M" + "L".join("%.1f %.1f" % P(lo, lat) for lo in range(-110, 31, 2))
-    s.append(f'<path d="{grat}" fill="none" stroke="#86b0be" stroke-width="1"/>')
-    s.append(f'<path d="{path(base["land"])}" fill="#dcdcd4" stroke="#27363c" stroke-width="1.6" stroke-linejoin="round"/>')
-    for k, c in COL.items(): s.append(f'<path d="{path(geo[k])}" fill="{c}" stroke="#27363c" stroke-width=".7"/>')
-    s.append(f'<path d="{path(geo["ice"], 1.5)}" fill="#fff" fill-rule="evenodd" stroke="#5e8c9c" stroke-width=".8"/>')
+    s.append(f'<path d="{grat}" fill="none" stroke="#a9b9ba" stroke-width="1"/>')
+    s.append(f'<path d="{path(base["land"])}" fill="#d9d5c6" stroke="#3a4a52" stroke-width="1.6" stroke-linejoin="round"/>')
+    for k, c in COL.items(): s.append(f'<path d="{path(geo[k])}" fill="{c}" stroke="#3a4a52" stroke-width=".7"/>')
+    s.append(f'<path d="{path(geo["ice"], 1.5)}" fill="#fbfcfb" fill-rule="evenodd" stroke="#8fa5a9" stroke-width=".8"/>')
     lic = load("licences.geojson")["features"]
-    for kind, w in (("exploration", 1.8), ("exploitation", 3.2)):
-        s.append(f'<path d="{"".join(path(f["geometry"], 0, .2) for f in lic if f["properties"]["kind"]==kind)}" fill="none" stroke="#c4005a" stroke-width="{w}"/>')
+    for kind, w, c in (("exploration", 1.6, "#192b35"), ("exploitation", 3.4, "#8a4522")):
+        s.append(f'<path d="{"".join(path(f["geometry"], 0, .2) for f in lic if f["properties"]["kind"]==kind)}" fill="none" stroke="{c}" stroke-width="{w}"/>')
     occ = load("occurrences.json")
-    s.append('<g fill="#14191c">' + "".join('<circle cx="%.1f" cy="%.1f" r="2.1"/>' % P(o["lon"], o["lat"]) for o in occ) + "</g></svg>")
+    s.append('<g fill="#192b35">' + "".join('<circle cx="%.1f" cy="%.1f" r="2.1"/>' % P(o["lon"], o["lat"]) for o in occ) + "</g></svg>")
     return "".join(s)
 
 

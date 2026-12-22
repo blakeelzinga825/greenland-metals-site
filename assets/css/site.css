@@ -1,5 +1,5 @@
-/* Greenland Metals: shared styles. The look is a printed geological survey map: white paper,
-   black ink, thin rules, square corners. Magenta marks licences and the current item. */
+/* Greenland Metals: shared styles, after a printed geological atlas. Navy and glacial grey carry the
+   page. Iron oxide is kept for mineralisation and the current item. Square corners, thin rules. */
 @font-face { font-family: "Besley"; font-style: normal; font-display: swap; font-weight: 400 900;
   src: url("../fonts/besley-latin-wght-normal.woff2") format("woff2");
   unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
@@ -21,27 +21,33 @@
 
 :root {
   color-scheme: light;
-  --bg: #fafaf6;
-  --panel: #fafaf6;
-  --panel-solid: #fafaf6;
-  --panel-2: #ffffff;
-  --sea: #d3e6ec;
-  --hover: #e6eff0;
-  --line: #c3cbca;
-  --line-strong: #14191c;
-  --text: #14191c;
-  --text-2: #37434a;
-  --muted: #56646a;
-  --accent: #0f5876;
-  --accent-2: #c4005a;
-  --claim: #c4005a;
-  --nav-h: 76px;
+  --navy: #192b35;
+  --glacial: #d8e0df;
+  --bedrock: #a8a18a;
+  --oxide: #b36b45;
+  --paper: #e8e5dc;
+  --sheet: #f4f2eb;
+
+  --bg: var(--paper);
+  --panel: var(--sheet);
+  --panel-solid: var(--sheet);
+  --panel-2: #fbfaf6;
+  --sea: var(--glacial);
+  --hover: #dde3e0;
+  --line: #bdb8a8;
+  --line-strong: var(--navy);
+  --text: var(--navy);
+  --text-2: #36474f;
+  --muted: #505c5e;
+  --accent: #1f4c60;
+  --claim: #8a4522;   /* iron oxide, darkened until it can be read as text on paper */
+  --nav-h: 78px;
   --font: "Libre Franklin", Arial, "Helvetica Neue", sans-serif;
   --display: "Besley", Rockwell, Georgia, serif;
 
   /* project status, dark enough for text on paper */
-  --st-operating: #0b7a41;
-  --st-development: #1560a8;
+  --st-operating: #192b35;
+  --st-development: #2c6678;
 }
 
 * { box-sizing: border-box; }
@@ -71,33 +77,44 @@ figcaption a { color: inherit; }
 .tiny { font-size: 12.5px; }
 .small { font-size: 14px; }
 
+/* ---------- the neatline: the black and white scale edge of a printed map ---------- */
+.site-nav::after, .neat::before, .neat::after {
+  content: ""; position: absolute; left: 0; right: 0; height: 6px; box-sizing: border-box;
+  background: repeating-linear-gradient(90deg, var(--navy) 0 44px, var(--sheet) 44px 88px);
+  border-block: 1px solid var(--navy);
+}
+.neat { position: relative; padding: 6px 0; border-inline: 1px solid var(--navy); background: var(--sheet); }
+.neat::before { top: 0; }
+.neat::after { bottom: 0; }
+
 /* ---------- top navigation ---------- */
 .site-nav {
   position: sticky; top: 0; z-index: 1000;
   height: var(--nav-h);
   display: flex; align-items: center; gap: 28px;
-  padding: 0 max(clamp(18px, 4vw, 48px), calc((100vw - 1320px) / 2 + 48px));
-  background: var(--bg);
-  border-bottom: 1px solid var(--line-strong);
+  padding: 0 max(clamp(18px, 4vw, 48px), calc((100vw - 1320px) / 2 + 48px)) 6px;
+  background: var(--navy); color: #fff;
 }
-.map-page .site-nav { padding: 0 18px; }
-.brand { display: flex; align-items: center; gap: 13px; color: var(--text); text-decoration: none; white-space: nowrap; font: 700 22px/1 var(--display); }
-.brand:hover { color: var(--text); }
-.brand svg { display: block; height: 48px; width: auto; flex: none; }
-.nav-links { display: flex; gap: clamp(14px, 2vw, 28px); margin-left: auto; font-size: 15.5px; }
-.nav-links a { color: var(--text); text-decoration: none; padding: 8px 0 6px; border-bottom: 3px solid transparent; }
-.nav-links a:hover { border-color: var(--line); }
-.nav-links a[aria-current="page"] { border-color: var(--claim); font-weight: 600; }
-.nav-toggle { display: none; margin-left: auto; background: none; border: 0; border-bottom: 2px solid var(--text); padding: 10px 0 5px; font-weight: 600; cursor: pointer; }
-@media (max-width: 980px) {
-  :root { --nav-h: 64px; }
+.site-nav::after { bottom: 0; }
+.site-nav :focus-visible, .site-footer :focus-visible { outline-color: #f0b08c; }
+.map-page .site-nav { padding: 0 18px 6px; }
+.brand { display: flex; align-items: center; gap: 12px; color: #fff; text-decoration: none; white-space: nowrap; font: 700 21px/1 var(--display); }
+.brand:hover { color: #fff; }
+.brand svg { display: block; height: 46px; width: auto; flex: none; }
+.nav-links { display: flex; gap: clamp(13px, 1.75vw, 26px); margin-left: auto; font-size: 15px; }
+.nav-links a { color: #e4eae9; text-decoration: none; padding: 8px 0 6px; border-bottom: 3px solid transparent; }
+.nav-links a:hover { color: #fff; border-color: #64757c; }
+.nav-links a[aria-current="page"] { color: #fff; border-color: #d98a60; font-weight: 600; }
+.nav-toggle { display: none; margin-left: auto; background: none; border: 0; border-bottom: 2px solid #fff; padding: 10px 0 5px; font-weight: 600; cursor: pointer; }
+@media (max-width: 1060px) {
+  :root { --nav-h: 66px; }
   .nav-toggle { display: block; }
-  .nav-links { display: none; position: absolute; top: 100%; left: 0; right: 0; flex-direction: column; gap: 0; background: var(--bg); border-bottom: 1px solid var(--line-strong); padding: 0 clamp(18px, 4vw, 48px) 10px; }
+  .nav-links { display: none; position: absolute; top: 100%; left: 0; right: 0; flex-direction: column; gap: 0; background: var(--navy); padding: 0 clamp(18px, 4vw, 48px) 10px; z-index: 1; }
   .nav-links.open { display: flex; }
-  .nav-links a, .nav-links a:hover { padding: 12px 0; border-bottom: 1px solid var(--line); }
-  .nav-links a[aria-current="page"] { border-color: var(--claim); }
-  .brand { font-size: 19px; gap: 11px; }
-  .brand svg { height: 42px; }
+  .nav-links a, .nav-links a:hover { padding: 12px 0; border-bottom: 1px solid #3b4d57; }
+  .nav-links a[aria-current="page"] { border-color: #d98a60; }
+  .brand { font-size: 19px; gap: 10px; }
+  .brand svg { height: 40px; }
 }
 
 /* ---------- controls ---------- */
@@ -123,7 +140,7 @@ button.chip[aria-pressed="true"] .count { color: #c9d1d1; }
 .btn.primary:hover { background: var(--claim); border-color: var(--claim); }
 .btn.small { padding: 5px 11px; font-size: 14px; }
 .icon-btn { width: 34px; height: 34px; padding: 0 !important; }
-.input, select.select { width: 100%; padding: 9px 12px; border: 1px solid var(--text); border-radius: 0; background: #fff; color: var(--text); }
+.input, select.select { width: 100%; padding: 9px 12px; border: 1px solid var(--text); border-radius: 0; background: var(--panel-2); color: var(--text); }
 .input::placeholder { color: var(--muted); opacity: 1; }
 .input:focus-visible, .select:focus-visible { outline: 3px solid var(--claim); outline-offset: 0; }
 .input-wrap { position: relative; }
@@ -140,13 +157,56 @@ button.chip[aria-pressed="true"] .count { color: #c9d1d1; }
 .page-hero p.lede { font-size: clamp(17.5px, 1.4vw, 19px); line-height: 1.5; max-width: 38em; margin: 16px 0 0; }
 .page-hero .actions { display: flex; flex-wrap: wrap; gap: 10px; margin: 24px 0 0; }
 
+main h2 { font-size: clamp(27px, 2.7vw, 37px); }
+.intro { max-width: 43em; margin: 12px 0 0; color: var(--text-2); }
+.credit { color: var(--muted); }
+.cite { font-size: .9em; color: var(--muted); }
+.cite a { color: inherit; }
+figcaption b { font-family: var(--display); color: var(--text); }
+/* a table of figures, ruled like one in a survey report */
+.data { width: 100%; border-collapse: collapse; font-size: 15px; font-variant-numeric: tabular-nums; border-top: 2px solid var(--navy); border-bottom: 2px solid var(--navy); }
+.data th { text-align: left; font-weight: 600; font-size: 14px; vertical-align: bottom; padding: 9px 16px 8px 0; border-bottom: 1px solid var(--navy); }
+.data td, .data tbody th { padding: 11px 16px 11px 0; vertical-align: top; border-bottom: 1px solid var(--line); }
+.data tbody th { font-size: 15px; }
+.data tbody tr:last-child > * { border-bottom: 0; }
+.data .num { text-align: right; }
+.data :is(th, td):last-child { padding-right: 0; }
+
+/* ---------- drawn figures and wide tables, used on the geology and sources pages ---------- */
+.toc { margin: 20px 0 0; display: flex; flex-wrap: wrap; gap: 4px 20px; font-size: 15.5px; }
+main:not(.container) > section { padding-block: clamp(34px, 4.2vw, 62px); border-top: 1px solid var(--navy); }
+main h3 { font-size: 21px; }
+main p { margin: 0; }
+.wide { overflow-x: auto; }
+.wide:focus-visible { outline-offset: -3px; }
+.fig-svg { display: block; width: 100%; height: auto; }
+.fig-svg text { font: 500 25px var(--font); fill: var(--navy); }
+.fig-svg .s text, .fig-svg text.s { font-size: 21px; font-weight: 400; }
+.fig-svg text.b { font: 700 26px var(--display); }
+.fig-svg text.i { font-family: var(--display); font-style: italic; }
+.fig-svg text.o { font: 600 22px var(--font); fill: var(--claim); }
+.fig-svg text.halo { paint-order: stroke; stroke: #eef0ea; stroke-width: 7px; stroke-linejoin: round; }
+@media (max-width: 760px) {
+  .fig-svg { min-width: 720px; }
+  figure:has(> .wide > .fig-svg) > figcaption::before { content: "Swipe sideways to see the whole figure."; display: block; margin-bottom: 4px; color: var(--text); }
+  .data:not(.keep) { min-width: 0; }
+  /* tables turn into one ruled block per row */
+  .wide > .data, .wide > .data tbody, .wide > .data tr, .wide > .data :is(td, tbody th) { display: block; }
+  .wide > .data thead { position: absolute; clip-path: inset(50%); width: 1px; height: 1px; overflow: hidden; }
+  .wide > .data tr { padding: 14px 0; border-bottom: 1px solid var(--line); }
+  .wide > .data tr:last-child { border-bottom: 0; }
+  .wide > .data :is(td, tbody th) { border: 0; padding: 0 0 6px; text-align: left; }
+}
+
 /* ---------- footer ---------- */
 /* sticky + top: 100vh keeps the footer at the bottom of short pages */
-.site-footer { position: sticky; top: 100vh; background: var(--text); color: #e6ebea; padding: 38px 0 46px; font-size: 15px; }
+.site-footer { position: sticky; top: 100vh; background: var(--navy); color: #d8e0df; padding: 38px 0 46px; font-size: 15px; }
 .site-footer .inner { max-width: 1320px; margin: 0 auto; padding-inline: clamp(18px, 4vw, 48px); display: grid; grid-template-columns: 1.5fr 1fr 1.3fr; gap: 34px; }
 .site-footer .brand, .site-footer a { color: #fff; }
-.site-footer a:hover { color: #ffb3d1; }
+.site-footer a:hover { color: #f0b08c; }
 .site-footer p { margin: 14px 0 0; max-width: 32em; }
 .site-footer h4 { margin: 0; font-size: 15px; font-weight: 700; }
 .site-footer ul { list-style: none; margin: 8px 0 0; padding: 0; display: grid; gap: 5px; }
+.site-footer .pages { columns: 2; column-gap: 20px; }
+.site-footer .pages li { margin-bottom: 5px; }
 @media (max-width: 760px) { .site-footer .inner { grid-template-columns: 1fr; } }

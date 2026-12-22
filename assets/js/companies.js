@@ -1,12 +1,12 @@
-/* Greenland Metals — company directory (companies.html) and profile (company.html?id=…) */
+/* Greenland Metals: company directory (companies.html) and profile (company.html?id=…) */
 (function () {
   "use strict";
-  const { STATUS, esc, safeUrl, fmt, getJSON } = window.GM;
+  const { STATUS, mineSvg, esc, safeUrl, fmt, getJSON } = window.GM;
   const DATA = "data/";
   const $ = id => document.getElementById(id);
   const profileUrl = c => "company.html?id=" + encodeURIComponent(c.id);
   const licUrl = codes => "index.html#licence=" + encodeURIComponent(codes.join("|"));
-  const stage = (key, label) => `<span class="co-stage" style="--s:${STATUS[key].color}"><i></i>${esc(label)}</span>`;
+  const stage = (key, label) => `<span class="co-stage">${mineSvg(key, 20)}${esc(label)}</span>`;
   const ext = (url, label, cls) => `<a${cls ? ` class="${cls}"` : ""} href="${esc(safeUrl(url))}" target="_blank" rel="noopener">${label}</a>`;
   const fmtDate = d => new Date(d + (d.length === 10 ? "T12:00:00Z" : "")).toLocaleDateString("en-GB", { day: "numeric", month: "short", year: "numeric" });
 
@@ -20,19 +20,20 @@
 
   /* ---------------- directory ---------------- */
   function directory(data, lic) {
-    const FILTERS = [["all", "All companies"], ["operating", "Producing"], ["development", "Mining licence"], ["advanced", "Exploring"], ["dormant", "On hold"]];
+    const FILTERS = [["all", "All companies"], ["operating", "Producing"], ["development", "Mining licence"], ["advanced", "Exploring"], ["dormant", "Suspended"]];
     let filter = "all", q = "";
     const list = data.companies.map(c => ({ c, n: licencesOf(c, lic).length, text: JSON.stringify([c.name, c.legal, c.tickers, c.tagline, c.about, c.extra]).toLowerCase() }));
     function render() {
       $("co-filters").innerHTML = FILTERS.map(([k, l]) => `<button type="button" class="chip" data-f="${k}" aria-pressed="${k === filter}">${esc(l)} <span class="count">${k === "all" ? list.length : list.filter(x => x.c.stage === k).length}</span></button>`).join("");
       const shown = list.filter(x => (filter === "all" || x.c.stage === filter) && x.text.includes(q));
-      $("co-grid").innerHTML = shown.map(({ c, n }) => `<article class="co-card">
-        <div><h2><a href="${profileUrl(c)}">${esc(c.name)}</a></h2><div class="co-hq">${esc(c.hq)}</div></div>
-        ${stage(c.stage, c.stageLabel)}
-        <p>${esc(c.tagline)}</p>
-        <div class="facts-row">${esc((c.tickers.length ? c.tickers.slice(0, 2) : ["Private company"]).concat(n ? `${n} licence${n === 1 ? "" : "s"}` : []).join(", "))}</div>
-        <div class="co-quick">${ext(c.website, "Website")}${c.ir ? ext(c.ir, "Investors") : ""}${c.email[0] ? `<a href="mailto:${esc(c.email[0][1])}">Email</a>` : ""}</div>
-      </article>`).join("") || `<p class="muted">No companies match. Try another name, mineral or ticker.</p>`;
+      $("co-grid").innerHTML = !shown.length ? `<p class="muted">No companies match. Try another name, mineral or ticker.</p>`
+        : `<div class="wide"><table class="data co-table"><thead><tr><th scope="col">Company</th><th scope="col">Stage in Greenland</th><th scope="col">Holding</th><th scope="col">Listed on</th><th scope="col" class="num">Licences</th><th scope="col">Contact</th></tr></thead><tbody>${shown.map(({ c, n }) => `<tr>
+        <th scope="row"><a href="${profileUrl(c)}">${esc(c.name)}</a><span class="co-hq">${esc(c.hq)}</span></th>
+        <td>${stage(c.stage, c.stageLabel)}</td>
+        <td>${esc(c.tagline)}</td>
+        <td class="co-tick">${c.tickers.length ? c.tickers.slice(0, 2).map(esc).join("<br>") : "Private company"}</td>
+        <td class="num co-n">${n || "–"}</td>
+        <td class="co-quick">${ext(c.website, "Website")}${c.ir ? ext(c.ir, "Investors") : ""}${c.email[0] ? `<a href="mailto:${esc(c.email[0][1])}">Email</a>` : ""}</td></tr>`).join("")}</tbody></table></div>`;
     }
     $("co-filters").addEventListener("click", e => { const b = e.target.closest("[data-f]"); if (b) { filter = b.dataset.f; render(); } });
     $("co-q").addEventListener("input", e => { q = e.target.value.trim().toLowerCase(); render(); });
@@ -56,7 +57,7 @@
     const email = c.email[0];
 
     $("co-hero").innerHTML = `<a class="co-back" href="companies.html">All companies</a>
-      <h1>${esc(c.name)}</h1><div class="co-hq">${esc(c.legal)} · ${esc(c.hq)}</div>
+      <h1>${esc(c.name)}</h1><div class="co-hq">${esc(c.legal)}, ${esc(c.hq)}</div>
       <p class="lede">${esc(c.tagline)}</p>
       <div class="co-status">${stage(c.stage, c.stageLabel)}<span class="facts-row">${esc(c.tickers.join(", ") || "Private company")}</span></div>
       <div class="actions">${ext(c.website, "Visit website", "btn primary")}${c.ir ? ext(c.ir, "Investor relations", "btn") : ""}${email ? `<a class="btn" href="mailto:${esc(email[1])}">Email the company</a>` : ""}</div>`;
@@ -79,7 +80,7 @@
         ${L_.length ? licenceTable(L_) : ""}
         ${L_.length ? `<div class="co-more"><a class="btn small" href="${licUrl(codes)}">See ${L_.length === 1 ? "it" : "all " + L_.length} on the mineral map</a></div>` : ""}
         ${c.ownerNote ? `<p class="co-src">${esc(c.ownerNote)}</p>` : ""}</section>
-      <section><h2>Latest news</h2>${items.length ? `<ul class="co-news">${items.map(a => `<li>${ext(a.url, esc(a.title))}<div>${esc(a.source)} · ${esc(fmtDate(a.date))}</div></li>`).join("")}</ul>` : `<p>No recent headlines.</p>`}</section>`;
+      <section><h2>Latest news</h2>${items.length ? `<ul class="co-news">${items.map(a => `<li>${ext(a.url, esc(a.title))}<div>${esc(a.source)}, ${esc(fmtDate(a.date))}</div></li>`).join("")}</ul>` : `<p>No recent headlines.</p>`}</section>`;
 
     const row = (label, html) => `<div><dt>${esc(label)}</dt><dd>${html}</dd></div>`;
     $("co-side").innerHTML = `<div class="co-panel"><h2>Contact</h2><dl class="co-contact">
@@ -104,21 +105,25 @@
   }
 
   function miniMap(list, own) {
-    const ESRI = "https://server.arcgisonline.com/ArcGIS/rest/services/";
-    const map = L.map("co-map", { scrollWheelZoom: false, zoomSnap: 0.25 }).setView([72, -40], 3);
+    const map = L.map("co-map", { scrollWheelZoom: false, zoomSnap: 0.25, maxZoom: 13 }).setView([72, -40], 3);
     window.GM.wheelZoom(map, { pageScrolls: true });
     map.attributionControl.setPrefix('<a href="https://leafletjs.com">Leaflet</a>');
-    L.tileLayer(ESRI + "World_Imagery/MapServer/tile/{z}/{y}/{x}", { maxZoom: 13, attribution: "Imagery &copy; Esri, Maxar, Earthstar Geographics" }).addTo(map);
+    map.createPane("landPane").style.zIndex = 300;
+    getJSON(DATA + "basemap-dark.geojson").then(gj => L.geoJSON(gj, {
+      renderer: L.canvas({ pane: "landPane", padding: 0.5 }), interactive: false,
+      attribution: 'Coastline &copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap contributors</a>, ice: Natural Earth, GEUS',
+      style: f => f.properties.id === "ice" ? { color: "#8fa5a9", weight: 0.7, fillOpacity: 1, fillColor: "#fbfcfb" } : { color: "#3a4a52", weight: 0.8, fillOpacity: 1, fillColor: "#d9d5c6" }
+    }).addTo(map)).catch(console.error);
     const b = L.latLngBounds([]);
     if (list.length) {
       const g = L.geoJSON({ type: "FeatureCollection", features: list }, {
-        style: f => f.properties.kind === "exploitation" ? { color: "#ffb347", weight: 2.5, fillOpacity: 0.4 } : { color: "#79c3ff", weight: 2, fillOpacity: 0.35 },
+        style: f => f.properties.kind === "exploitation" ? { color: "#8a4522", weight: 2.5, fillOpacity: 0.3 } : { color: "#1f4c60", weight: 1.6, fillOpacity: 0.2 },
         onEachFeature: (f, l) => l.bindTooltip(esc(f.properties.code))
       }).addTo(map);
       b.extend(g.getBounds());
     }
     own.filter(p => p.lat).forEach(p => {
-      L.circleMarker([p.lat, p.lon], { radius: 5, color: "#14191c", weight: 2, fillColor: STATUS[p.status].color, fillOpacity: 1 }).bindTooltip(esc(p.name)).addTo(map);
+      L.circleMarker([p.lat, p.lon], { radius: 5, color: "#192b35", weight: 2.5, fillColor: "#f4f2eb", fillOpacity: 1 }).bindTooltip(esc(p.name)).addTo(map);
       b.extend([p.lat, p.lon]);
     });
     map.fitBounds(b, { padding: [28, 28], maxZoom: 8.5 });

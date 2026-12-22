@@ -1,37 +1,319 @@
 [
-  {"year": "c. 2500 BCE", "sort": -2500, "era": "ancient", "title": "First peoples work Greenland stone", "text": "The Saqqaq culture, Greenland's first known inhabitants, shaped tools from killiaq (silicified slate) and chert quarried around Disko Bay and Nuussuaq, the island's first 'mining'."},
-  {"year": "985", "sort": 985, "era": "ancient", "title": "Norse settlers arrive", "text": "Erik the Red founds the Eastern Settlement in South Greenland. The Norse carve soapstone pots and lamps and smelt small amounts of bog iron.", "place": "norse"},
-  {"year": "c. 1450", "sort": 1450, "era": "ancient", "title": "Norse settlements abandoned", "text": "The Norse disappear from Greenland. For centuries afterward the Inughuit of the far north-west remain the only people working Greenland's metal, chipping iron from the Cape York meteorites.", "place": "cape-york"},
-  {"year": "1721", "sort": 1721, "era": "colonial", "title": "Danish-Norwegian colonisation begins", "text": "Missionary Hans Egede lands near today's Nuuk, beginning more than two centuries of Danish administration and trade monopoly."},
-  {"year": "1799", "sort": 1799, "era": "colonial", "title": "Cryolite described", "text": "A strange white mineral from Ivittuut is described and named cryolite (\u201cice stone\u201d). It later proves to be one of the most valuable minerals in Greenland's history.", "place": "ivittuut"},
-  {"year": "1806\u20131813", "sort": 1806, "era": "colonial", "title": "Giesecke's mineral expeditions", "text": "German mineralogist Karl Ludwig Giesecke spends seven years collecting minerals along the west coast, producing the first systematic survey of Greenland's mineral wealth."},
-  {"year": "1818", "sort": 1818, "era": "colonial", "title": "Iron knives at Cape York", "text": "John Ross's British expedition meets the Inughuit and finds them using knives edged with meteoritic iron, sparking a 70-year European hunt for the source.", "place": "cape-york"},
-  {"year": "1851", "sort": 1851, "era": "colonial", "title": "First copper shipment", "text": "Ore from Frederik VII's copper mine near Qaqortoq marks one of Greenland's first commercial mining ventures.", "place": "frederik7"},
-  {"year": "1854", "sort": 1854, "era": "industrial", "title": "Cryolite mining starts at Ivittuut", "text": "Commercial cryolite mining begins. Cryolite becomes essential to aluminium smelting, and Ivittuut supplies the world for over a century.", "place": "ivittuut"},
-  {"year": "1870", "sort": 1870, "era": "industrial", "title": "Native iron found on Disko", "text": "A.E. Nordenskiöld discovers giant iron boulders at Uiffaq. Thought to be meteorites, they prove to be rare native terrestrial iron.", "place": "uiffaq"},
-  {"year": "1897", "sort": 1897, "era": "industrial", "title": "Ahnighito goes to New York", "text": "Robert Peary ships the 31-tonne Ahnighito fragment of the Cape York meteorite to New York, where it remains on display.", "place": "cape-york"},
-  {"year": "1904", "sort": 1904, "era": "industrial", "title": "Josva copper mine opens", "text": "Copper is mined at Kobberminebugt (\u201cCopper Mine Bay\u201d) in South Greenland until 1915.", "place": "josva"},
-  {"year": "1912\u20131924", "sort": 1912, "era": "industrial", "title": "Graphite mining", "text": "Small graphite mines operate at Akuliaruseq and on Amitsoq island. A century later, Amitsoq returns as a modern battery-graphite project.", "place": "amitsoq"},
-  {"year": "1924", "sort": 1924, "era": "industrial", "title": "Qullissat coal mine opens", "text": "The state-run coal mine on Disko Island grows into one of Greenland's largest towns.", "place": "qullissat"},
-  {"year": "1936", "sort": 1936, "era": "industrial", "title": "Marble at Maarmorilik", "text": "Marble quarrying begins at Maarmorilik. The stone is used in landmark public buildings in Copenhagen.", "place": "maarmorilik-marble"},
-  {"year": "1940\u20131945", "sort": 1940, "era": "industrial", "title": "Cryolite and World War II", "text": "With Denmark occupied, the United States takes responsibility for Greenland's defence. Ivittuut's cryolite is critical to Allied aluminium and aircraft production.", "place": "ivittuut"},
-  {"year": "1955", "sort": 1955, "era": "modern", "title": "Uranium found at Kvanefjeld", "text": "Danish geologists find uranium in the Ilimaussaq complex. Test mining follows from 1958, and the deposit later proves to be a giant rare earth resource.", "place": "kvanefjeld"},
-  {"year": "1956\u20131962", "sort": 1956, "era": "modern", "title": "Lead and zinc at Mestersvig", "text": "The Blyklippen mine in East Greenland produces about 545,000 t of lead-zinc ore.", "place": "blyklippen"},
-  {"year": "1972", "sort": 1972, "era": "modern", "title": "Qullissat closes", "text": "The coal mine shuts and the entire town is relocated, a lasting memory in Greenlandic society.", "place": "qullissat"},
-  {"year": "1973", "sort": 1973, "era": "modern", "title": "The Black Angel opens", "text": "Zinc-lead-silver mining begins at Maarmorilik, reached by cable car up a sheer cliff. About 11 Mt of ore are mined by 1990.", "place": "black-angel"},
-  {"year": "1979", "sort": 1979, "era": "modern", "title": "Home Rule", "text": "Greenland gains Home Rule. Mineral resources come under joint Danish\u2013Greenlandic management."},
-  {"year": "1987", "sort": 1987, "era": "modern", "title": "Ivittuut is exhausted", "text": "After 133 years the cryolite deposit is mined out and the town closes.", "place": "ivittuut"},
-  {"year": "1990", "sort": 1990, "era": "modern", "title": "Black Angel closes", "text": "With falling metal prices and reserves exhausted, Greenland enters two decades with almost no mining.", "place": "black-angel"},
-  {"year": "1992", "sort": 1992, "era": "modern", "title": "Gold at Nalunaq", "text": "High-grade gold is discovered in South Greenland.", "place": "nalunaq"},
-  {"year": "2004", "sort": 2004, "era": "modern", "title": "Nalunaq gold mine opens", "text": "Greenland's first gold mine operates until 2013.", "place": "nalunaq"},
-  {"year": "2005", "sort": 2005, "era": "modern", "title": "Seqi olivine mine", "text": "An open-pit olivine mine near Nuuk supplies the steel industry until 2010.", "place": "seqi"},
-  {"year": "2010", "sort": 2010, "era": "selfrule", "title": "Greenland takes control of its minerals", "text": "Under the 2009 Self-Government Act, Greenland assumes full authority over its mineral resources on 1 January 2010."},
-  {"year": "2013", "sort": 2013, "era": "selfrule", "title": "Uranium policy lifted; Isua licensed", "text": "Greenland's parliament ends its zero-tolerance uranium policy, and a large iron ore licence is granted at Isua.", "place": "isua"},
-  {"year": "2017", "sort": 2017, "era": "selfrule", "title": "Rubies and UNESCO", "text": "The Aappaluttoq ruby mine begins production, and the Norse\u2013Inuit farming landscape of Kujataa becomes a UNESCO World Heritage Site.", "place": "aappaluttoq"},
-  {"year": "2019", "sort": 2019, "era": "selfrule", "title": "White Mountain and a famous offer", "text": "The Qaqortorsuaq anorthosite mine becomes fully operational. In August the US President proposes buying Greenland, putting its minerals in global headlines.", "place": "white-mountain"},
-  {"year": "2021", "sort": 2021, "era": "selfrule", "title": "A turning point election", "text": "Inuit Ataqatigiit wins April's election opposing the Kvanefjeld uranium-rare earth project. Greenland halts new oil and gas exploration in July, revokes the Isua licence in November and passes the Uranium Act in December.", "place": "kvanefjeld"},
-  {"year": "2023", "sort": 2023, "era": "selfrule", "title": "EU raw materials partnership", "text": "The EU and Greenland sign a strategic partnership on sustainable raw materials value chains."},
-  {"year": "2024", "sort": 2024, "era": "selfrule", "title": "Gold returns; ruby mine fails", "text": "Amaroq brings Nalunaq back toward production. Greenland Ruby is declared bankrupt in September.", "place": "nalunaq"},
-  {"year": "2025", "sort": 2025, "era": "selfrule", "title": "A wave of new mining licences", "text": "Amid renewed US interest, Greenland grants 30-year exploitation licences for anorthosite near Fiskenaesset (May), Malmbjerg molybdenum (June) and Amitsoq graphite (December).", "place": "malmbjerg"},
-  {"year": "2026", "sort": 2026, "era": "selfrule", "title": "Security pact and rare earth milestones", "text": "Greenland, Denmark and the US sign a trilateral security agreement in September, approved by Greenland's parliament in November. Tanbreez's mining plan is approved, Sarfartoq changes hands, and Kvanefjeld faces a draft licence refusal.", "place": "tanbreez"}
+ {
+  "year": "c. 2500 BCE",
+  "sort": -2500,
+  "era": "ancient",
+  "title": "First stone tools",
+  "text": "The Saqqaq people, the first known inhabitants of West Greenland, make tools from killiaq, a silicified slate, and other stone from Disko Bay and Nuussuaq."
+ },
+ {
+  "year": "985",
+  "sort": 985,
+  "era": "ancient",
+  "title": "Norse settlers",
+  "text": "Erik the Red founds the Eastern Settlement. The Norse carve pots and lamps from soapstone and work small amounts of bog iron.",
+  "place": "norse",
+  "refs": [
+   "unesco-kujataa"
+  ]
+ },
+ {
+  "year": "c. 1450",
+  "sort": 1450,
+  "era": "ancient",
+  "title": "End of the Norse settlements",
+  "text": "The Norse are gone from Greenland by about this time. In the far north-west the Inughuit continue to work iron from the Cape York meteorites.",
+  "place": "cape-york"
+ },
+ {
+  "year": "1721",
+  "sort": 1721,
+  "era": "colonial",
+  "title": "Danish-Norwegian colonisation begins",
+  "text": "The missionary Hans Egede lands near present-day Nuuk."
+ },
+ {
+  "year": "1799",
+  "sort": 1799,
+  "era": "colonial",
+  "title": "Cryolite described",
+  "text": "A white mineral from Ivittuut that looks like ice is named cryolite, from the Greek for “ice stone”.",
+  "place": "ivittuut"
+ },
+ {
+  "year": "1806–1813",
+  "sort": 1806,
+  "era": "colonial",
+  "title": "Giesecke collects along the coast",
+  "text": "Karl Ludwig Giesecke spends seven winters in Greenland making the first systematic study of its minerals. British warships seize some of his collections on the way to Denmark, and the mineral allanite is described from them.",
+  "refs": [
+   "secher-2008"
+  ]
+ },
+ {
+  "year": "1818",
+  "sort": 1818,
+  "era": "colonial",
+  "title": "Iron knives at Cape York",
+  "text": "John Ross meets the Inughuit and finds them using knives edged with meteoritic iron. The source of the iron is shown to outsiders only in the 1890s.",
+  "place": "cape-york",
+  "refs": [
+   "hovey-1907"
+  ]
+ },
+ {
+  "year": "1851",
+  "sort": 1851,
+  "era": "colonial",
+  "title": "Copper near Qaqortoq",
+  "text": "A small amount of ore is shipped from the mine named after Frederik VII.",
+  "place": "frederik7",
+  "refs": [
+   "secher-2002"
+  ]
+ },
+ {
+  "year": "1854",
+  "sort": 1854,
+  "era": "industrial",
+  "title": "Mining starts at Ivittuut",
+  "text": "The first target is galena, a lead ore. Cryolite soon becomes the main product and is used to make soda and enamel. From 1887 it goes to aluminium smelters.",
+  "place": "ivittuut",
+  "refs": [
+   "secher-2002"
+  ]
+ },
+ {
+  "year": "1870",
+  "sort": 1870,
+  "era": "industrial",
+  "title": "Native iron on Disko",
+  "text": "A. E. Nordenskiöld finds large iron blocks at Uiffaq and takes them for meteorites. They are later shown to have formed on Earth.",
+  "place": "uiffaq"
+ },
+ {
+  "year": "1897",
+  "sort": 1897,
+  "era": "industrial",
+  "title": "Ahnighito taken to New York",
+  "text": "Robert Peary ships the 31-tonne fragment of the Cape York meteorite. The two smaller pieces had gone before it.",
+  "place": "cape-york",
+  "refs": [
+   "hovey-1907"
+  ]
+ },
+ {
+  "year": "1904–1915",
+  "sort": 1904,
+  "era": "industrial",
+  "title": "Josva copper mine",
+  "text": "Copper is mined and smelted at Kobberminebugt until 1915. An earlier attempt in the 1850s had failed.",
+  "place": "josva",
+  "refs": [
+   "secher-2002"
+  ]
+ },
+ {
+  "year": "1912–1924",
+  "sort": 1912,
+  "era": "industrial",
+  "title": "Graphite mining",
+  "text": "Two small mines work at Akuliaruseq (1912 to 1916) and on Amitsoq island (1915 to 1924).",
+  "place": "amitsoq",
+  "refs": [
+   "secher-2002"
+  ]
+ },
+ {
+  "year": "1924",
+  "sort": 1924,
+  "era": "industrial",
+  "title": "Qullissat coal mine opens",
+  "text": "The state coal mine on Disko grows into a town of more than 1,000 people.",
+  "place": "qullissat"
+ },
+ {
+  "year": "1936",
+  "sort": 1936,
+  "era": "industrial",
+  "title": "Marble at Maarmorilik",
+  "text": "Quarrying begins. The stone is used in public buildings in Copenhagen.",
+  "place": "maarmorilik-marble"
+ },
+ {
+  "year": "1940–1945",
+  "sort": 1940,
+  "era": "industrial",
+  "title": "Cryolite in wartime",
+  "text": "After Germany occupies Denmark, the United States takes on the defence of Greenland and guards the Ivittuut mine, whose cryolite supplies Allied aluminium smelters.",
+  "place": "ivittuut"
+ },
+ {
+  "year": "1955",
+  "sort": 1955,
+  "era": "modern",
+  "title": "Uranium found at Kvanefjeld",
+  "text": "Danish geologists find uranium in the Ilímaussaq complex. Test mining runs in stages from 1958 to 1980.",
+  "place": "kvanefjeld",
+  "refs": [
+   "sorensen-2001",
+   "secher-2002"
+  ]
+ },
+ {
+  "year": "1956–1962",
+  "sort": 1956,
+  "era": "modern",
+  "title": "Lead and zinc at Mestersvig",
+  "text": "The Blyklippen mine extracts about 545,000 t of ore.",
+  "place": "blyklippen"
+ },
+ {
+  "year": "1972",
+  "sort": 1972,
+  "era": "modern",
+  "title": "Qullissat closes",
+  "text": "The mine shuts and all residents are moved to other towns.",
+  "place": "qullissat"
+ },
+ {
+  "year": "1973",
+  "sort": 1973,
+  "era": "modern",
+  "title": "The Black Angel opens",
+  "text": "Zinc, lead and silver are mined 600 m up a cliff at Maarmorilik. About 11.2 Mt of ore is extracted by 1990.",
+  "place": "black-angel",
+  "refs": [
+   "thomassen-2003"
+  ]
+ },
+ {
+  "year": "1979",
+  "sort": 1979,
+  "era": "modern",
+  "title": "Home Rule",
+  "text": "Greenland gains Home Rule. Mineral resources are managed jointly with Denmark."
+ },
+ {
+  "year": "1987",
+  "sort": 1987,
+  "era": "modern",
+  "title": "Ivittuut closes",
+  "text": "Mining of cryolite ends after 133 years.",
+  "place": "ivittuut",
+  "refs": [
+   "secher-2002"
+  ]
+ },
+ {
+  "year": "1990",
+  "sort": 1990,
+  "era": "modern",
+  "title": "The Black Angel closes",
+  "text": "No large mine works in Greenland again until 2004.",
+  "place": "black-angel",
+  "refs": [
+   "thomassen-2003"
+  ]
+ },
+ {
+  "year": "1992",
+  "sort": 1992,
+  "era": "modern",
+  "title": "Gold at Nalunaq",
+  "text": "A gold-bearing quartz vein is found in South Greenland.",
+  "place": "nalunaq"
+ },
+ {
+  "year": "2004",
+  "sort": 2004,
+  "era": "modern",
+  "title": "Nalunaq gold mine opens",
+  "text": "It works until 2013.",
+  "place": "nalunaq"
+ },
+ {
+  "year": "2005",
+  "sort": 2005,
+  "era": "modern",
+  "title": "Seqi olivine mine",
+  "text": "An open pit near Nuuk supplies the steel industry until 2010.",
+  "place": "seqi"
+ },
+ {
+  "year": "2010",
+  "sort": 2010,
+  "era": "selfrule",
+  "title": "Greenland takes over mineral resources",
+  "text": "Under the Self-Government Act of 2009, responsibility passes from Denmark to Greenland on 1 January.",
+  "refs": [
+   "self-government-2009"
+  ]
+ },
+ {
+  "year": "2013",
+  "sort": 2013,
+  "era": "selfrule",
+  "title": "Uranium policy ends, Isua licensed",
+  "text": "Parliament ends its zero-tolerance policy on uranium. London Mining receives an iron ore licence at Isua.",
+  "place": "isua"
+ },
+ {
+  "year": "2017",
+  "sort": 2017,
+  "era": "selfrule",
+  "title": "Rubies, and a World Heritage Site",
+  "text": "The Aappaluttoq ruby mine begins production. UNESCO lists the farming landscape of Kujataa.",
+  "place": "aappaluttoq",
+  "refs": [
+   "unesco-kujataa"
+  ]
+ },
+ {
+  "year": "2019",
+  "sort": 2019,
+  "era": "selfrule",
+  "title": "White Mountain, and an offer to buy Greenland",
+  "text": "The Qaqortorsuaq anorthosite mine becomes fully operational. In August the US President proposes buying Greenland.",
+  "place": "white-mountain"
+ },
+ {
+  "year": "2021",
+  "sort": 2021,
+  "era": "selfrule",
+  "title": "Election and Uranium Act",
+  "text": "Inuit Ataqatigiit, which opposed the Kvanefjeld project, wins the April election. Greenland stops new oil and gas exploration in July, revokes the Isua licence in November and passes the Uranium Act in December.",
+  "place": "kvanefjeld"
+ },
+ {
+  "year": "2023",
+  "sort": 2023,
+  "era": "selfrule",
+  "title": "EU raw materials partnership",
+  "text": "The EU and Greenland sign a partnership on raw materials."
+ },
+ {
+  "year": "2024",
+  "sort": 2024,
+  "era": "selfrule",
+  "title": "Gold returns, ruby mine fails",
+  "text": "Amaroq prepares to restart Nalunaq. Greenland Ruby is declared bankrupt in September.",
+  "place": "nalunaq"
+ },
+ {
+  "year": "2025",
+  "sort": 2025,
+  "era": "selfrule",
+  "title": "Three mining licences",
+  "text": "30-year licences are granted for anorthosite near Fiskenæsset (May), molybdenum at Malmbjerg (June) and graphite at Amitsoq (December).",
+  "place": "malmbjerg"
+ },
+ {
+  "year": "2026",
+  "sort": 2026,
+  "era": "selfrule",
+  "title": "Security agreement and rare earth decisions",
+  "text": "Greenland, Denmark and the US sign a security agreement in September, and Greenland's parliament approves it in November. The Tanbreez mining plan is approved, Sarfartoq is sold, and the request to renew the Kvanefjeld licence is rejected.",
+  "place": "tanbreez"
+ }
 ]

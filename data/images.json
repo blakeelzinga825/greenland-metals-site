@@ -1,43 +1,12 @@
 {
- "hero-news": {
-  "file": "hero-news.jpg",
-  "alt": "The port of Nuuk, Greenland's capital.",
-  "author": "Quintin Soloviev",
-  "license": "CC BY 4.0",
-  "licenseUrl": "https://creativecommons.org/licenses/by/4.0",
-  "source": "https://commons.wikimedia.org/wiki/File:Port_of_Nuuk_(SIKUKI_-_Nuuk_Harbour_AS).jpg"
- },
  "hero-history": {
   "file": "hero-history.jpg",
-  "alt": "An abandoned house in Ivittuut, South Greenland. The town mined cryolite from 1854 to 1987.",
+  "alt": "An abandoned house in Ivittuut, where cryolite was mined from 1854 to 1987.",
   "author": "Karlbrix",
   "license": "CC BY-SA 4.0",
   "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
-  "source": "https://commons.wikimedia.org/wiki/File:Ivittuut_forladte_mineby.jpg"
- },
- "min-rare-earth-elements": {
-  "file": "min-rare-earth-elements.jpg",
-  "alt": "Eudialyte, a rare earth ore.",
-  "author": "Modris Baum",
-  "license": "Public domain",
-  "licenseUrl": "",
-  "source": "https://commons.wikimedia.org/wiki/File:Eudialyte-551914.jpg"
- },
- "min-gold": {
-  "file": "min-gold.jpg",
-  "alt": "Native gold.",
-  "author": "Robert M. Lavinsky",
-  "license": "CC BY-SA 3.0",
-  "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
-  "source": "https://commons.wikimedia.org/wiki/File:Gold-37917.jpg"
- },
- "min-graphite": {
-  "file": "min-graphite.jpg",
-  "alt": "Flakes of graphite in rock.",
-  "author": "Robert M. Lavinsky",
-  "license": "CC BY-SA 3.0",
-  "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
-  "source": "https://commons.wikimedia.org/wiki/File:Graphite-208904.jpg"
+  "source": "https://commons.wikimedia.org/wiki/File:Ivittuut_forladte_mineby.jpg",
+  "date": "13 August 2007"
  },
  "min-cryolite": {
   "file": "min-cryolite.jpg",
@@ -49,31 +18,25 @@
  },
  "min-tugtupite": {
   "file": "min-tugtupite.jpg",
-  "alt": "Pink tugtupite.",
+  "alt": "Tugtupite from Tunulliarfik Fjord, Ilímaussaq complex.",
   "author": "Géry PARENT",
   "license": "CC BY-SA 3.0",
   "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
-  "source": "https://commons.wikimedia.org/wiki/File:Tugtupite_1.jpeg"
- },
- "tl-1818": {
-  "file": "tl-1818.jpg",
-  "alt": "A cut slab of the Cape York iron meteorite.",
-  "author": "Daderot",
-  "license": "CC0",
-  "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
-  "source": "https://commons.wikimedia.org/wiki/File:Cape_York_meteorite,_Greenland_-_University_of_Arizona_Mineral_Museum_-_University_of_Arizona_-_Tucson,_AZ_-_DSC08511.jpg"
+  "source": "https://commons.wikimedia.org/wiki/File:Tugtupite_1.jpeg",
+  "date": "2012"
  },
  "tl-1854": {
   "file": "tl-1854.jpg",
-  "alt": "Ivittuut from the water, in an undated historic photo.",
-  "author": "Yoka donation",
+  "alt": "Ivittuut from the water, when the United States had begun to guard the mine.",
+  "author": "US Coast Guard",
   "license": "Public domain",
   "licenseUrl": "",
-  "source": "https://commons.wikimedia.org/wiki/File:Cryolite_mine_ivgtut_greenland.jpg"
+  "source": "https://commons.wikimedia.org/wiki/File:Cryolite_mine_ivgtut_greenland.jpg",
+  "date": "Summer 1940"
  },
  "tl-1897": {
   "file": "tl-1897.jpg",
-  "alt": "Ahnighito at the American Museum of Natural History, New York.",
+  "alt": "Ahnighito, the largest Cape York mass, at the American Museum of Natural History in New York.",
   "author": "Mike Cassano",
   "license": "CC BY 2.0",
   "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
@@ -87,12 +50,113 @@
   "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
   "source": "https://commons.wikimedia.org/wiki/File:Narsaq-from-Qaaqarsuaq.jpg"
  },
- "proj-ivittuut": {
-  "file": "hero-history.jpg",
-  "alt": "An abandoned house in Ivittuut.",
-  "author": "Karlbrix",
+ "ivittuut-quarry": {
+  "file": "ivittuut-quarry-krabbe.jpg",
+  "alt": "The flooded cryolite quarry at Ivittuut under snow, with the mine buildings on its rim.",
+  "date": "1889 to 1910",
+  "author": "Th. N. Krabbe",
+  "license": "No known copyright restrictions",
+  "licenseUrl": "",
+  "source": "https://commons.wikimedia.org/wiki/File:KRABBE(28)_Greenland._The_cryolite_quarry_at_Ivittuut_(12049891056).jpg",
+  "held": "National Museum of Denmark"
+ },
+ "qaarsuarsuk-coal": {
+  "file": "qaarsuarsuk-coal-krabbe.jpg",
+  "alt": "The coal mine at Qaarsuarsuk, below cliffs of flat-lying sedimentary rock.",
+  "date": "1889 to 1909",
+  "author": "Th. N. Krabbe",
+  "license": "No known copyright restrictions",
+  "licenseUrl": "",
+  "source": "https://commons.wikimedia.org/wiki/File:KRABBE(08)_Greenland._The_coal_mine_at_Qaarsuarsuk_(11206352786).jpg",
+  "held": "National Museum of Denmark"
+ },
+ "ivittuut-1890": {
+  "file": "ivittuut-1890.jpg",
+  "alt": "Ivittuut from the assistants' house, with the barques Fox, Agenta, Sodion and Fersine in the fjord.",
+  "date": "5 October 1890",
+  "author": "Unknown",
+  "license": "Public domain",
+  "licenseUrl": "",
+  "source": "https://commons.wikimedia.org/wiki/File:Udsigt_fra_assistentboligen,_Ivigtut,_5._oktober,1890,.jpg",
+  "held": "Maritime Museum of Denmark"
+ },
+ "ivittuut-1861": {
+  "file": "ivittuut-1861.jpg",
+  "alt": "Ivittuut seven years after mining began. Lithograph from Th. Zeilau's account of the Fox expedition of 1860.",
+  "date": "1861",
+  "author": "Th. Zeilau",
+  "license": "Public domain",
+  "licenseUrl": "",
+  "source": "https://commons.wikimedia.org/wiki/File:ZEILAU1861_Ivigtok.jpg",
+  "held": "British Library",
+  "kind": "Print"
+ },
+ "cape-york-woman": {
+  "file": "cape-york-woman-1907.jpg",
+  "alt": "The Woman, one of three Cape York iron masses that Robert Peary took to New York. Plate from the museum's guide leaflet no. 26.",
+  "date": "1907",
+  "author": "E. O. Hovey",
+  "license": "No known copyright restrictions",
+  "licenseUrl": "",
+  "source": "https://commons.wikimedia.org/wiki/File:Guide_leaflet_(1901)_(14579386529).jpg",
+  "held": "American Museum of Natural History"
+ },
+ "nalunaq-ore": {
+  "file": "nalunaq-gold-ore.jpg",
+  "alt": "Gold ore from the Main Vein at Nalunaq, 14.3 cm across. Quartz with small grains of gold, against green altered host rock.",
+  "author": "James St. John",
+  "license": "CC BY 2.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+  "source": "https://commons.wikimedia.org/wiki/File:Nalunaq_Gold_Ore,_hydrothermal_quartz-gold_vein,_southern_Greenland.jpg"
+ },
+ "nalunaq-vein": {
+  "file": "nalunaq-main-vein.jpg",
+  "alt": "The Main Vein exposed underground at Nalunaq. The pale band above the miner is quartz.",
+  "author": "James St. John, photo provided by Nalunaq Gold Mine",
+  "license": "CC BY 2.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+  "source": "https://commons.wikimedia.org/wiki/File:Main_Vein_(hydrothermal_quartz-gold_vein),_subsurface_exposure_in_Nalunaq_Gold_Mine.jpg"
+ },
+ "skaergaard-layers": {
+  "file": "skaergaard-layering.jpg",
+  "alt": "Layering in the Skaergaard intrusion, dipping from upper left to lower right. Middle Zone, seen from Kraemer Ø.",
+  "author": "C. Tegner, cover of GEUS Bulletin 56",
+  "license": "CC BY 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by/4.0",
+  "source": "https://commons.wikimedia.org/wiki/File:Skaergaard_Layered_Igneous_Intrusion_in_Greenland.jpg"
+ },
+ "isua-bif": {
+  "file": "isua-iron-formation.jpg",
+  "alt": "Banded iron formation from the Isua supracrustal belt, about 3.8 billion years old.",
+  "author": "James St. John",
+  "license": "CC BY 2.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+  "source": "https://commons.wikimedia.org/wiki/File:Graphitic_BIF_(meta-BIF)_(Eoarchean,_3.8_Ga;_Isua_Supracrustal_Belt,_southwestern_Greenland)_(15056531391).jpg"
+ },
+ "kakortokite": {
+  "file": "kakortokite.jpg",
+  "alt": "Kakortokite from Kangerluarsuk, the rock that hosts the Tanbreez deposit. Red eudialyte carries the zirconium and rare earths, black arfvedsonite and white feldspar make up the rest.",
+  "author": "James St. John",
+  "license": "CC BY 2.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+  "source": "https://commons.wikimedia.org/wiki/File:Kakortokite_(eudialytic_nepheline_syenite)_(Ilímaussaq_Intrusion,_Mesoproterozoic,_1.16_Ga;_Kangerdluarssaq_Fjord,_Greenland)_1.jpg"
+ },
+ "disko-iron": {
+  "file": "disko-native-iron.jpg",
+  "alt": "Native iron in basalt from Uiffaq on Disko, in the Museum Mineralogia, Munich.",
+  "author": "Lodewicus de Honsvels",
   "license": "CC BY-SA 4.0",
   "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
-  "source": "https://commons.wikimedia.org/wiki/File:Ivittuut_forladte_mineby.jpg"
+  "source": "https://commons.wikimedia.org/wiki/File:Eisen,_in_Basalt,_Fundort_Uivfaq,_Diskoinsel,_Grönland.jpg"
+ },
+ "giesecke": {
+  "file": "giesecke.jpg",
+  "alt": "Karl Ludwig Giesecke, after his return from Greenland.",
+  "date": "1813 or 1814",
+  "author": "Henry Raeburn",
+  "license": "Public domain",
+  "licenseUrl": "",
+  "source": "https://commons.wikimedia.org/wiki/File:KarlLudwigGiesecke.PNG",
+  "kind": "Painting"
  }
 }
