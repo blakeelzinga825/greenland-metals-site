@@ -11,6 +11,7 @@ A complete, static website for **greenlandmetals.com** with these pages:
 | **History** | `history.html` | A timeline from about 2500 BCE with citations and dated photographs, how licensing works, common questions. |
 | **Companies** | `companies.html`, `company.html?id=` | Register of the companies, with a profile for each. |
 | **Sources and methods** | `sources.html` | What occurrence, deposit, resource and reserve mean, how the data are processed, where published sources disagree, bibliography, photo credits. |
+| **Resource table** | `resources.html` | Published resource and reserve estimates side by side, with class, date, code, cut-off and source. Downloads as CSV. |
 | **Licence tracker** | `tracker.html` | Licences near their end date and what happened to them, a log of register changes (granted, extended, expired, new holder), and the stage and licence of every current project. |
 | **Contact** | `contact.html` | Contact form delivered by Formspree (the form ID is in the form's `action`), plus a LinkedIn link. `?topic=advertise`, `domain`, `correction` or `company` preselects the subject. |
 
@@ -52,6 +53,7 @@ Even without any automation the news page still shows fresh stories: each visito
 | Timeline events | `data/timeline.json` |
 | Commodity table on the geology page | `data/minerals-guide.json` |
 | Bibliography (a project, timeline entry or page cites an entry by its id) | `data/references.json` |
+| Resource table | `data/resources.json`. Type figures from the source document, not from a summary or the GEUS database, which has errors. Update `checked`, and the matching facts in `data/projects.json` and `data/companies.json` |
 | Deposit profiles | The page itself, e.g. `kvanefjeld.html`. Update the “Checked against sources” date with it. Its map is drawn by `scripts/build_deposit_map.py`, and `page` in `data/projects.json` links it from the map |
 | Guided map tours | `data/tours.json` |
 | Geological provinces: text, colours (also used by both maps), linked projects | `data/geology-guide.json` |

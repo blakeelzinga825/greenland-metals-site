@@ -1,0 +1,45 @@
+/* Greenland Metals: resource and reserve tables */
+.rs-date { margin-top: 14px; color: var(--text-2); font-size: 15px; }
+.rs-rules { list-style: none; margin: 20px 0 0; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 20px clamp(24px, 3vw, 44px); }
+.rs-rules b { display: block; font: 700 17px/1.4 var(--display); margin-bottom: 4px; }
+.rs-foot { max-width: 52em; margin-top: 12px; font-size: 14.5px; color: var(--muted); }
+#left-out .rs-foot { margin-top: 26px; }
+.rs-table { margin-top: 34px; }
+.rs-table h3 { display: flex; align-items: center; gap: 10px; margin-bottom: 12px; }
+.rs-table .data { table-layout: fixed; }
+.rs-table .data tbody { border-top: 1px solid var(--navy); }
+.rs-table .data tbody > tr > * { border-bottom: 0; padding-bottom: 5px; }
+.rs-table .data tbody > tr + tr > * { padding-top: 3px; }
+.rs-table .data tbody td.num { padding-right: 16px; }
+.rs-table tbody:target { background: var(--glacial); }
+.rs-table thead th:first-child { width: 25%; }
+.rs-table thead th:nth-child(2) { width: 20%; }
+.rs-table thead th.rs-basis { width: 19%; }
+.rs-table .rs-basis { padding-left: 34px; }
+.rs-table .rs-name { font: 700 17px/1.35 var(--display); }
+.rs-table small { display: block; font: 400 14px/1.45 var(--font); color: var(--muted); }
+.rs-table small a { color: inherit; }
+.rs-none { color: var(--muted); }
+.rs-table .data .rs-notes td { padding: 6px 0 14px 25%; font-size: 14px; color: var(--muted); }
+.rs-notes b { font-weight: 600; }
+
+@media (max-width: 960px) { .rs-rules { grid-template-columns: minmax(0, 1fr); } }
+@media (max-width: 760px) {
+  /* each deposit becomes a block: its name and date, then one line per class */
+  .rs-table .data, .rs-table .data tbody { display: block; }
+  .rs-table thead { display: none; }
+  .rs-table .data tbody { padding: 12px 0; }
+  .rs-table .data { border-top: 0; }
+  .rs-table .data tr { display: flex; flex-wrap: wrap; gap: 2px 14px; margin-top: 5px; }
+  .rs-table .data tbody > tr > *, .rs-table .data tbody > tr + tr > *, .rs-table .data tbody td.num { padding: 0; text-align: left; }
+  .rs-table .rs-name, .rs-table .rs-basis, .rs-table .rs-notes td { flex: 0 0 100%; }
+  .rs-table .rs-name { order: -2; }
+  .rs-table .rs-basis { order: -1; font-size: 14px; color: var(--muted); margin-bottom: 5px; }
+  .rs-table .rs-basis small { display: inline; }
+  .rs-table .rs-basis small::before { content: ", "; }
+  .rs-table .rs-class { flex: 0 0 118px; font-weight: 600; }
+  .rs-table .rs-t { flex: 0 0 82px; }
+  .rs-table:not(.rs-text) td[data-label]::after { content: " " attr(data-label); color: var(--muted); font-size: 14px; }
+  .rs-table td[data-label]:has(.rs-none) { display: none; }
+  .rs-table .data .rs-notes td { padding: 3px 0 0; overflow-wrap: anywhere; }
+}

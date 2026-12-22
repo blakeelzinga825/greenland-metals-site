@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Mineral Resources and Reserves in Greenland | Greenland Metals</title>
+<meta name="description" content="Published resource and reserve estimates for Greenland mineral deposits side by side: tonnage, grade, class, date, reporting code and a link to each source.">
+<link rel="canonical" href="https://greenlandmetals.com/resources.html">
+<meta property="og:site_name" content="Greenland Metals">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Mineral Resources and Reserves in Greenland">
+<meta property="og:description" content="Published resource and reserve estimates for Greenland mineral deposits side by side: tonnage, grade, class, date, reporting code and a link to each source.">
+<meta property="og:url" content="https://greenlandmetals.com/resources.html">
+<meta property="og:image" content="https://greenlandmetals.com/assets/img/share/resources.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#192b35">
+<link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
+<link rel="preload" href="assets/fonts/libre-franklin-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="assets/css/site.css">
+<link rel="stylesheet" href="assets/css/resources.css">
+</head>
+<body>
+<header class="site-nav">
+  <a class="brand" href="index.html" aria-label="Greenland Metals home"><span data-logo></span><span class="brand-name">Greenland Metals</span></a>
+  <button class="nav-toggle" aria-expanded="false" aria-controls="nav-links">Menu</button>
+  <nav class="nav-links" id="nav-links" aria-label="Main">
+    <a href="index.html">Map</a>
+    <a href="geology.html">Geology</a>
+    <a href="history.html">History</a>
+    <a href="companies.html">Companies</a>
+    <a href="resources.html" aria-current="page">Resources</a>
+    <a href="tracker.html">Licences</a>
+    <a href="news.html">News</a>
+    <a href="sources.html">Sources</a>
+    <a href="contact.html">Contact</a>
+  </nav>
+</header>
+
+<main>
+<div class="page-hero"><div class="inner"><h1>Mineral resources and reserves</h1>
+<p class="lede">Published estimates of how much mineral-bearing rock Greenland’s deposits hold, each with its grade, date, reporting code and source.</p>
+<p class="rs-date" id="rs-checked"></p>
+<nav class="toc" aria-label="On this page"><a href="#current">Resources</a><a href="#reserves">Reserves</a><a href="#stopped">Stopped projects</a><a href="#historic">No reporting code</a><a href="#left-out">Left out</a></nav>
+<div class="actions"><button class="btn small" type="button" id="rs-csv" disabled>Download as CSV</button></div></div></div>
+
+<section id="how"><div class="container">
+<h2>Before you compare</h2>
+<ul class="rs-rules">
+<li><b>A resource is not a reserve.</b> A resource might be mined one day. A reserve is the part that a study has shown could be mined at a profit. Reserves here come out of the resources above them, so the two can’t be added.</li>
+<li><b>Classes are kept apart.</b> Measured is the most certain, then indicated, then inferred. We don’t add them up or rank the deposits. <a href="sources.html#terms">What the classes mean</a>.</li>
+<li><b>Cut-offs differ.</b> The cut-off is the lowest grade that was counted. A lower cut-off gives more tonnes at a poorer grade, so two deposits with different cut-offs are not on the same footing.</li>
+</ul></div></section>
+
+<section id="current"><div class="container">
+<h2>Resources</h2>
+<p class="intro">The latest estimate for each deposit where a company still reports on the project. Deposits are in alphabetical order. A dash means the source we read gives no figure.</p>
+<div data-list="current"></div></div></section>
+
+<section id="reserves"><div class="container">
+<h2>Reserves</h2>
+<p class="intro">Four projects have published a reserve. None of these four is being mined. Nalunaq, which is, has declared no reserve.</p>
+<div data-list="reserve"></div></div></section>
+
+<section id="stopped"><div class="container">
+<h2>Resources from stopped projects</h2>
+<p class="intro">These were made to a reporting code, but the project has stopped or its owner is gone. No one is keeping the figures up to date.</p>
+<div data-list="stopped"></div></div></section>
+
+<section id="historic"><div class="container">
+<h2>Estimates with no reporting code</h2>
+<p class="intro">These name no code, so they can’t be treated as resources in today’s sense. They are here for the record.</p>
+<div data-list="historic"></div></div></section>
+
+<section id="left-out"><div class="container">
+<h2>What we left out</h2>
+<p class="intro">Each figure was compared with the document linked beside it. We left out estimates that a newer one has replaced, and these that we could not confirm.</p>
+<ul class="rs-rules">
+<li><b>Other old estimates in the GEUS database.</b> GEUS lists more, among them Naternaq, Flammefjeld and Qaqqaarsuk. We have not traced them to their original reports. They can be seen on the <a href="index.html">map</a> as GEUS gives them.</li>
+<li><b>Tungsten and antimony on Ymer Ø.</b> The GEUS report we read gives 42,000 and 108,000 million tonnes, which looks like a slip for tonnes.</li>
+<li><b>The 2015 Aappaluttoq reserve.</b> A later journal article mentions it, but we could not open the study with its tonnage.</li>
+</ul>
+<p class="rs-foot">Drill results and exploration targets are not estimates of a resource and are not listed. This page is for information and is not investment advice. Check the source before you rely on a figure. Found an error? <a href="contact.html?topic=correction">Send a correction</a>.</p>
+</div></section>
+</main>
+
+<footer class="site-footer">
+  <div class="inner">
+    <div><a class="brand" href="index.html"><span data-logo></span><span class="brand-name">Greenland Metals</span></a>
+      <p>A reference on the mineral occurrences, mines and licences of Greenland. For information only. Nothing here is investment advice.</p></div>
+    <div><h4>Pages</h4><ul class="pages"><li><a href="index.html">Map</a></li><li><a href="geology.html">Geology</a></li><li><a href="history.html">History</a></li><li><a href="companies.html">Companies</a></li><li><a href="resources.html">Resources</a></li><li><a href="tracker.html">Licences</a></li><li><a href="news.html">News</a></li><li><a href="sources.html">Sources</a></li><li><a href="contact.html">Contact</a></li></ul></div>
+    <div><h4>Main sources</h4><ul><li><a href="https://eng.geus.dk/mineral-resources/mineral-resources-in-greenland-an-overview" target="_blank" rel="noopener">Geological Survey of Denmark and Greenland (GEUS)</a></li><li><a href="https://govmin.gl/" target="_blank" rel="noopener">Government of Greenland, Mineral Resources Authority</a></li><li><a href="sources.html#bibliography">Full bibliography</a></li></ul></div>
+  </div>
+</footer>
+
+<script src="assets/js/common.js"></script>
+<script src="assets/js/resources.js"></script>
+<script data-goatcounter="https://greenlandmetals.goatcounter.com/count"
+        async src="//gc.zgo.at/count.js"></script>
+</body>
+</html>
