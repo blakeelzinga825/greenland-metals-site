@@ -825,7 +825,7 @@
         ${p.local ? `<div class="d-local">${esc(p.local)}</div>` : ""}
         <div class="facts-row">${esc(p.commodities.join(", "))}</div>
       </div>
-      <div class="d-sec"><p>${esc(p.summary)}</p></div>
+      <div class="d-sec"><p>${esc(p.summary)}</p>${p.page ? `<p><a href="${esc(p.page)}">Full deposit profile</a></p>` : ""}</div>
       ${p.facts && p.facts.length ? `<div class="d-sec"><h3>Key facts</h3><ul class="d-facts">${p.facts.map(f => `<li>${esc(f)}</li>`).join("")}</ul></div>` : ""}
       <div class="d-sec"><h3>At a glance</h3><dl class="d-meta">
         <dt>Location</dt><dd>${esc(p.region)}</dd>

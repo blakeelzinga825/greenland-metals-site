@@ -1,0 +1,82 @@
+/* Greenland Metals: deposit profiles, one page per deposit */
+.p-open { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.05fr); gap: clamp(26px, 4vw, 64px); padding-block: clamp(28px, 3.6vw, 52px); align-items: start; }
+.p-open h1 { font-size: clamp(38px, 5vw, 66px); }
+.p-kind { color: var(--claim); font-weight: 600; font-size: 15px; margin-bottom: 8px; }
+.p-local { font: italic 500 20px/1.3 var(--display); color: var(--text-2); margin-top: 8px; }
+.p-open .lede { font-size: clamp(17.5px, 1.4vw, 19px); line-height: 1.5; margin-top: 18px; }
+.p-facts { margin: 24px 0 0; border-top: 2px solid var(--navy); border-bottom: 2px solid var(--navy); }
+.p-facts div { display: grid; grid-template-columns: 112px minmax(0, 1fr); gap: 16px; padding-block: 10px; border-bottom: 1px solid var(--line); }
+.p-facts div:last-child { border-bottom: 0; }
+.p-facts dt { font-weight: 600; }
+.p-facts dd { margin: 0; }
+.p-date { margin-top: 12px; font-size: 14.5px; color: var(--muted); }
+
+.map { position: relative; }
+.map img { width: 100%; }
+.labels { position: absolute; inset: 0; width: 100%; height: 100%; }
+.labels path { fill: none; stroke: var(--navy); stroke-width: 2.4; }
+.labels circle { fill: #fff; stroke: var(--navy); stroke-width: 5; }
+.labels .main circle { fill: var(--oxide); }
+.labels rect { fill: var(--navy); }
+.labels text { font: 600 29px var(--font); fill: var(--navy); paint-order: stroke; stroke: var(--sheet); stroke-width: 7px; stroke-linejoin: round; }
+.labels .main text { font: 700 36px var(--display); }
+.labels .town text, .labels .km { font-weight: 400; }
+
+.p-two { display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); gap: clamp(26px, 4vw, 64px); align-items: start; }
+.p-side { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 2.2fr); gap: 16px clamp(26px, 4vw, 64px); align-items: start; }
+.p-two h2 + p, .p-text p + p, .p-two p + p { margin-top: 14px; }
+.p-text, .p-two p { max-width: 44em; }
+.p-photo img { width: 100%; border: 1px solid var(--navy); }
+.p-cols { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 26px clamp(24px, 3vw, 44px); margin-top: 34px; }
+.p-cols p { margin-top: 8px; }
+.data { margin-top: 22px; }
+.data tbody th { font: 700 16px/1.4 var(--display); }
+.note { max-width: 52em; margin-top: 14px; font-size: 14.5px; color: var(--muted); }
+.res .sum > * { font-weight: 700; background: var(--glacial); }
+.res .sum > :first-child, .res tbody th { padding-left: 10px; }
+.res thead th:first-child { padding-left: 10px; }
+.res :is(th, td):last-child { padding-right: 10px; }
+.sides thead th:first-child, .sides tbody th { width: 22%; }
+.sides td { width: 39%; }
+.disagree tbody th { width: 22%; }
+.disagree td:last-child { width: 24%; }
+
+.p-time { list-style: none; margin: 0; padding: 0; }
+.p-time li { display: grid; grid-template-columns: 100px minmax(0, 1fr); gap: 18px; padding-bottom: 16px; position: relative; }
+.p-time li > div { padding-left: 10px; max-width: 44em; }
+.p-time li::before { content: ""; position: absolute; left: 104px; top: 12px; bottom: -12px; border-left: 1px solid var(--bedrock); }
+.p-time li::after { content: ""; position: absolute; left: 100px; top: 8px; width: 9px; height: 9px; box-sizing: border-box; background: var(--paper); border: 2px solid var(--navy); border-radius: 50%; }
+.p-time li:last-child::before { display: none; }
+.p-time time { font: 600 16px/1.6 var(--display); font-variant-numeric: tabular-nums; }
+
+.p-src { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px clamp(26px, 4vw, 64px); }
+.p-src h3 { margin: 24px 0 8px; }
+.p-src ul { list-style: none; margin: 0; padding: 0; }
+.p-src li { padding: 9px 8px; border-top: 1px solid var(--line); font-size: 15px; overflow-wrap: anywhere; }
+.p-src li:target { background: var(--glacial); box-shadow: inset 4px 0 0 var(--claim); }
+
+@media (max-width: 960px) {
+  .p-open, .p-two, .p-side, .p-cols { grid-template-columns: minmax(0, 1fr); }
+}
+@media (max-width: 760px) {
+  .p-src { grid-template-columns: minmax(0, 1fr); }
+  .p-facts div { grid-template-columns: 92px minmax(0, 1fr); gap: 12px; }
+  .p-time li { grid-template-columns: 74px minmax(0, 1fr); gap: 14px; }
+  .p-time time { font-size: 15px; }
+  .p-time li::before { left: 78px; }
+  .p-time li::after { left: 74px; }
+  .labels text { font-size: 36px; }
+  .labels .main text { font-size: 44px; }
+  .data :is(tbody th, td) { width: auto !important; }
+  .res { font-size: 14px; }
+  .res td.num { white-space: nowrap; }
+  .res :is(th, td) { padding: 9px 7px 9px 0; }
+  .res :is(th, td):nth-child(3) { display: none; }
+  .res tbody th { font-size: 14px; }
+  .res thead th { font-size: 13px; }
+  .res :is(thead th:first-child, tbody th, .sum > :first-child) { padding-left: 5px; }
+  .res :is(th, td):last-child { padding-right: 5px; }
+  .sides td:nth-child(2)::before { content: "The company says: "; font-weight: 600; }
+  .sides td:nth-child(3)::before { content: "The government says: "; font-weight: 600; }
+  .disagree td:last-child::before { content: "Used here: "; font-weight: 600; }
+}
