@@ -37,7 +37,7 @@
 .co-links { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; }
 .co-panel .co-src, .co-main .co-src { color: var(--muted); font-size: 13.5px; margin: 14px 0 0; }
 .co-map { height: 360px; border: 1px solid var(--line-strong); background: var(--sea); z-index: 0; font-family: var(--font); }
-.co-map .leaflet-control-attribution { background: rgba(244,242,235,.9); color: var(--text-2); font-size: 11px; }
+.co-map .leaflet-control-attribution { background: rgba(248,250,249,.9); color: var(--text-2); font-size: 11px; }
 .co-map .leaflet-bar { border: 1px solid var(--text); border-radius: 0; box-shadow: none; }
 .co-map .leaflet-bar a { border-radius: 0; color: var(--text); }
 .wheel-hint { position: absolute; inset: 0; z-index: 900; display: grid; place-items: center; padding: 20px; text-align: center; font-size: 16px; font-weight: 600; color: #fff; background: rgba(25,43,53,.7); opacity: 0; transition: opacity .2s; pointer-events: none; }

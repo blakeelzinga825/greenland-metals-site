@@ -127,11 +127,11 @@ body.map-page { height: 100vh; height: 100dvh; overflow: hidden; }
 .leaflet-container { font-family: var(--font); background: #0a1422; }
 .leaflet-container.light-map { background: #cfdcde; }
 .leaflet-container.base-geology { background: var(--glacial); }
-.leaflet-control-attribution { background: rgba(244,242,235,.9) !important; color: var(--muted) !important; font-size: 11px; }
+.leaflet-control-attribution { background: rgba(248,250,249,.9) !important; color: var(--muted) !important; font-size: 11px; }
 .leaflet-control-attribution a { color: var(--text-2) !important; }
 .leaflet-control-zoom a { background: var(--panel-solid) !important; color: var(--text) !important; border-color: var(--line) !important; }
 .leaflet-bar { border: 1px solid var(--line-strong) !important; overflow: hidden; }
-.leaflet-control-scale-line { background: rgba(244,242,235,.9); color: var(--text); border-color: var(--text-2); }
+.leaflet-control-scale-line { background: rgba(248,250,249,.9); color: var(--text); border-color: var(--text-2); }
 .leaflet-top.leaflet-left { top: 56px; }
 
 .map-fab {
@@ -287,7 +287,7 @@ body.map-page { height: 100vh; height: 100dvh; overflow: hidden; }
 .nearby .km { margin-left: auto; font-size: 13px; color: var(--muted); font-variant-numeric: tabular-nums; }
 
 /* loading */
-.loading-veil { position: absolute; inset: 0; z-index: 800; display: flex; align-items: center; justify-content: center; background: rgba(244,242,235,.9); color: var(--text); font-size: 14px; gap: 10px; }
+.loading-veil { position: absolute; inset: 0; z-index: 800; display: flex; align-items: center; justify-content: center; background: rgba(248,250,249,.9); color: var(--text); font-size: 14px; gap: 10px; }
 .spinner { width: 18px; height: 18px; border: 2px solid var(--line-strong); border-top-color: var(--accent); border-radius: 50%; animation: spin .8s linear infinite; }
 @keyframes spin { to { transform: rotate(360deg); } }
 

@@ -123,7 +123,7 @@
       b.extend(g.getBounds());
     }
     own.filter(p => p.lat).forEach(p => {
-      L.circleMarker([p.lat, p.lon], { radius: 5, color: "#192b35", weight: 2.5, fillColor: "#f4f2eb", fillOpacity: 1 }).bindTooltip(esc(p.name)).addTo(map);
+      L.circleMarker([p.lat, p.lon], { radius: 5, color: "#192b35", weight: 2.5, fillColor: "#f8faf9", fillOpacity: 1 }).bindTooltip(esc(p.name)).addTo(map);
       b.extend([p.lat, p.lon]);
     });
     map.fitBounds(b, { padding: [28, 28], maxZoom: 8.5 });

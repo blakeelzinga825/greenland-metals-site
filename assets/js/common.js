@@ -45,7 +45,7 @@
   function fmt(n) { return nf.format(n); }
 
   /* Commodity symbols on a 24-unit grid centred on 0,0. "ink" and "paper" are filled details, "line" is drawn. */
-  const INK = "#192b35", PAPER = "#f4f2eb";
+  const INK = "#192b35", PAPER = "#f8faf9";
   const SHAPES = {
     ringdot:      { path: "M9.5 0A9.5 9.5 0 1 1-9.5 0A9.5 9.5 0 1 1 9.5 0Z", ink: "M3 0A3 3 0 1 1-3 0A3 3 0 1 1 3 0Z" },
     halfsquare:   { path: "M-8.5-8.5H8.5V8.5H-8.5Z", ink: "M8.5-8.5V8.5H-8.5Z" },

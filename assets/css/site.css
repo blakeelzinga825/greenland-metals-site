@@ -25,22 +25,22 @@
   --glacial: #d8e0df;
   --bedrock: #a8a18a;
   --oxide: #b36b45;
-  --paper: #e8e5dc;
-  --sheet: #f4f2eb;
+  --paper: #edf1f0;
+  --sheet: #f8faf9;
 
   --bg: var(--paper);
   --panel: var(--sheet);
   --panel-solid: var(--sheet);
-  --panel-2: #fbfaf6;
+  --panel-2: #ffffff;
   --sea: var(--glacial);
-  --hover: #dde3e0;
-  --line: #bdb8a8;
+  --hover: #dde5e4;
+  --line: #b3bdbd;
   --line-strong: var(--navy);
   --text: var(--navy);
   --text-2: #36474f;
   --muted: #505c5e;
   --accent: #1f4c60;
-  --claim: #8a4522;   /* iron oxide, darkened until it can be read as text on paper */
+  --claim: #8a4522;   /* iron oxide, darkened until it can be read as small text */
   --nav-h: 78px;
   --font: "Libre Franklin", Arial, "Helvetica Neue", sans-serif;
   --display: "Besley", Rockwell, Georgia, serif;
@@ -185,7 +185,7 @@ main p { margin: 0; }
 .fig-svg text.b { font: 700 26px var(--display); }
 .fig-svg text.i { font-family: var(--display); font-style: italic; }
 .fig-svg text.o { font: 600 22px var(--font); fill: var(--claim); }
-.fig-svg text.halo { paint-order: stroke; stroke: #eef0ea; stroke-width: 7px; stroke-linejoin: round; }
+.fig-svg text.halo { paint-order: stroke; stroke: #eef2f1; stroke-width: 7px; stroke-linejoin: round; }
 @media (max-width: 760px) {
   .fig-svg { min-width: 720px; }
   figure:has(> .wide > .fig-svg) > figcaption::before { content: "Swipe sideways to see the whole figure."; display: block; margin-bottom: 4px; color: var(--text); }

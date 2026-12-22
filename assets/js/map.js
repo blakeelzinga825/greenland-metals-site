@@ -538,7 +538,7 @@
     const wrap = document.getElementById("sig-filters");
     wrap.innerHTML = Object.entries(SIGNIFICANCE).slice().map(([k, s]) => {
       const d = Math.round(s.r * 2);
-      const ring = k === "mine-open" ? "box-shadow:0 0 0 2px #f4f2eb,0 0 0 3.5px #192b35;" : k === "mine-closed" ? "outline:1.5px dashed #192b35;outline-offset:2px;" : "";
+      const ring = k === "mine-open" ? "box-shadow:0 0 0 2px #f8faf9,0 0 0 3.5px #192b35;" : k === "mine-closed" ? "outline:1.5px dashed #192b35;outline-offset:2px;" : "";
       return `<label class="sig-row"><input type="checkbox" data-s="${k}" checked><span class="sz"><i style="width:${d}px;height:${d}px;${ring}"></i></span><span>${esc(s.label)}</span><span class="n" data-sc="${k}"></span></label>`;
     }).join("");
     wrap.addEventListener("change", e => {
