@@ -76,7 +76,7 @@
    ],
    "summary": "A body of anorthosite, a pale rock made almost entirely of calcium-rich feldspar. It is quarried for glass fibre, paint, fillers and building materials. Exploration began in 2008 and the mine has been fully operational since 2019. About 25 people live on site in four-week shifts.",
    "facts": [
-    "Resource: about 59 Mt of anorthosite (NI 43-101, 2018)",
+    "Resource: 27.4 Mt indicated and 32.7 Mt inferred (NI 43-101, 2013, before mining began)",
     "Reached by helicopter, or by an eight-hour boat trip from Nuuk",
     "The operator received a rare earth exploration licence in 2025"
    ],
@@ -115,7 +115,7 @@
     "Planned throughput of about 85,000 t a year at first. The company says it could expand to 425,000 t a year",
     "First ore targeted by the company between Q4 2028 and Q1 2029",
     "Operating permits for individual activities are still needed (Mineral Activities Act, sections 120 and 121)",
-    "Resource listed by GEUS: about 4,700 Mt at 0.8% ZrO₂ (JORC 2004). Published ZrO₂ grades differ, see the sources page"
+    "Resource: 44.87 Mt at 0.38% rare earth oxides, indicated and inferred (S-K 1300, 2025). The 4,700 Mt often quoted is a conceptual estimate of the host rock and not a resource"
    ],
    "sources": [
     {
@@ -204,7 +204,7 @@
    ],
    "summary": "Flake graphite in schist, mined underground and in an open pit from 1915 to 1924, when about 6,000 t was extracted. The mine closed because the flakes were difficult to separate from the rock. Graphite is now used in battery anodes, and in December 2025 a 30-year exploitation licence was granted for a new mine.",
    "facts": [
-    "Resource: 23.05 Mt at 23.1% graphite, measured, indicated and inferred (JORC 2012, 2023)",
+    "Resource: 23.05 Mt at 20.41% graphite, measured, indicated and inferred (JORC 2012, 2023)",
     "The buildings and equipment of the first mine were moved here from the Josva copper mine",
     "A GEUS data field gives the old mine's dates as 2015 to 2024. Its own description and Secher (2002) give 1915 to 1924"
    ],
@@ -243,7 +243,7 @@
    "periods": [],
    "summary": "A planned anorthosite quarry. The crushed rock could replace kaolin in glass fibre, and is being studied as an alternative to bauxite for making aluminium. When the licence was granted in 2025 the minister hoped the mine would be working within about five years.",
    "facts": [
-    "Majorqap Qava deposit: 21.8 Mt inferred (CIM, 2016). The GEUS text also cites 52.5 Mt indicated and inferred (SRK, 2023)",
+    "Majorqap Qava deposit: 52.5 Mt indicated and inferred (CIM, 2023). The estimate before it, in 2020, was 21.8 Mt inferred",
     "The host rock, the Fiskenæsset complex, is about 2.97 billion years old"
    ],
    "sources": [
@@ -279,7 +279,7 @@
    "periods": [],
    "summary": "Black beach sand rich in ilmenite, an iron-titanium oxide. Waves eroded it from dark sills in the Thule basin and concentrated it in raised beaches. A trial shipment was made in 2019. Bulk production would need a permanent port.",
    "facts": [
-    "Indicated resource: 117 Mt at 6.1% ilmenite (JORC, 2019). GEUS also lists a 2023 estimate of 87.4 Mt at 1.99% TiO₂",
+    "Resource: 117 Mt at 6.1% ilmenite, indicated and inferred (JORC 2012, 2019). The company cut it in 2023 and put it back in 2024",
     "Exploitation licence in effect since 2021"
    ],
    "sources": [
@@ -357,7 +357,7 @@
    ],
    "summary": "An open-pit ruby and pink sapphire mine in the Fiskenæsset region. Production was suspended at the end of 2022, and Greenland Ruby A/S was declared bankrupt in September 2024 while the authorities considered whether a new owner could restart it.",
    "facts": [
-    "Resource: about 455,000 t of ruby-bearing rock (NI 43-101, 2011)",
+    "Resource: 189,100 t indicated and 77,200 t inferred of ruby-bearing rock (NI 43-101, 2011, before mining began)",
     "The rubies formed where pegmatite fluids reacted with ultramafic rock and anorthosite. The host rocks are about 2.97 billion years old. The rubies are younger, about 2.7 billion years",
     "Dates for the working life of the mine differ between sources, see the sources page"
    ],
@@ -521,7 +521,7 @@
    "summary": "Zinc, lead and silver in marble, reached through tunnels 600 m up a cliff above the fjord. Miners and ore crossed the fjord by cable car. The ore body held 13.6 Mt, of which 11.2 Mt was mined between 1973 and 1990. Amaroq completed the conditions to buy the site in 2025 and plans to work it again.",
    "facts": [
     "Original ore body: 13.6 Mt at 12.3% zinc, 4.0% lead and 29 ppm silver",
-    "Historic resource: 4.4 Mt at 8.6% zinc, 3% lead and 17.9 g/t silver (JORC 2004, 2008)",
+    "Amaroq gives 3.2 Mt indicated at 8.8% zinc and 3.0% lead, and 0.5 Mt inferred, without naming a code or date. GEUS lists 4.4 Mt at 8.6% zinc from 2008 (JORC 2004)",
     "Company assays of old bulk samples, 2025: average 24.6% zinc, 28.1% lead and 295 g/t silver. These are samples, not the grade of a resource",
     "How the ore formed is debated, see the geology page"
    ],
@@ -629,7 +629,7 @@
    "periods": [],
    "summary": "A banded iron formation in the Isua supracrustal belt, 3.7 to 3.8 billion years old. London Mining received an exploitation licence in 2013, General Nice of Hong Kong took it over in 2015, and the government revoked it in 2021 because no work had been done.",
    "facts": [
-    "Resource: 1,107 Mt at 32.3% iron (JORC, 2011)",
+    "Resource: 1,107 Mt at 32.3% iron, indicated and inferred (JORC, March 2012)",
     "Rocks near Isua have been read as traces of early life by some researchers and disputed by others, see the sources page"
    ],
    "sources": [
@@ -667,7 +667,7 @@
    "periods": [],
    "summary": "Low-grade niobium and tantalum with zirconium and rare earths, in a syenite centre of Gardar age in the Igaliku complex.",
    "facts": [
-    "Inferred resource: 340 Mt at 120 g/t Ta₂O₅ and 0.185% Nb₂O₅ (JORC 2012)"
+    "Inferred resource: 340 Mt at 120 g/t Ta₂O₅ and 0.185% Nb₂O₅ (JORC, published in 2012)"
    ],
    "sources": [
     {
@@ -693,7 +693,7 @@
    "periods": [],
    "summary": "Gold in Archaean rocks on Storø, an island about 40 km from Nuuk. Several companies have explored it since the 1990s.",
    "facts": [
-    "Inferred resource: 0.75 Mt at 3.4 g/t gold (NI 43-101, 2016)"
+    "Inferred resource: 0.75 Mt at 2.9 g/t gold in an open pit and 0.135 Mt at 5.8 g/t underground (NI 43-101, 2016)"
    ],
    "sources": [
     {
@@ -967,7 +967,7 @@
    "summary": "A small graphite mine worked from 1912 to 1916.",
    "facts": [
     "About 50 t produced",
-    "Historic estimate from 2017: 12.6 Mt at 14.1% graphite, which GEUS marks as poorly estimated"
+    "Estimate by a former licence holder: 12.6 Mt at 6.3% graphite, with no reporting code named (GEUS 2019)"
    ],
    "sources": [
     {
