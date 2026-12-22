@@ -112,7 +112,7 @@
     const lead = document.getElementById("lead"), grid = document.getElementById("grid");
     if (!list.length) {
       lead.innerHTML = "";
-      grid.innerHTML = `<div class="empty" >No headlines match these filters. Try a longer time range or a different topic.</div>`;
+      grid.innerHTML = `<div class="empty" >${state.all.length ? "No headlines match these filters. Try a longer time range or a different topic." : "The headlines could not be loaded. Please refresh the page."}</div>`;
       document.getElementById("result-line").textContent = "";
       document.getElementById("more").hidden = true;
       return;

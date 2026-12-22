@@ -21,5 +21,8 @@
       .map(([id, r]) => `<li id="ref-${esc(id)}">${esc(r.text)}${r.url ? ` ${link(r.url, /doi\.org/.test(r.url) ? esc(r.url.replace("https://", "")) : /\.pdf$/.test(r.url) ? "PDF" : "Link")}` : ""}</li>`).join("")}</ul>`).join("");
     $("credits").innerHTML = Object.values(images).map(i => `<tr><td>${link(i.source, esc(i.alt))}</td><td>${esc(i.date || "Not given")}</td><td>${esc(i.author)}${i.held ? `, ${esc(i.held)}` : ""}</td><td>${i.licenseUrl ? link(i.licenseUrl, esc(i.license)) : esc(i.license)}</td></tr>`).join("");
     scrollToHash();
-  }).catch(e => console.error(e));
+  }).catch(e => {
+    console.error(e);
+    $("refs").innerHTML = `<p class="load-note">The bibliography and photo credits could not be loaded. Please refresh the page.</p>`;
+  });
 })();

@@ -39,7 +39,7 @@
   }
 
   getJSON("data/resources.json").then(data => {
-    document.getElementById("rs-checked").textContent = `Checked against the sources on ${longDate(data.checked)}. Mt means million tonnes.`;
+    document.getElementById("rs-date").textContent = longDate(data.checked);
     document.querySelectorAll("[data-list]").forEach(el => { el.innerHTML = data.tables.filter(t => t.list === el.dataset.list).map(section).join(""); });
     const btn = document.getElementById("rs-csv");
     btn.disabled = false;

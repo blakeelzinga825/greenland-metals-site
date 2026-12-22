@@ -74,6 +74,8 @@ python3 scripts/update_licences.py     # licence register and tracker change log
 python3 scripts/update_news.py         # headlines
 ```
 
+After changing a `checked` date in `data/companies.json` or `data/resources.json`, run `python3 scripts/stamp_dates.py`. It writes the date into the page, so it shows without JavaScript. The update workflow also runs it.
+
 The geology layers (`data/geology.geojson`) do not change over time. Rebuild them only to change the borders, with `scripts/build_geology_layers.py` (the extra Python packages are listed at the top of the file).
 
 The map picture on the Geology page (`data/survey-map.svg`) is redrawn by those first two scripts, or by hand with `python3 scripts/build_survey_map.py`.
