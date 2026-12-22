@@ -26,6 +26,7 @@ import os
 import sys
 import time
 
+import build_survey_map
 from build_geus_data import OUT, clean, dump, fetch, geom_round
 
 # layer -> (kind, id prefix every feature of that layer carries)
@@ -232,6 +233,7 @@ def main():
         }, indent=1)
     dump("licences.geojson", {"type": "FeatureCollection", "features": feats})
     dump("licence-tracker.json", tracker, indent=1)
+    build_survey_map.refresh()
 
 
 if __name__ == "__main__":

@@ -1,50 +1,136 @@
 [
   {
     "id": "critical",
-    "title": "Critical minerals for the energy transition",
-    "blurb": "The rare earths, graphite and metals that put Greenland at the centre of global supply-chain politics.",
+    "title": "Rare earths and other critical minerals",
+    "blurb": "Six projects for metals that the EU or the US lists as critical, and the rocks that hold them.",
     "steps": [
-      {"project": "tanbreez", "zoom": 9, "text": "South Greenland's Ilimaussaq intrusion is a 1.16-billion-year-old magma chamber that crystallised in layers. At Tanbreez, red eudialyte layers carry zirconium and heavy rare earths, and the mining plan was approved in October 2026."},
-      {"project": "kvanefjeld", "zoom": 10, "text": "Just a few kilometres north, Kvanefjeld holds one of the world's largest rare earth resources. It also contains uranium, which Greenland banned from mining in 2021."},
-      {"project": "amitsoq", "zoom": 9, "text": "Amitsoq's flake graphite, used in battery anodes, grades above 20%. Greenland granted a 30-year licence in December 2025."},
-      {"project": "sarfartoq", "zoom": 9, "text": "In West Greenland, the Sarfartoq carbonatite is rich in neodymium and praseodymium, the rare earths used in permanent magnets for EVs and wind turbines."},
-      {"project": "malmbjerg", "zoom": 9, "text": "In the East Greenland mountains, Malmbjerg is a large molybdenum deposit with offtake agreements with European steelmakers."},
-      {"project": "skaergaard", "zoom": 9, "text": "Skaergaard's 'Platinova reef' holds palladium, platinum and gold, and 2026 work flagged gallium and vanadium as further critical minerals."}
+      {
+        "project": "tanbreez",
+        "zoom": 9,
+        "text": "The Ilímaussaq complex is a body of magma that cooled underground about 1.16 billion years ago. At Tanbreez, near its base, layers rich in red eudialyte hold zirconium and rare earths. The mining plan was approved in October 2026."
+      },
+      {
+        "project": "kvanefjeld",
+        "zoom": 10,
+        "text": "A few kilometres north, at a higher level of the same complex, Kvanefjeld holds rare earths together with uranium. A 2021 law bans mining ore with more than 100 ppm uranium."
+      },
+      {
+        "project": "amitsoq",
+        "zoom": 9,
+        "text": "Amitsoq is a graphite deposit in schist, first mined from 1915 to 1924. The 2023 resource averages 23.1% graphite. A new mining licence was granted in December 2025."
+      },
+      {
+        "project": "sarfartoq",
+        "zoom": 9,
+        "text": "Sarfartoq in West Greenland is a carbonatite, an igneous rock made mostly of carbonate minerals. It is enriched in neodymium and praseodymium."
+      },
+      {
+        "project": "malmbjerg",
+        "zoom": 9,
+        "text": "Malmbjerg is a porphyry molybdenum deposit in the mountains of East Greenland. It has reported reserves and a mining licence."
+      },
+      {
+        "project": "skaergaard",
+        "zoom": 9,
+        "text": "The Skaergaard intrusion holds thin layers rich in palladium, gold and platinum."
+      }
     ]
   },
   {
     "id": "history",
-    "title": "Mines of the past",
-    "blurb": "From meteorite iron to cryolite and the cliff-face Black Angel: 1,000 years of mining history.",
+    "title": "Mines and materials of the past",
+    "blurb": "Six places in order, from Norse soapstone to the Black Angel.",
     "steps": [
-      {"project": "norse", "zoom": 9, "text": "Around 985 the Norse settled South Greenland, carving soapstone and smelting bog iron, the island's first European 'mining'."},
-      {"project": "cape-york", "zoom": 7, "text": "For centuries the Inughuit chipped iron from the Cape York meteorites to make blades, one of the only sources of metal in the High Arctic."},
-      {"project": "ivittuut", "zoom": 10, "text": "Ivittuut held the world's only major cryolite deposit, essential for smelting aluminium. It was mined from 1854 until it ran out in 1987."},
-      {"project": "qullissat", "zoom": 9, "text": "Qullissat on Disko Island mined coal from 1924 to 1972. When it closed, the entire town was relocated."},
-      {"project": "blyklippen", "zoom": 9, "text": "Blyklippen at Mestersvig produced lead and zinc in remote East Greenland from 1956 to 1962."},
-      {"project": "black-angel", "zoom": 10, "text": "The Black Angel mine was reached by cable car up a sheer cliff and produced about 11 Mt of zinc-lead-silver ore from 1973 to 1990. It may soon be revived."}
+      {
+        "project": "norse",
+        "zoom": 9,
+        "text": "The Norse settled South Greenland around 985. They carved soapstone and worked small amounts of bog iron."
+      },
+      {
+        "project": "cape-york",
+        "zoom": 7,
+        "text": "The Inughuit took iron from the Cape York meteorites for knives and harpoons."
+      },
+      {
+        "project": "ivittuut",
+        "zoom": 10,
+        "text": "Ivittuut was mined from 1854 to 1987. It is the only place where natural cryolite was mined on a commercial scale."
+      },
+      {
+        "project": "qullissat",
+        "zoom": 9,
+        "text": "Qullissat mined coal from 1924 to 1972. When it closed, all of its residents were moved away."
+      },
+      {
+        "project": "blyklippen",
+        "zoom": 9,
+        "text": "Blyklippen, near Mestersvig, produced lead and zinc from 1956 to 1962."
+      },
+      {
+        "project": "black-angel",
+        "zoom": 10,
+        "text": "The Black Angel was worked through tunnels 600 m up a cliff. It produced 11.2 Mt of zinc-lead-silver ore from 1973 to 1990."
+      }
     ]
   },
   {
     "id": "gems",
-    "title": "Gems of Greenland",
-    "blurb": "Ancient rubies, rare tugtupite, diamonds in kimberlite and the shimmering nuummite.",
+    "title": "Gemstones",
+    "blurb": "Ruby, tugtupite, nuummite and diamond, and where each one occurs.",
     "steps": [
-      {"project": "aappaluttoq", "zoom": 10, "text": "Aappaluttoq's rubies and pink sapphires formed about 3 billion years ago, making them among the oldest gem rubies on Earth."},
-      {"lat": 60.96, "lon": -45.96, "zoom": 10, "title": "Ilimaussaq: home of tugtupite", "text": "The Ilimaussaq complex is home to tugtupite, a rare pink-to-crimson gemstone that glows under UV light and is found almost nowhere else. Its name comes from the Greenlandic for 'reindeer blood'."},
-      {"lat": 64.3, "lon": -51.4, "zoom": 8, "title": "Nuuk region: nuummite", "text": "Around Nuuk, the iridescent gem rock nuummite, more than 3 billion years old, is one of the oldest gem materials known. Small-scale licences around Nuuk and Fiskenaesset are held by local gem cutters and jewellers."},
-      {"lat": 66.35, "lon": -51.45, "zoom": 8, "title": "Kangerlussuaq: diamonds", "text": "Kimberlite dykes around Kangerlussuaq and Maniitsoq carry diamonds. Garnet Lake has yielded diamonds in exploration sampling."}
+      {
+        "project": "aappaluttoq",
+        "zoom": 10,
+        "text": "Aappaluttoq produced ruby and pink sapphire. The stones formed about 2.7 billion years ago, when fluids from pegmatite reacted with older rock."
+      },
+      {
+        "lat": 60.96,
+        "lon": -45.96,
+        "zoom": 10,
+        "title": "Ilímaussaq: tugtupite",
+        "text": "Tugtupite, a pink to red beryllium mineral, was first described from the Ilímaussaq complex. It is known from very few other places. Its colour deepens in ultraviolet light."
+      },
+      {
+        "lat": 64.3,
+        "lon": -51.4,
+        "zoom": 8,
+        "title": "Nuuk region: nuummite",
+        "text": "Nuummite is a metamorphic rock with iridescent amphibole crystals, named after Nuuk. Residents with small-scale licences collect it."
+      },
+      {
+        "lat": 66.35,
+        "lon": -51.45,
+        "zoom": 8,
+        "title": "Kangerlussuaq: diamonds",
+        "text": "Kimberlite and related dykes near Kangerlussuaq and Maniitsoq carry diamonds. Small numbers have been recovered in exploration at Garnet Lake. There is no diamond mine."
+      }
     ]
   },
   {
     "id": "gold",
-    "title": "Greenland's gold",
-    "blurb": "The Nalunaq mine and the gold belts of the south.",
+    "title": "Gold",
+    "blurb": "One mine and three exploration sites, in rocks of three different ages.",
     "steps": [
-      {"project": "nalunaq", "zoom": 10, "text": "Nalunaq, 'the place that is hard to find', is Greenland's operating gold mine, with grades among the highest in the world."},
-      {"project": "nanoq", "zoom": 9, "text": "Nanoq on the remote south-east coast is one of Amaroq's high-grade exploration targets."},
-      {"project": "storo", "zoom": 9, "text": "Storø, near Nuuk, is an orogenic gold deposit in some of the oldest rocks on the planet."},
-      {"project": "skaergaard", "zoom": 8, "text": "In East Greenland, gold occurs alongside palladium and platinum in the Skaergaard intrusion."}
+      {
+        "project": "nalunaq",
+        "zoom": 10,
+        "text": "Nalunaq is the only gold mine in Greenland. The gold is in a narrow quartz vein that cuts Ketilidian rocks."
+      },
+      {
+        "project": "nanoq",
+        "zoom": 9,
+        "text": "Nanoq is a gold prospect in the same Ketilidian belt, on the south-east coast."
+      },
+      {
+        "project": "storo",
+        "zoom": 9,
+        "text": "Storø, near Nuuk, is a gold deposit in Archaean rocks. Its resource is inferred, the least certain class."
+      },
+      {
+        "project": "skaergaard",
+        "zoom": 8,
+        "text": "At Skaergaard, gold occurs with palladium and platinum in a gabbro intrusion about 56 million years old."
+      }
     ]
   }
 ]

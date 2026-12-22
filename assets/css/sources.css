@@ -1,0 +1,30 @@
+/* Greenland Metals: sources and methods */
+#terms h3 { margin: 34px 0 8px; }
+.body { max-width: 46em; }
+.data { margin-top: 20px; }
+.terms { max-width: 940px; }
+.terms tbody th { width: 170px; font-family: var(--display); }
+.terms .num { width: 80px; padding-right: 34px; }
+.data tbody th { font: 700 16px/1.4 var(--display); }
+.method tbody th { width: 17%; }
+.method td:nth-child(2) { width: 24%; }
+.method td:nth-child(3) { width: 14%; }
+.disagree tbody th { width: 22%; }
+.disagree td:nth-child(3) { width: 25%; }
+.ladder { margin: 22px 0; max-width: 1060px; }
+.plain { padding-left: 20px; margin: 20px 0 0; display: grid; gap: 7px; }
+.plain li::marker { color: var(--muted); }
+#data .body { margin-top: 20px; }
+#refs h3 { margin: 30px 0 10px; }
+.refs { list-style: none; margin: 0; padding: 0; max-width: 56em; }
+.refs li { padding: 9px 8px 9px 34px; text-indent: -26px; border-top: 1px solid var(--line); overflow-wrap: anywhere; }
+.refs li:target { background: var(--glacial); box-shadow: inset 4px 0 0 var(--claim); }
+.refs a { text-indent: 0; }
+.photos td:first-child { width: 48%; }
+@media (max-width: 760px) {
+  .method td:nth-child(3)::before { content: "Updated: "; color: var(--text-2); }
+  .data tbody th, .data td { width: auto !important; }
+  .terms .num::after { content: " sites"; }
+  .disagree td:last-child::before { content: "Used here: "; font-weight: 600; }
+  .photos td:not(:first-child) { font-size: 14px; color: var(--muted); padding-bottom: 2px; }
+}

@@ -1,7 +1,7 @@
-/* Greenland Metals — licence and project tracker (tracker.html) */
+/* Greenland Metals: licence and project tracker (tracker.html) */
 (function () {
   "use strict";
-  const { STATUS, esc, fmt, getJSON } = window.GM;
+  const { STATUS, mineSvg, esc, fmt, getJSON } = window.GM;
   const DATA = "data/";
   const $ = id => document.getElementById(id);
   const fmtDate = d => new Date(d + "T12:00:00Z").toLocaleDateString("en-GB", { day: "numeric", month: "short", year: "numeric" });
@@ -12,23 +12,23 @@
   const code = (c, onMap) => !c ? "No number yet" : onMap ? `<a href="${mapUrl([c])}" title="Show on the map">${esc(c)}</a>` : esc(c);
 
   const OUTCOME = {
-    open:     { label: "Active, no new date yet",   color: "#79c3ff" },
-    passed:   { label: "Date passed, still active", color: "#e0b04f" },
-    extended: { label: "Extended",                  color: "#2fd17a" },
-    expired:  { label: "Listed as expired",         color: "#eb6263" },
-    delisted: { label: "Off the active list",       color: "#9aa4b2" }
+    open:     { label: "Active, no new date yet",   color: "#7fa3ae" },
+    passed:   { label: "Date passed, still active", color: "#d9b45a" },
+    extended: { label: "Extended",                  color: "#3f7f5f" },
+    expired:  { label: "Listed as expired",         color: "#a34a3a" },
+    delisted: { label: "Off the active list",       color: "#a8a18a" }
   };
   const CHANGE = {
-    granted:   { label: "Granted",             group: "new",    color: "#79c3ff" },
-    applied:   { label: "Application",         group: "new",    color: "#79c3ff" },
-    extended:  { label: "Extended",            group: "ext",    color: "#2fd17a" },
-    expired:   { label: "Listed as expired",   group: "end",    color: "#eb6263" },
-    delisted:  { label: "Off the active list", group: "end",    color: "#9aa4b2" },
-    "application-closed": { label: "Application gone", group: "end", color: "#9aa4b2" },
-    relisted:  { label: "Active again",        group: "other",  color: "#79c3ff" },
-    holder:    { label: "New holder",          group: "holder", color: "#b49bff" },
-    shortened: { label: "Earlier end date",    group: "other",  color: "#e0b04f" },
-    area:      { label: "Area changed",        group: "other",  color: "#e0b04f" }
+    granted:   { label: "Granted",             group: "new",    color: "#7fa3ae" },
+    applied:   { label: "Application",         group: "new",    color: "#7fa3ae" },
+    extended:  { label: "Extended",            group: "ext",    color: "#3f7f5f" },
+    expired:   { label: "Listed as expired",   group: "end",    color: "#a34a3a" },
+    delisted:  { label: "Off the active list", group: "end",    color: "#a8a18a" },
+    "application-closed": { label: "Application gone", group: "end", color: "#a8a18a" },
+    relisted:  { label: "Active again",        group: "other",  color: "#7fa3ae" },
+    holder:    { label: "New holder",          group: "holder", color: "#7c6bb0" },
+    shortened: { label: "Earlier end date",    group: "other",  color: "#d9b45a" },
+    area:      { label: "Area changed",        group: "other",  color: "#d9b45a" }
   };
   const pill = o => `<span class="tr-pill" style="--s:${o.color}"><i></i>${esc(o.label)}</span>`;
 
@@ -87,9 +87,9 @@
         case "extended": case "shortened": return `End date moved from ${fmtDate(c.from)} to ${fmtDate(c.to)}`;
         case "holder": return `Previously ${esc(c.from)}`;
         case "area": return `${km2(c.from)} before, ${km2(c.to)} now`;
-        case "granted": return [c.kind === "exploitation" ? "Mining licence" : c.kind === "small-scale" ? "Small-scale licence" : "Exploration licence", km2(c.area), c.end && "to " + fmtDate(c.end)].filter(Boolean).join(" · ");
-        case "applied": return ["Pending application", km2(c.area)].filter(Boolean).join(" · ");
-        default: return [km2(c.area), c.end && "end date was " + fmtDate(c.end)].filter(Boolean).join(" · ");
+        case "granted": return [c.kind === "exploitation" ? "Mining licence" : c.kind === "small-scale" ? "Small-scale licence" : "Exploration licence", km2(c.area), c.end && "to " + fmtDate(c.end)].filter(Boolean).join(", ");
+        case "applied": return ["Pending application", km2(c.area)].filter(Boolean).join(", ");
+        default: return [km2(c.area), c.end && "end date was " + fmtDate(c.end)].filter(Boolean).join(", ");
       }
     }
     const extended = tracker.changes.some(c => c.change === "extended" || c.change === "expired" || c.change === "holder");
@@ -126,7 +126,7 @@
         const codes = p.licenceCodes || [], L = codes.map(c => byCode.get(c)).filter(Boolean).sort((a, b) => a.expires.localeCompare(b.expires));
         const next = L[0], same = next ? L.filter(l => l.expires === next.expires).length : 0;
         return `<tr><td><a href="index.html#project=${encodeURIComponent(p.id)}">${esc(p.name)}</a><small>${esc(p.commodities.slice(0, 3).join(", "))}</small></td>
-          <td>${pill(STATUS[p.status])}</td>
+          <td><span class="tr-pill tr-stage">${mineSvg(p.status, 20)}${esc(STATUS[p.status].label)}</span></td>
           <td${next ? "" : ' class="tr-none"'}>${next ? holder(next.owner, next.code) : "–"}</td>
           <td${next ? "" : ' class="tr-why"'}>${!L.length ? (codes.length ? "Not on the active list" : esc(p.licence || "None linked")) : L.length === 1 ? code(next.code, true) : `<a href="${mapUrl(L.map(l => l.code))}">${L.length} licences</a>`}</td>
           <td${next ? "" : ' class="tr-none"'}>${next ? fmtDate(next.expires) + (L.length > 1 ? `<small>${same} of ${L.length}, others later</small>` : "") : "–"}</td></tr>`;

@@ -29,6 +29,8 @@ import re
 import sys
 import urllib.request
 
+import build_survey_map
+
 WFS = ("https://data.geus.dk/geusmap/ows/4326.jsp?nocache=nocache&whoami=data@geus.dk"
        "&mapname=greenland_portal&service=WFS&version=1.0.0&request=GetFeature"
        "&outputformat=geojson&typename=")
@@ -319,6 +321,7 @@ def main():
         "counts": {"occurrences": len(occ), "tracts": len(tracts), "towns": len(towns)},
         "source": "GEUS Greenland Mineral Resources Portal (data.geus.dk)",
     })
+    build_survey_map.refresh()
 
 
 if __name__ == "__main__":

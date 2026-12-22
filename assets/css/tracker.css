@@ -1,46 +1,44 @@
-/* Greenland Metals — licence and project tracker */
-.tr-checked { margin: 18px 0 0; color: var(--muted); font-size: 14px; max-width: 760px; }
-.tr-main { padding-top: 44px; padding-bottom: 64px; }
+/* Greenland Metals: licence and project tracker */
+.tr-checked { margin: 16px 0 0; color: var(--text-2); font-size: 15px; max-width: 48em; }
+.tr-main { padding-top: 6px; padding-bottom: 64px; }
 .tr-main section { margin-bottom: 64px; }
 .tr-main .tr-reading { margin-bottom: 0; }
-.tr-main h2 { font-size: 28px; margin-bottom: 10px; }
-.tr-intro { margin: 0 0 20px; color: var(--text-2); max-width: 760px; }
-.tr-bar { display: flex; gap: 3px; height: 12px; margin-bottom: 12px; }
-.tr-bar span { border-radius: 3px; min-width: 6px; }
-.tr-key { list-style: none; display: flex; flex-wrap: wrap; gap: 6px 24px; margin: 0 0 18px; padding: 0; color: var(--text-2); font-size: 14px; }
+.tr-main section { border-top: 1px solid var(--line-strong); padding-top: 24px; }
+.tr-main h2 { font-size: clamp(26px, 2.6vw, 34px); margin-bottom: 10px; }
+.tr-intro { margin: 0 0 20px; color: var(--text-2); max-width: 44em; }
+.tr-bar { display: flex; height: 18px; margin-bottom: 12px; border: 1px solid var(--text); }
+.tr-bar span { min-width: 6px; }
+.tr-bar span + span { border-left: 1px solid var(--text); }
+.tr-key { list-style: none; display: flex; flex-wrap: wrap; gap: 6px 24px; margin: 0 0 18px; padding: 0; font-size: 15px; }
 .tr-key li { display: flex; align-items: baseline; gap: 6px; }
-.tr-key li::before { content: ""; width: 9px; height: 9px; border-radius: 50%; background: var(--s); }
+.tr-key li::before { content: ""; width: 11px; height: 11px; border: 1px solid var(--text); border-radius: 50%; background: var(--s); }
 .tr-key b { color: var(--text); font-variant-numeric: tabular-nums; }
-.tr-pill { display: inline-flex; align-items: baseline; gap: 8px; font-size: 13.5px; color: var(--text); }
-.tr-pill i { width: 9px; height: 9px; border-radius: 50%; background: var(--s); flex: none; }
-.tr-main small { display: block; color: var(--muted); font-size: 12.5px; margin-top: 2px; }
+.tr-pill { display: inline-flex; align-items: baseline; gap: 8px; font-size: 15px; }
+.tr-pill i { width: 11px; height: 11px; border: 1px solid var(--text); border-radius: 50%; background: var(--s); flex: none; }
+.tr-main small { display: block; color: var(--muted); font-size: 14px; margin-top: 2px; }
 
-.tr-table { width: 100%; border-collapse: collapse; font-size: 14px; margin-bottom: 18px; }
-.tr-table th { text-align: left; color: var(--muted); font-weight: 500; font-size: 13px; padding: 8px 18px 8px 0; }
-.tr-table td { border-top: 1px solid var(--line); padding: 11px 18px 11px 0; color: var(--text-2); vertical-align: top; }
+.tr-table { width: 100%; border-collapse: collapse; font-size: 15px; margin-bottom: 20px; }
+.tr-table th { text-align: left; font-weight: 600; font-size: 14px; padding: 8px 18px 8px 0; border-bottom: 1px solid var(--line-strong); }
+.tr-table td { border-bottom: 1px solid var(--line); padding: 11px 18px 11px 0; vertical-align: top; }
 .tr-table .num { text-align: right; padding-right: 34px; font-variant-numeric: tabular-nums; white-space: nowrap; }
 .tr-table th:last-child, .tr-table td:last-child { padding-right: 0; }
 
 .tr-filters { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 14px; }
-.tr-filters .chip { padding: 6px 12px; }
-.tr-filters .chip[aria-pressed="false"] { opacity: 1; }
-.tr-filters .chip[aria-pressed="true"] { background: rgba(121,195,255,0.16); border-color: var(--accent); color: var(--accent-2); }
 
 .tr-changes { list-style: none; margin: 0; padding: 0; }
-.tr-changes li { display: grid; grid-template-columns: 110px 170px minmax(0, 1fr); gap: 16px; padding: 12px 0; border-top: 1px solid var(--line); font-size: 14px; }
+.tr-changes li { display: grid; grid-template-columns: 110px 170px minmax(0, 1fr); gap: 16px; padding: 12px 0; border-top: 1px solid var(--line); font-size: 15px; }
 .tr-changes time { color: var(--muted); font-variant-numeric: tabular-nums; }
 .tr-changes b { font-weight: 600; margin-right: 8px; }
 .tr-who small { display: inline; margin-left: 8px; }
-.tr-detail { color: var(--muted); font-size: 13px; margin-top: 2px; }
+.tr-detail { color: var(--muted); font-size: 14px; margin-top: 2px; }
 .tr-changes .tr-more, .tr-changes .tr-empty { display: block; color: var(--muted); }
 
 .tr-reading dl { margin: 18px 0 24px; display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 20px 34px; }
-.tr-reading dt { font-weight: 600; margin-bottom: 3px; }
-.tr-reading dd { margin: 0; color: var(--text-2); font-size: 14px; }
-.tr-note { color: var(--muted); font-size: 13px; max-width: 760px; margin: 0 0 10px; }
+.tr-reading dt { font-weight: 700; margin-bottom: 3px; }
+.tr-reading dd { margin: 0; color: var(--text-2); font-size: 15px; }
+.tr-note { color: var(--muted); font-size: 14px; max-width: 48em; margin: 0 0 10px; }
 
 @media (max-width: 700px) {
-  .tr-main { padding-top: 32px; }
   .tr-main section { margin-bottom: 48px; }
   .tr-table thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0,0,0,0); }
   .tr-table, .tr-table tbody { display: block; }
@@ -60,3 +58,6 @@
   .tr-changes li > div { grid-column: 1 / -1; grid-row: 2; }
   .tr-changes time { order: 2; }
 }
+
+.tr-stage { align-items: center; }
+.tr-stage svg { flex: none; }

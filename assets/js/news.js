@@ -84,18 +84,16 @@
   }
 
   function imgHtml(a, cls) {
-    if (a.image && /^https:\/\//.test(a.image)) {
-      return `<div class="${cls}"><img src="${esc(a.image)}" alt="" loading="lazy" referrerpolicy="no-referrer" style="width:100%;height:100%;object-fit:cover;display:block" data-fallback="${esc(a.source)}"></div>`;
-    }
-    return `<div class="${cls} ph"><span>${esc(a.source)}</span></div>`;
+    if (!a.image || !/^https:\/\//.test(a.image)) return "";
+    return `<div class="${cls}"><img src="${esc(a.image)}" alt="" loading="lazy" referrerpolicy="no-referrer"></div>`;
   }
   function tagsHtml(a) {
     const t = a.topics.filter(x => TOPIC_LABEL[x]).slice(0, 2).map(x => `<button type="button" class="tag" data-topic="${x}">${esc(TOPIC_LABEL[x])}</button>`);
-    const p = a.projects.slice(0, 2).map(k => `<a class="tag map" href="index.html#project=${encodeURIComponent(k)}" title="Open ${esc(PROJECTS[k] ? PROJECTS[k].name : k)} on the map">◉ ${esc(PROJECTS[k] ? PROJECTS[k].name : k)}</a>`);
+    const p = a.projects.slice(0, 2).map(k => `<a class="tag" href="index.html#project=${encodeURIComponent(k)}" title="Open ${esc(PROJECTS[k] ? PROJECTS[k].name : k)} on the map">${esc(PROJECTS[k] ? PROJECTS[k].name : k)} on the map</a>`);
     return t.concat(p).join("");
   }
   function metaHtml(a) {
-    return `<div class="meta">${a.live ? '<span class="badge-live">● NEW</span>' : ""}${a.key ? '<span class="key">Key story</span>' : ""}<span class="src">${esc(a.source)}</span><time datetime="${esc(a.date)}" title="${esc(a._d.toLocaleString())}">${esc(timeAgo(a._d))}</time>${a.also && a.also.length ? `<span title="${esc(a.also.join(", "))}">+${a.also.length} more outlets</span>` : ""}</div>`;
+    return `<div class="meta">${a.live ? '<span class="badge-live">New</span>' : ""}${a.key ? '<span class="key">Key story</span>' : ""}<span class="src">${esc(a.source)}</span><time datetime="${esc(a.date)}" title="${esc(a._d.toLocaleString())}">${esc(timeAgo(a._d))}</time>${a.also && a.also.length ? `<span title="${esc(a.also.join(", "))}">+${a.also.length} more outlets</span>` : ""}</div>`;
   }
 
   function render() {
@@ -103,22 +101,24 @@
     const lead = document.getElementById("lead"), grid = document.getElementById("grid");
     if (!list.length) {
       lead.innerHTML = "";
-      grid.innerHTML = `<div class="empty" style="grid-column:1/-1">No headlines match these filters. Try a longer time range or a different topic.</div>`;
+      grid.innerHTML = `<div class="empty" >No headlines match these filters. Try a longer time range or a different topic.</div>`;
       document.getElementById("result-line").textContent = "";
       document.getElementById("more").hidden = true;
       return;
     }
     // lead = most recent story with an image among the first 6 (or the first)
     const leadA = list.slice(0, 6).find(a => a.image) || list[0];
-    lead.innerHTML = `${imgHtml(leadA, "img")}<div class="body"><div class="kicker">Top story</div>
+    lead.innerHTML = `${imgHtml(leadA, "img")}<div class="body">
       <h2><a href="${esc(safeUrl(leadA.url))}" target="_blank" rel="noopener">${esc(leadA.title)}</a></h2>${metaHtml(leadA)}<div class="tags">${tagsHtml(leadA)}</div></div>`;
+    lead.classList.toggle("no-img", !lead.querySelector("img"));
     const rest = list.filter(a => a !== leadA);
-    grid.innerHTML = rest.slice(0, state.shown).map(a => `<article class="ncard${a.live ? " new-live" : ""}">${imgHtml(a, "thumb")}
-      <div class="nbody">${metaHtml(a)}<h3><a href="${esc(safeUrl(a.url))}" target="_blank" rel="noopener">${esc(a.title)}</a></h3><div class="tags">${tagsHtml(a)}</div></div></article>`).join("");
+    grid.innerHTML = rest.slice(0, state.shown).map(a => `<article class="ncard"><div class="nbody">${metaHtml(a)}<h3><a href="${esc(safeUrl(a.url))}" target="_blank" rel="noopener">${esc(a.title)}</a></h3><div class="tags">${tagsHtml(a)}</div></div>${imgHtml(a, "thumb")}</article>`).join("");
     document.getElementById("result-line").textContent = `${fmt(list.length)} headline${list.length === 1 ? "" : "s"}${state.project ? " mentioning " + PROJECTS[state.project].name : ""}${state.topic !== "all" ? " in " + TOPIC_LABEL[state.topic] : ""}`;
     document.getElementById("more").hidden = rest.length <= state.shown;
-    document.querySelectorAll("img[data-fallback]").forEach(img => img.addEventListener("error", () => {
-      const p = img.parentElement; p.classList.add("ph"); p.innerHTML = `<span>${esc(img.dataset.fallback)}</span>`;
+    /* a publisher's picture that won't load is taken out, leaving the text */
+    document.querySelectorAll("#lead img, #grid img").forEach(img => img.addEventListener("error", () => {
+      if (lead.contains(img)) lead.classList.add("no-img");
+      img.parentElement.remove();
     }, { once: true }));
   }
 
@@ -128,7 +128,7 @@
     document.getElementById("topics").innerHTML = TOPICS.map(t => {
       const n = t.id === "all" ? inRange.length : inRange.filter(a => a.topics.includes(t.id)).length;
       return `<button type="button" class="chip" data-t="${t.id}" aria-pressed="${state.topic === t.id}">${esc(t.label)} <span class="count">${fmt(n)}</span></button>`;
-    }).join("") + (state.project ? `<button type="button" class="chip" data-clear-project aria-pressed="true">◉ ${esc(PROJECTS[state.project].name)} ✕</button>` : "");
+    }).join("") + (state.project ? `<button type="button" class="chip" data-clear-project aria-pressed="true">${esc(PROJECTS[state.project].name)}, clear</button>` : "");
   }
 
   function renderSide() {
@@ -139,21 +139,20 @@
     const counts = months.map((m, i) => { const end = i < 11 ? months[i + 1] : new Date(8.64e15); return state.all.filter(a => a._d >= m && a._d < end).length; });
     const max = Math.max(1, ...counts);
     document.getElementById("spark").innerHTML = counts.map((c, i) => `<div class="b" style="height:${(c / max * 100).toFixed(1)}%" title="${months[i].toLocaleDateString("en-GB", { month: "long", year: "numeric" })}: ${c} headline${c === 1 ? "" : "s"}"></div>`).join("");
-    document.getElementById("spark").insertAdjacentHTML("afterend", "");
-    const ax = document.querySelector(".spark-axis") || document.createElement("div");
+      const ax = document.querySelector(".spark-axis") || document.createElement("div");
     ax.className = "spark-axis";
     ax.innerHTML = `<span>${months[0].toLocaleDateString("en-GB", { month: "short", year: "2-digit" })}</span><span>${months[11].toLocaleDateString("en-GB", { month: "short", year: "2-digit" })}</span>`;
     document.getElementById("spark").after(ax);
     document.getElementById("spark-note").textContent = "Headlines in the archive per month. The archive grows with every automatic update.";
     const pc = Object.keys(PROJECTS).map(k => ({ k, n: state.all.filter(a => a.projects.includes(k)).length })).filter(x => x.n).sort((a, b) => b.n - a.n).slice(0, 10);
-    document.getElementById("proj-mentions").innerHTML = pc.length ? pc.map(x => `<div class="pm"><button type="button" data-p="${x.k}">${esc(PROJECTS[x.k].name)}</button><span class="n">${x.n}</span><a href="index.html#project=${encodeURIComponent(x.k)}">map →</a></div>`).join("") : `<span class="muted small">No project mentions yet.</span>`;
+    document.getElementById("proj-mentions").innerHTML = pc.length ? pc.map(x => `<div class="pm"><button type="button" data-p="${x.k}">${esc(PROJECTS[x.k].name)}</button><span class="n">${x.n}</span><a href="index.html#project=${encodeURIComponent(x.k)}">Map</a></div>`).join("") : `<span class="muted small">No project mentions yet.</span>`;
   }
 
   async function renderMilestones() {
     try {
       const tl = await getJSON("data/timeline.json");
       const recent = tl.filter(t => t.sort >= 2019).sort((a, b) => b.sort - a.sort).slice(0, 5);
-      document.getElementById("milestones").innerHTML = recent.map(t => `<li><b>${esc(t.year)} · ${esc(t.title)}</b>${esc(t.text)}</li>`).join("");
+      document.getElementById("milestones").innerHTML = recent.map(t => `<li><b>${esc(t.year)}. ${esc(t.title)}</b>${esc(t.text)}</li>`).join("");
     } catch (e) { /* optional */ }
   }
 
@@ -164,7 +163,7 @@
       `<span><b>${fmt(state.all.length)}</b> headlines from <b>${fmt(srcs)}</b> outlets</span>` +
       (updated ? `<span>Archive updated <b>${esc(timeAgo(new Date(updated)))}</b></span>` : "") +
       (newest ? `<span>Latest story <b>${esc(timeAgo(newest._d))}</b></span>` : "") +
-      (state.liveCount ? `<span style="color:#ff8a8e">● ${state.liveCount} new since the last update</span>` : "");
+      (state.liveCount ? `<span class="fresh">${state.liveCount} new since the last update</span>` : "");
   }
 
   /* ---------- live check (GDELT, from the visitor's browser) ---------- */
@@ -194,9 +193,9 @@
     if (b) { state.topic = b.dataset.t; state.shown = 24; renderTopics(); render(); return; }
     if (e.target.closest("[data-clear-project]")) { state.project = null; renderTopics(); render(); }
   });
-  document.getElementById("grid").addEventListener("click", e => { const b = e.target.closest("[data-topic]"); if (b) { state.topic = b.dataset.topic; renderTopics(); render(); window.scrollTo({ top: document.querySelector(".toolbar").offsetTop - 80, behavior: "smooth" }); } });
+  document.getElementById("grid").addEventListener("click", e => { const b = e.target.closest("[data-topic]"); if (b) { state.topic = b.dataset.topic; renderTopics(); render(); window.scrollTo({ top: document.querySelector(".toolbar").offsetTop - 90, behavior: "smooth" }); } });
   document.getElementById("lead").addEventListener("click", e => { const b = e.target.closest("[data-topic]"); if (b) { state.topic = b.dataset.topic; renderTopics(); render(); } });
-  document.getElementById("proj-mentions").addEventListener("click", e => { const b = e.target.closest("[data-p]"); if (b) { state.project = b.dataset.p; state.range = 0; document.getElementById("range").value = "0"; renderTopics(); render(); window.scrollTo({ top: document.querySelector(".toolbar").offsetTop - 80, behavior: "smooth" }); } });
+  document.getElementById("proj-mentions").addEventListener("click", e => { const b = e.target.closest("[data-p]"); if (b) { state.project = b.dataset.p; state.range = 0; document.getElementById("range").value = "0"; renderTopics(); render(); window.scrollTo({ top: document.querySelector(".toolbar").offsetTop - 90, behavior: "smooth" }); } });
   let qt;
   document.getElementById("q").addEventListener("input", e => { clearTimeout(qt); qt = setTimeout(() => { state.q = e.target.value.trim(); state.shown = 24; render(); }, 150); });
   document.getElementById("range").addEventListener("change", e => { state.range = Number(e.target.value); state.shown = 24; renderTopics(); render(); });
@@ -208,7 +207,7 @@
   if (params.get("topic") && TOPIC_LABEL[params.get("topic")]) state.topic = params.get("topic");
 
   /* ---------- boot ---------- */
-  document.getElementById("grid").innerHTML = '<div class="skeleton"></div><div class="skeleton"></div><div class="skeleton"></div>';
+  document.getElementById("grid").innerHTML = '<div class="skeleton"></div>';
   renderMilestones();
   getJSON("data/news.json").then(d => {
     merge(d.articles || [], false);

@@ -1,57 +1,219 @@
 {
-  "provinces": [
-    { "id": "craton", "name": "North Atlantic Craton", "color": "#e58f8f", "view": [64.2, -50.5, 5.5],
-      "age": "About 3.8 to 2.6 billion years old",
-      "text": "The ancient core of Greenland. These grey gneisses formed deep in the early Earth's crust and have been stable ever since. The Isua area holds some of the oldest known rocks on the planet, including the iron-rich layers of the Isua deposit. Rubies, olivine, anorthosite and gold also occur here.",
-      "projects": ["isua", "storo", "aappaluttoq", "gam-anorthosite", "seqi"] },
-    { "id": "nagssugtoqidian", "name": "Nagssugtoqidian Belt", "color": "#f0c74f", "view": [67.6, -52, 5.75],
-      "age": "Mountain building about 1.9 to 1.85 billion years ago",
-      "text": "The worn-down roots of a mountain range, made when two old blocks of crust collided. Heat and pressure reworked the older gneiss. The belt disappears under the ice sheet and comes out again on the east coast around Tasiilaq. Graphite is a typical find.",
-      "projects": ["akuliaruseq"] },
-    { "id": "rinkian", "name": "Rinkian Belt", "color": "#8cc152", "view": [71.8, -53, 5.5],
-      "age": "Seabed layers about 2.0 to 1.87 billion years old, then folded",
-      "text": "Thick layers of mud, sand and limestone were laid down on an ancient seabed, then folded and heated during the same era of mountain building as the belt to the south. The limestone, now marble, hosts the zinc and lead of the Black Angel mine.",
-      "projects": ["black-angel", "kangerluarsuk", "maarmorilik-marble"] },
-    { "id": "ketilidian", "name": "Ketilidian Belt", "color": "#62b0e8", "view": [60.7, -45.2, 6.5],
-      "age": "About 1.87 to 1.72 billion years old",
-      "text": "New crust that was added to the southern edge of the craton, much as the Andes are growing today. Huge granite bodies make up most of it. Hot fluids moving through cracks left quartz veins with gold, which is what the Nalunaq mine follows.",
-      "projects": ["nalunaq", "nanoq", "amitsoq", "josva", "frederik7"] },
-    { "id": "gardar", "name": "Gardar Rift", "color": "#e0559f", "view": [61.0, -46.3, 7],
-      "age": "About 1.3 to 1.1 billion years old",
-      "text": "The continent began to pull apart here but never split. Unusual magma, rich in sodium and rare elements, rose into the cracks and cooled slowly. That is why some of the world's largest rare earth deposits, Tanbreez and Kvanefjeld, sit side by side. The intrusions cut through older Ketilidian and craton rock, which is still found between them.",
-      "projects": ["tanbreez", "kvanefjeld", "motzfeldt", "ivittuut"] },
-    { "id": "thule", "name": "Thule and Inglefield Land", "color": "#c08a5a", "view": [77.6, -68, 5.25],
-      "age": "Basement older than 1.7 billion years; layers about 1.27 to 0.9 billion years old",
-      "text": "Very old gneiss lies underneath, covered in places by flat layers of sandstone and shale at least 6 km thick in total. Dark sheets of once-molten rock, called sills, cut through the layers. Waves have worn those sills down into the black, titanium-rich beach sands at Dundas.",
-      "projects": ["dundas"] },
-    { "id": "north", "name": "North Greenland Basins", "color": "#4fc7b5", "view": [81.6, -42, 4.75],
-      "age": "Mostly about 540 to 420 million years old, with sandstone over 1.4 billion years old in the east",
-      "text": "A deep sea and a shallow shelf once lay here, known as the Franklinian Basin. Limestone built up on the shelf while mud settled in deep water, where metal-rich hot springs on the seabed formed the zinc deposit at Citronen Fjord. Much older sandstone and lava appear in the east, around Independence Fjord.",
-      "projects": ["citronen"] },
-    { "id": "caledonian", "name": "East Greenland Caledonides", "color": "#a88be0", "view": [74.8, -24, 4.75],
-      "age": "Mountain building about 430 million years ago",
-      "text": "When Greenland collided with Scandinavia, great sheets of rock were pushed westward and stacked up. The same mountain chain continues in Norway and Scotland. It contains much older gneiss, colourful layered sediments and granite.",
-      "projects": [] },
-    { "id": "rift", "name": "East Greenland Rift Basins", "color": "#f59a4a", "view": [72.3, -23.5, 5.5],
-      "age": "About 390 to 65 million years old",
-      "text": "After the mountains formed, the crust stretched and sank for hundreds of millions of years. The basins filled with sand, mud and salt, and with fossils, including early four-legged animals and dinosaurs. Lead and zinc collected in cracks at Blyklippen. The Malmbjerg molybdenum came much later, with a young granite.",
-      "projects": ["blyklippen", "malmbjerg"] },
-    { "id": "basalt", "name": "Volcanic Basalt Provinces", "color": "#6f7df0", "view": [70.2, -40, 4.25],
-      "age": "Mostly about 62 to 54 million years old",
-      "text": "Vast floods of lava poured out on both coasts as Greenland separated from its neighbours and the North Atlantic opened. Magma that cooled underground formed the Skaergaard intrusion, known for palladium and gold. On Disko, the lava even contains natural iron. Older sandstone with coal lies beneath the lava in the west.",
-      "projects": ["skaergaard", "disko", "uiffaq", "qullissat", "qaarsut"] }
-  ],
-  "ice": {
-    "name": "Ice cover",
-    "text": "Ice covers about four fifths of Greenland and is more than 3 km thick in places. Very little is known about the minerals beneath it, because geologists can rarely reach the rock."
+ "provinces": [
+  {
+   "id": "craton",
+   "name": "North Atlantic Craton",
+   "color": "#d8b3a8",
+   "view": [
+    64.2,
+    -50.5,
+    5.5
+   ],
+   "age": "3,800 to 2,600 million years",
+   "text": "The oldest part of Greenland: grey gneiss with belts of older volcanic and sedimentary rock. It has been stable since the end of the Archaean. The supracrustal rocks at Isua are 3,700 to 3,800 million years old, among the oldest known.",
+   "projects": [
+    "isua",
+    "storo",
+    "aappaluttoq",
+    "gam-anorthosite",
+    "seqi"
+   ],
+   "rocks": "Gneiss, greenstone belts, anorthosite",
+   "minerals": "Copper, gold, nickel, cobalt, ruby",
+   "records": 367
   },
-  "icefree": {
-    "name": "Ice-free land",
-    "text": "Only about 410,000 km² of Greenland, roughly one fifth, is free of ice. That is still a little larger than Germany. Almost everything known about Greenland's minerals comes from this coastal strip."
+  {
+   "id": "nagssugtoqidian",
+   "name": "Nagssugtoqidian Belt",
+   "color": "#dcc98c",
+   "view": [
+    67.6,
+    -52,
+    5.75
+   ],
+   "age": "Deformed 1,900 to 1,850 million years ago",
+   "text": "The eroded root of a mountain belt, formed when two blocks of old crust collided. Older gneiss was reworked by heat and pressure. The belt passes beneath the ice sheet and reappears around Tasiilaq on the east coast.",
+   "projects": [
+    "akuliaruseq"
+   ],
+   "rocks": "Reworked gneiss, metamorphosed sediments",
+   "minerals": "Copper, zinc, gold, rare earths, graphite",
+   "records": 89
   },
-  "note": "Simplified for the web. Province borders are approximate, and small areas are left out.",
-  "sources": [
-    { "title": "GEUS geological map 1:500 000", "url": "https://pub.geus.dk/en/publications/seamless-geological-map-of-greenland-scale-1500-000/" },
-    { "title": "GEUS Bulletin 18", "url": "https://geusbulletin.org/index.php/geusb/article/download/4993/10663" }
-  ]
+  {
+   "id": "rinkian",
+   "name": "Rinkian Belt",
+   "color": "#b4bf90",
+   "view": [
+    71.8,
+    -53,
+    5.5
+   ],
+   "age": "Sediments from about 2,000 million years ago, folded by about 1,850",
+   "text": "Sand, mud and limestone laid down on an old sea floor, the Karrat Group, then folded and metamorphosed. The limestone is now marble and hosts the Black Angel ore.",
+   "projects": [
+    "black-angel",
+    "kangerluarsuk",
+    "maarmorilik-marble"
+   ],
+   "rocks": "Marble, schist, granite",
+   "minerals": "Copper, gold, zinc, lead",
+   "records": 36
+  },
+  {
+   "id": "ketilidian",
+   "name": "Ketilidian Belt",
+   "color": "#d9a67e",
+   "view": [
+    60.7,
+    -45.2,
+    6.5
+   ],
+   "age": "1,850 to 1,720 million years",
+   "text": "New crust added to the southern edge of the craton above a subduction zone. Granite of the Julianehåb batholith makes up most of it. Hot fluids left gold in quartz veins such as Nalunaq.",
+   "projects": [
+    "nalunaq",
+    "nanoq",
+    "amitsoq",
+    "josva",
+    "frederik7"
+   ],
+   "rocks": "Granite, metamorphosed volcanic and sedimentary rocks",
+   "minerals": "Uranium, gold, copper",
+   "records": 140
+  },
+  {
+   "id": "gardar",
+   "name": "Gardar Rift",
+   "color": "#a8506a",
+   "view": [
+    61.0,
+    -46.3,
+    7
+   ],
+   "age": "About 1,300 to 1,120 million years",
+   "text": "The crust stretched but did not split. Magma rich in sodium, potassium and rare metals rose into it and cooled in separate intrusions, among them Ilímaussaq, Motzfeldt and Ivittuut. Older Ketilidian and craton rock lies between them.",
+   "projects": [
+    "tanbreez",
+    "kvanefjeld",
+    "motzfeldt",
+    "ivittuut"
+   ],
+   "rocks": "Syenite, granite, basalt, sandstone",
+   "minerals": "Uranium, rare earths, zirconium, niobium",
+   "records": 91
+  },
+  {
+   "id": "thule",
+   "name": "Thule and Inglefield Land",
+   "color": "#bca283",
+   "view": [
+    77.6,
+    -68,
+    5.25
+   ],
+   "age": "Basement older than 1,700 million years, basin about 1,270 to 900",
+   "text": "Old gneiss covered in places by flat-lying sandstone and shale at least 6 km thick. Dark sills cut the layers. Waves have eroded the sills and concentrated their ilmenite in beach sand at Dundas.",
+   "projects": [
+    "dundas"
+   ],
+   "rocks": "Gneiss, sandstone, shale, dolerite sills",
+   "minerals": "Copper, iron, gold",
+   "records": 37
+  },
+  {
+   "id": "north",
+   "name": "North Greenland Basins",
+   "color": "#93b5ab",
+   "view": [
+    81.6,
+    -42,
+    4.75
+   ],
+   "age": "Mostly 540 to 420 million years",
+   "text": "The Franklinian Basin: limestone built up on a shallow shelf while mud settled in deep water beside it. Metal-rich fluids rising to the deep sea floor formed the Citronen deposit. Older sandstone and basalt crop out around Independence Fjord.",
+   "projects": [
+    "citronen"
+   ],
+   "rocks": "Limestone, shale, sandstone",
+   "minerals": "Zinc, lead, copper",
+   "records": 29
+  },
+  {
+   "id": "caledonian",
+   "name": "East Greenland Caledonides",
+   "color": "#b3a6c4",
+   "view": [
+    74.8,
+    -24,
+    4.75
+   ],
+   "age": "Mountain building about 430 million years ago",
+   "text": "Greenland collided with Scandinavia, and sheets of rock were pushed westward over one another. The same belt continues in Norway and Scotland. It includes much older gneiss, layered sediments and granite.",
+   "projects": [],
+   "rocks": "Gneiss, sediments, granite",
+   "minerals": "Copper, tungsten, gold, lead",
+   "records": 101
+  },
+  {
+   "id": "rift",
+   "name": "East Greenland Rift Basins",
+   "color": "#dcd3a9",
+   "view": [
+    72.3,
+    -23.5,
+    5.5
+   ],
+   "age": "390 to 65 million years",
+   "text": "After the mountains formed the crust stretched and sank, and the basins filled with sand, mud and salt. Lead and zinc were deposited in fractures at Blyklippen. The granite that carries the Malmbjerg molybdenum intruded much later, in the Paleogene.",
+   "projects": [
+    "blyklippen",
+    "malmbjerg"
+   ],
+   "rocks": "Sandstone, shale, evaporites",
+   "minerals": "Copper, lead, zinc, silver",
+   "records": 60
+  },
+  {
+   "id": "basalt",
+   "name": "Volcanic Basalt Provinces",
+   "color": "#8290b0",
+   "view": [
+    70.2,
+    -40,
+    4.25
+   ],
+   "age": "About 62 to 54 million years",
+   "text": "Lava flooded both coasts as Greenland separated from its neighbours and the North Atlantic opened. Magma that cooled underground formed the Skaergaard intrusion. On Disko the lava contains native iron, and older sandstone with coal lies beneath it.",
+   "projects": [
+    "skaergaard",
+    "disko",
+    "uiffaq",
+    "qullissat",
+    "qaarsut"
+   ],
+   "rocks": "Basalt, gabbro, older sandstone with coal",
+   "minerals": "Gold, silver, coal, lead",
+   "records": 67
+  }
+ ],
+ "ice": {
+  "name": "Ice cover",
+  "text": "Ice covers 1,755,637 km², about 81% of Greenland, and reaches a thickness of about 3.4 km. Very little is known about the minerals beneath it, because the rock can rarely be reached."
+ },
+ "icefree": {
+  "name": "Ice-free land",
+  "text": "410,449 km² of Greenland, about 19%, is free of ice. Almost everything known about its minerals comes from this land."
+ },
+ "note": "Simplified from the published maps. Borders are approximate and small areas are left out.",
+ "sources": [
+  {
+   "title": "GEUS geological map 1:500 000",
+   "url": "https://pub.geus.dk/en/publications/seamless-geological-map-of-greenland-scale-1500-000/"
+  },
+  {
+   "title": "GEUS Bulletin 18",
+   "url": "https://geusbulletin.org/index.php/geusb/article/download/4993/10663"
+  }
+ ]
 }
