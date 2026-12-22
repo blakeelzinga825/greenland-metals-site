@@ -1,24 +1,21 @@
-/* Keeps a Leaflet map on its subject: it cannot be moved off it or zoomed out past it.
- * Leaflet's own maxBounds jumps when the window shows more than the bounds, which is the
- * normal case here on a wide screen, so this limits the centre of the view instead.
+/* Keeps a Leaflet map on the world: every part of it can be reached, but not the empty space around it.
+ * Leaflet's own maxBounds jumps when the window shows more than the bounds, so this limits the
+ * centre of the view instead, and stops zooming out once the world just fills the window.
  *
- * GM.limitMap(map, bounds, fit)   fit = the fitBounds options used to show the whole subject
+ * GM.limitMap(map, { top: 100 })   top = empty pixels allowed above the world, so that northern
+ *                                  Greenland can sit clear of buttons along the top of the map
  */
 (function () {
   "use strict";
-  const EDGE = 0.5;    // zoomed in: the edge of the bounds can come this far in from the side of the window (1 = to the middle)
-  const PLAY = 0.25;   // zoomed out: how far the map can always be nudged, as a share of half the window
-  const FARTHEST = 2;  // never zoom out further than this, or the drawn map ends inside a short, wide window
+  const WORLD = L.latLngBounds([-85.0511, -180], [85.0511, 180]);   // all that a web map can show
 
-  window.GM.limitMap = function (map, bounds, fit) {
-    function limitAxis(value, from, to, half) {
-      const middle = (from + to) / 2, reach = Math.max((to - from) / 2 - half * EDGE, half * PLAY);
-      return Math.max(middle - reach, Math.min(middle + reach, value));
-    }
+  window.GM.limitMap = function (map, opts) {
+    const { top = 0 } = opts || {};
+    const limitAxis = (value, min, max) => min > max ? (min + max) / 2 : Math.max(min, Math.min(max, value));
     // p = centre of the view in projected pixels at this zoom
     function limitPoint(p, zoom) {
-      const nw = map.project(bounds.getNorthWest(), zoom), se = map.project(bounds.getSouthEast(), zoom), half = map.getSize().divideBy(2);
-      return L.point(limitAxis(p.x, nw.x, se.x, half.x), limitAxis(p.y, nw.y, se.y, half.y));
+      const nw = map.project(WORLD.getNorthWest(), zoom), se = map.project(WORLD.getSouthEast(), zoom), half = map.getSize().divideBy(2);
+      return L.point(limitAxis(p.x, nw.x + half.x, se.x - half.x), limitAxis(p.y, nw.y - top + half.y, se.y - half.y));
     }
     function limitCenter(center, zoom) {
       const p = map.project(center, zoom), q = limitPoint(p, zoom);
@@ -47,9 +44,8 @@
     function onResize() {
       const size = map.getSize();
       if (!size.x || !size.y) return;
-      const pad = L.point(fit.paddingTopLeft || fit.padding).add(fit.paddingBottomRight || fit.padding);
       map.options.minZoom = 0;                     // or getBoundsZoom would not go below the old limit
-      map.setMinZoom(Math.max(FARTHEST, map.getBoundsZoom(bounds, false, pad)));
+      map.setMinZoom(map.getBoundsZoom(WORLD, true));
       if (map._loaded && limitOffset([0, 0]).round().distanceTo([0, 0])) map.panBy([0, 0], { animate: false });
     }
     map.on("resize", onResize);

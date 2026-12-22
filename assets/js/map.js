@@ -8,7 +8,6 @@
 
   const CURRENT_YEAR = new Date().getFullYear();
   const GL_BOUNDS = L.latLngBounds([59.2, -74], [83.8, -11]);
-  const GL_FIT = { paddingTopLeft: [20, 60], paddingBottomRight: [20, 80] };
   const DATA = "data/";
 
   const state = {
@@ -33,7 +32,7 @@
     attributionControl: true
   });
   window.GM.wheelZoom(map, { surface: document.querySelector(".map-wrap") });
-  window.GM.limitMap(map, GL_BOUNDS, GL_FIT);
+  window.GM.limitMap(map, { top: 100 });
   L.control.zoom({ position: "bottomright" }).addTo(map);
   L.control.scale({ position: "bottomright", imperial: false }).addTo(map);
   map.attributionControl.setPrefix('<a href="https://leafletjs.com">Leaflet</a>');
@@ -56,16 +55,19 @@
   let geologyBase = null;
   const NO_PROVINCE = "#d9d5c6";
   const range = (from, to, step) => Array.from({ length: (to - from) / step + 1 }, (_, i) => from + i * step);
-  const MERIDIANS = range(-180, 90, 10), PARALLELS = range(40, 85, 5);
+  const MERIDIANS = range(-180, 180, 10), PARALLELS = range(-85, 85, 5);
   const GRATICULE = { type: "Feature", properties: { id: "graticule" }, geometry: { type: "MultiLineString", coordinates:
-    MERIDIANS.map(lon => [[lon, 40], [lon, 85]]).concat(PARALLELS.map(lat => [[-180, lat], [90, lat]])) } };
+    MERIDIANS.map(lon => [[lon, -85], [lon, 85]]).concat(PARALLELS.map(lat => [[-180, lat], [180, lat]])) } };
   /* degrees along the map edge, beside the lines above */
   const gridLabels = L.DomUtil.create("div", "grid-labels", document.querySelector(".map-wrap"));
   gridLabels.setAttribute("aria-hidden", "true");
   function drawGridLabels() {
     const size = map.getSize(), at = (lat, lon) => map.latLngToContainerPoint([lat, lon]);
-    gridLabels.innerHTML = MERIDIANS.map(lon => ({ lon, x: at(70, lon).x })).filter(m => m.x > 40 && m.x < size.x - 30).map(m => `<span class="lon" style="left:${m.x}px">${Math.abs(m.lon)}°${m.lon < 0 ? "W" : m.lon > 0 ? "E" : ""}</span>`).join("")
-      + PARALLELS.map(lat => ({ lat, y: at(lat, -40).y })).filter(p => p.y > 60 && p.y < size.y - 30).map(p => `<span class="lat" style="top:${p.y}px">${p.lat}°N</span>`).join("");
+    // zoomed out, label every second or third line so the numbers do not run into each other
+    const perDegree = at(0, 1).x - at(0, 0).x, step = (sizes, gap) => sizes.find(d => d * perDegree >= gap) || sizes[sizes.length - 1];
+    const lonStep = step([10, 20, 30], 44), latStep = step([5, 10, 20], 18);
+    gridLabels.innerHTML = MERIDIANS.filter(lon => lon % lonStep === 0).map(lon => ({ lon, x: at(70, lon).x })).filter(m => m.x > 40 && m.x < size.x - 30).map(m => `<span class="lon" style="left:${m.x}px">${Math.abs(m.lon)}°${m.lon % 180 === 0 ? "" : m.lon < 0 ? "W" : "E"}</span>`).join("")
+      + PARALLELS.filter(lat => lat % latStep === 0).map(lat => ({ lat, y: at(lat, -40).y })).filter(p => p.y > 60 && p.y < size.y - 30).map(p => `<span class="lat" style="top:${p.y}px">${Math.abs(p.lat)}°${p.lat < 0 ? "S" : p.lat > 0 ? "N" : ""}</span>`).join("");
   }
   map.on("move resize", () => { if (geologyBase && map.hasLayer(geologyBase)) drawGridLabels(); });
   function geologyBasemap() {
@@ -155,7 +157,7 @@
   fitGreenland(false);
 
   function fitGreenland(animate) {
-    map.fitBounds(GL_BOUNDS, { animate: !!animate, ...GL_FIT });
+    map.fitBounds(GL_BOUNDS, { animate: !!animate, paddingTopLeft: [20, 60], paddingBottomRight: [20, 80] });
   }
 
   /* ---------------- canvas occurrence layer ---------------- */
