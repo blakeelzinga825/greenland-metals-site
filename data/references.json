@@ -17,6 +17,12 @@
   "text": "Committee for Mineral Reserves International Reporting Standards 2012: Standard definitions.",
   "url": "https://MRMR.CIM.org/media/1019/crirsco_standard_definitions_oct2012.pdf"
  },
+ "dce-2020": {
+  "short": "DCE & GINR 2020",
+  "kind": "science",
+  "text": "Danish Centre for Environment and Energy & Greenland Institute of Natural Resources 2020: Environmental review and technical assessment of the Kvanefjeld Project Environmental Impact Assessment. Scientific note, 17 September 2020.",
+  "url": "https://dce.au.dk/fileadmin/dce.au.dk/Udgivelser/Notater_2021/DCE_og_GN_-_Overordnede_kommentarer_til_Kvanefjeld_REE_projekt_GL.pdf"
+ },
  "geus-gmom": {
   "short": "GEUS mineral occurrence records",
   "kind": "data",
@@ -106,6 +112,12 @@
   "kind": "science",
   "text": "Stendal, H., Stensgaard, B. M. & Secher, K. 2009: Geological environments favourable for future mining. Geology and Ore 16. GEUS.",
   "url": "https://data.geus.dk/pure-pdf/2009_Stendal_Geological_environments.pdf"
+ },
+ "thomasen-2014": {
+  "short": "Thomasen 2014",
+  "kind": "history",
+  "text": "Thomasen, G. 2014: Zero tolerance: a policy that never really was? DIIS Comment, 22 May 2014. Danish Institute for International Studies.",
+  "url": "https://www.diis.dk/node/16900"
  },
  "thomassen-2003": {
   "short": "Thomassen 2003",

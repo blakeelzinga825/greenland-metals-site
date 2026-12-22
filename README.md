@@ -7,6 +7,7 @@ A complete, static website for **greenlandmetals.com** with these pages:
 | **Mineral Map** | `index.html` | Interactive map of Greenland with all 1,276 official GEUS mineral occurrences (metals, minerals, gemstones, energy minerals, industrial rocks), 31 featured mines and projects (operating, licensed, advanced, suspended, historic), every current mining/exploration licence, GEUS mineral-potential zones, towns, search, filters, statistics, a "time travel" slider (1850–2030) and guided tours. |
 | **In the News** | `news.html` | Auto-updating headline desk: topics (rare earths, critical minerals, gold & gems, uranium, geopolitics, licences, companies, environment), search, project tags that link to the map, coverage chart. |
 | **Geology** | `geology.html` | Geological map, the ten provinces with ages and sources, a time scale, redrawn sections of Black Angel, Ilímaussaq and Skaergaard, and a table of 16 commodities. |
+| **Deposit profiles** | `kvanefjeld.html` | One in-depth page per deposit: geology, resource, history, ownership, law, disputes and sources. New ones reuse `assets/css/deposit.css`. |
 | **History** | `history.html` | A timeline from about 2500 BCE with citations and dated photographs, how licensing works, common questions. |
 | **Companies** | `companies.html`, `company.html?id=` | Register of the companies, with a profile for each. |
 | **Sources and methods** | `sources.html` | What occurrence, deposit, resource and reserve mean, how the data are processed, where published sources disagree, bibliography, photo credits. |
@@ -51,6 +52,7 @@ Even without any automation the news page still shows fresh stories: each visito
 | Timeline events | `data/timeline.json` |
 | Commodity table on the geology page | `data/minerals-guide.json` |
 | Bibliography (a project, timeline entry or page cites an entry by its id) | `data/references.json` |
+| Deposit profiles | The page itself, e.g. `kvanefjeld.html`. Update the “Checked against sources” date with it. Its map is drawn by `scripts/build_deposit_map.py`, and `page` in `data/projects.json` links it from the map |
 | Guided map tours | `data/tours.json` |
 | Geological provinces: text, colours (also used by both maps), linked projects | `data/geology-guide.json` |
 | Hand-picked "key story" headlines (always kept) | `data/news-seed.json` |

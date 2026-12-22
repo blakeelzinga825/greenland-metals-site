@@ -158,5 +158,13 @@
   "licenseUrl": "",
   "source": "https://commons.wikimedia.org/wiki/File:KarlLudwigGiesecke.PNG",
   "kind": "Painting"
+ },
+ "lujavrite": {
+  "file": "lujavrite-kvanefjeld.jpg",
+  "alt": "Lujavrite from Kvanefjeld, the rock that hosts the deposit, about 1.75 cm across. The red grains are villiaumite, a sodium fluoride.",
+  "author": "James St. John",
+  "license": "CC BY 2.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+  "source": "https://commons.wikimedia.org/wiki/File:Villiaumitic_lujavrite,_Ill%C3%ADmaussaq_Complex,_Kvanefjeld_GD.jpg"
  }
 }
