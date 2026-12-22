@@ -70,10 +70,12 @@
   .data :is(tbody th, td) { width: auto !important; }
   .res { font-size: 14px; }
   .res td.num { white-space: nowrap; }
-  .res :is(th, td) { padding: 9px 8px 9px 0; }
+  .res :is(th, td) { padding: 9px 7px 9px 0; }
   .res :is(th, td):nth-child(3) { display: none; }
-  .res tbody th { font-size: 14.5px; }
+  .res tbody th { font-size: 14px; }
   .res thead th { font-size: 13px; }
+  .res :is(thead th:first-child, tbody th, .sum > :first-child) { padding-left: 5px; }
+  .res :is(th, td):last-child { padding-right: 5px; }
   .sides td:nth-child(2)::before { content: "The company says: "; font-weight: 600; }
   .sides td:nth-child(3)::before { content: "The government says: "; font-weight: 600; }
   .disagree td:last-child::before { content: "Used here: "; font-weight: 600; }
