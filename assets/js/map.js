@@ -27,9 +27,10 @@
   /* ---------------- map + basemaps ---------------- */
   const map = L.map("map", {
     zoomControl: false, minZoom: 2, maxZoom: 15, worldCopyJump: false,
-    zoomSnap: 0.25, zoomDelta: 0.5, wheelPxPerZoomLevel: 90,
+    zoomSnap: 0.25, zoomDelta: 0.5,
     attributionControl: true
   });
+  window.GM.wheelZoom(map, { surface: document.querySelector(".map-wrap") });
   L.control.zoom({ position: "bottomright" }).addTo(map);
   L.control.scale({ position: "bottomright", imperial: false }).addTo(map);
   map.attributionControl.setPrefix('<a href="https://leafletjs.com">Leaflet</a>');
@@ -121,7 +122,8 @@
       this._ctx = this._canvas.getContext("2d");
       m.getPane("occPane").appendChild(this._canvas);
       m.on("move resize zoomend viewreset", this._redraw, this);
-      m.on("zoomstart", () => { this._canvas.style.opacity = 0; }, this);
+      // hide only while Leaflet scales the map with CSS; wheel, pinch and fly-to redraw every frame
+      m.on("zoomanim", () => { this._canvas.style.opacity = 0; }, this);
       m.on("zoomend", () => { this._canvas.style.opacity = 1; }, this);
       this._redraw();
     },
@@ -696,6 +698,7 @@
     }
     if (prev !== (o || null)) occLayer.redraw();
   });
+  map.on("zoomstart", hideTip);
   map.on("mouseout", () => { state.hover = null; hideTip(); occLayer.redraw(); });
   map.on("click", e => {
     if (!map.hasLayer(occLayer)) return;

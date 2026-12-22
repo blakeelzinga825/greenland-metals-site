@@ -107,6 +107,7 @@
   function miniMap(list, own) {
     const ESRI = "https://server.arcgisonline.com/ArcGIS/rest/services/";
     const map = L.map("co-map", { scrollWheelZoom: false, zoomSnap: 0.25 }).setView([72, -40], 3);
+    window.GM.wheelZoom(map, { pageScrolls: true });
     map.attributionControl.setPrefix('<a href="https://leafletjs.com">Leaflet</a>');
     L.tileLayer(ESRI + "World_Imagery/MapServer/tile/{z}/{y}/{x}", { maxZoom: 13, attribution: "Imagery &copy; Esri, Maxar, Earthstar Geographics" }).addTo(map);
     const b = L.latLngBounds([]);
