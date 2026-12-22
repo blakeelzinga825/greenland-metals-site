@@ -11,7 +11,7 @@
 @media (max-width: 760px) {
   .co-table :is(tbody th, td) { width: auto !important; }
   .co-table .co-n::before { content: "Licences: "; }
-  .co-table td.co-quick { display: flex; }
+  .co-table td.co-quick { display: flex; gap: 16px; }
 }
 .co-hq { color: var(--muted); font-size: 14px; margin-top: 3px; }
 .co-stage { display: inline-flex; align-items: center; gap: 8px; font-size: 14.5px; font-weight: 600; }
@@ -60,3 +60,4 @@
 @media (max-width: 960px) { .co-layout { grid-template-columns: minmax(0, 1fr); } }
 @media (max-width: 560px) { .co-lic .opt { display: none; } .co-map { height: 280px; } }
 @media (max-width: 380px) { .co-lic { font-size: 13.5px; } .co-lic th, .co-lic td { padding-right: 8px; } }
+.leaflet-container .leaflet-control-attribution a { color: var(--accent); }

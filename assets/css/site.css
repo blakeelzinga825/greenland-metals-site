@@ -188,6 +188,7 @@ main p { margin: 0; }
 .fig-svg text.halo { paint-order: stroke; stroke: #eef0ea; stroke-width: 7px; stroke-linejoin: round; }
 @media (max-width: 760px) {
   .fig-svg { min-width: 720px; }
+  figure:has(> .wide > .fig-svg) > figcaption::before { content: "Swipe sideways to see the whole figure."; display: block; margin-bottom: 4px; color: var(--text); }
   .data:not(.keep) { min-width: 0; }
   /* tables turn into one ruled block per row */
   .wide > .data, .wide > .data tbody, .wide > .data tr, .wide > .data :is(td, tbody th) { display: block; }

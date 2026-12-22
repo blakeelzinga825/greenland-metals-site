@@ -66,6 +66,10 @@
 @media (max-width: 760px) {
   .provinces :is(th[scope="row"], td), .minerals :is(tbody th, td) { width: auto !important; }
   .provinces .age { font-weight: 600; }
+  .provinces td:nth-child(4)::before { content: "Main rocks: "; }
+  .provinces td:nth-child(5)::before { content: "Most recorded: "; }
+  .minerals td:nth-child(3)::before { content: "Used for: "; }
+  :is(.provinces, .minerals) td::before { color: var(--text-2); }
   .minerals .go a { display: inline-block; margin-right: 16px; }
   .scale .r { grid-template-columns: minmax(0, 1fr); padding-top: 6px; }
   .scale .bar { height: 22px; }

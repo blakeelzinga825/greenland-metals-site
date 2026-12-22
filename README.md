@@ -1,4 +1,4 @@
-# Greenland Metals — Mineral Atlas, News Desk & History Guide
+# Greenland Metals
 
 A complete, static website for **greenlandmetals.com** with these pages:
 
@@ -6,7 +6,10 @@ A complete, static website for **greenlandmetals.com** with these pages:
 |---|---|---|
 | **Mineral Map** | `index.html` | Interactive map of Greenland with all 1,276 official GEUS mineral occurrences (metals, minerals, gemstones, energy minerals, industrial rocks), 31 featured mines and projects (operating, licensed, advanced, suspended, historic), every current mining/exploration licence, GEUS mineral-potential zones, towns, search, filters, statistics, a "time travel" slider (1850–2030) and guided tours. |
 | **In the News** | `news.html` | Auto-updating headline desk: topics (rare earths, critical minerals, gold & gems, uranium, geopolitics, licences, companies, environment), search, project tags that link to the map, coverage chart. |
-| **History and guide** | `history.html` | A geological map of Greenland, a 4,500-year mining timeline with photos, a 16-mineral guide, a geology primer, how licensing works, FAQ. |
+| **Geology** | `geology.html` | Geological map, the ten provinces with ages and sources, a time scale, redrawn sections of Black Angel, Ilímaussaq and Skaergaard, and a table of 16 commodities. |
+| **History** | `history.html` | A timeline from about 2500 BCE with citations and dated photographs, how licensing works, common questions. |
+| **Companies** | `companies.html`, `company.html?id=` | Register of the companies, with a profile for each. |
+| **Sources and methods** | `sources.html` | What occurrence, deposit, resource and reserve mean, how the data are processed, where published sources disagree, bibliography, photo credits. |
 | **Licence tracker** | `tracker.html` | Licences near their end date and what happened to them, a log of register changes (granted, extended, expired, new holder), and the stage and licence of every current project. |
 | **Contact** | `contact.html` | Contact form delivered by Formspree (the form ID is in the form's `action`), plus a LinkedIn link. `?topic=advertise`, `domain`, `correction` or `company` preselects the subject. |
 
@@ -46,9 +49,10 @@ Even without any automation the news page still shows fresh stories: each visito
 |---|---|
 | Featured mines/projects (text, status, facts, sources) | `data/projects.json` |
 | Timeline events | `data/timeline.json` |
-| Mineral guide cards | `data/minerals-guide.json` |
+| Commodity table on the geology page | `data/minerals-guide.json` |
+| Bibliography (a project, timeline entry or page cites an entry by its id) | `data/references.json` |
 | Guided map tours | `data/tours.json` |
-| Geological province and ice popups (text, colours, linked projects) | `data/geology-guide.json` |
+| Geological provinces: text, colours (also used by both maps), linked projects | `data/geology-guide.json` |
 | Hand-picked "key story" headlines (always kept) | `data/news-seed.json` |
 | Google sitemap (add a line for every new page or company profile) | `sitemap.xml` |
 | Photos, captions and photo credits | `data/images.json`, files in `assets/img/photos/` |
@@ -68,11 +72,13 @@ python3 scripts/update_news.py         # headlines
 
 The geology layers (`data/geology.geojson`) do not change over time. Rebuild them only to change the borders, with `scripts/build_geology_layers.py` (the extra Python packages are listed at the top of the file).
 
-The map picture at the top of the History page (`data/survey-map.svg`) is redrawn by those first two scripts, or by hand with `python3 scripts/build_survey_map.py`.
+The map picture on the Geology page (`data/survey-map.svg`) is redrawn by those first two scripts, or by hand with `python3 scripts/build_survey_map.py`.
 
 The tracker compares each check with the newest file in `data/licence-snapshots/`, so keep that folder. The GEUS server sometimes answers with the wrong layer; the script checks every reply and leaves the old data in place if it can't get a clean one. If more than 40% of licences disappear at once it stops, and `--force` accepts the result. Tests: `python3 -m unittest discover tests`.
 
 To preview locally: `python3 -m http.server 8000` in this folder, then open http://localhost:8000 (opening the HTML file directly won't load the data).
+
+Writing rules: call a site an occurrence, prospect or deposit as GEUS classes it. Use resource and reserve only for figures reported under a code such as JORC or CIM, and give the code and year. Cite the original publication. Commodity symbols and mine symbols are defined once, in `GROUPS` and `STATUS` in `assets/js/common.js`.
 
 ---
 
@@ -82,6 +88,7 @@ To preview locally: `python3 -m http.server 8000` in this folder, then open http
 * **Geological provinces:** simplified from the GEUS geological map of Greenland 1:500,000 (Kokfelt et al. 2013), with basement borders following Henriksen et al. 2009, GEUS Bulletin 18. **Ice cover:** Natural Earth 1:10m (public domain), adjusted where GEUS maps exposed rock.
 * **Project information:** company announcements and news reports, cited on each project.
 * **Headlines:** the GDELT Project DOC 2.0 API and publisher RSS feeds. Only titles and links are shown; every story links to its publisher.
+* **Geology basemap (default):** drawn from `data/geology.geojson` and `data/basemap-dark.geojson`, with no outside tiles.
 * **Map tiles:** Esri World Imagery / Topographic / Ocean basemaps. Esri basemaps require attribution and are subject to Esri's terms of use; for a commercial or high-traffic site, consider an Esri developer account, MapTiler or Stadia Maps (change the URLs at the top of `assets/js/map.js`).
 * **Dark basemap:** `data/basemap-dark.geojson`, hosted with the site and built by `scripts/build_dark_basemap.py`. Coastline © OpenStreetMap contributors, under the [Open Database License](https://opendatacommons.org/licenses/odbl/1-0/); keep the attribution on the map page. Ice and distant land: Natural Earth (public domain) and GEUS.
 * **Libraries & fonts (bundled):** Leaflet 1.9.4 (BSD-2), Besley and Libre Franklin (SIL Open Font License).

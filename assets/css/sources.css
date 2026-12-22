@@ -22,6 +22,7 @@
 .refs a { text-indent: 0; }
 .photos td:first-child { width: 48%; }
 @media (max-width: 760px) {
+  .method td:nth-child(3)::before { content: "Updated: "; color: var(--text-2); }
   .data tbody th, .data td { width: auto !important; }
   .terms .num::after { content: " sites"; }
   .disagree td:last-child::before { content: "Used here: "; font-weight: 600; }

@@ -102,7 +102,7 @@ body.map-page { height: 100vh; height: 100dvh; overflow: hidden; }
 .hbar { display: grid; grid-template-columns: 128px 1fr 44px; align-items: center; gap: 8px; font-size: 14px; position: relative; }
 .hbar .hl { color: var(--text-2); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; display: flex; align-items: center; gap: 6px; }
 .hbar .ht { height: 10px; background: var(--hover); position: relative; }
-.hbar .hf { height: 100%; min-width: 2px; transition: width .35s ease; }
+.hbar .hf { height: 100%; min-width: 2px; box-shadow: inset 0 0 0 1px rgb(25 43 53 / .35); transition: width .35s ease; }
 .hbar .hv { text-align: right; color: var(--text); font-variant-numeric: tabular-nums; }
 .hbar:hover .hl { color: var(--text); }
 .hbar:hover .ht { background: var(--hover); }
@@ -173,7 +173,7 @@ body.map-page { height: 100vh; height: 100dvh; overflow: hidden; }
   display: flex; align-items: center; gap: 12px;
   background: var(--panel-solid); border: 1px solid var(--line-strong); padding: 8px 10px; max-width: calc(100% - 340px);
 }
-.timebar.on { width: min(760px, calc(100% - 340px)); }
+.timebar.on { left: 344px; right: 72px; transform: none; max-width: 760px; }
 .time-controls { display: flex; align-items: center; gap: 12px; flex: 1; min-width: 0; }
 .time-year { font-family: var(--display); font-size: 26px; font-weight: 600; min-width: 64px; text-align: center; font-variant-numeric: tabular-nums; color: var(--claim); }
 #time-slider { flex: 1; accent-color: var(--claim); min-width: 120px; }
@@ -293,7 +293,8 @@ body.map-page { height: 100vh; height: 100dvh; overflow: hidden; }
 
 /* ---------- Responsive ---------- */
 @media (max-width: 1100px) {
-  .timebar, .timebar.on { max-width: calc(100% - 24px); }
+  .timebar { max-width: calc(100% - 24px); }
+  .timebar.on { left: 12px; right: 72px; }
   .legend { bottom: 80px; }
 }
 @media (max-width: 900px) {
@@ -316,7 +317,8 @@ body.map-page { height: 100vh; height: 100dvh; overflow: hidden; }
   .opts-open .legend .lg-grid { grid-template-columns: 1fr 1fr; }
   .opts-open .legend.min .lg-body { display: block; }
   .opts-open .legend #lg-toggle { display: none; }
-  .timebar.on { width: calc(100% - 24px); }
+  .timebar { bottom: 42px; }
+  .timebar.on { right: 12px; }
   .tour-card { left: 12px; right: 12px; width: auto; bottom: 80px; }
 }
 @media (prefers-reduced-motion: reduce) {
@@ -340,7 +342,7 @@ body.map-page { height: 100vh; height: 100dvh; overflow: hidden; }
 .kpi { border-width: 1px 0 0; padding: 10px 0 14px; }
 .leaflet-popup-content-wrapper, .leaflet-bar, .leaflet-bar a { border-radius: 0 !important; }
 .time-controls .icon-btn { flex: none; }
-@media (max-width: 560px) { #time-slider { min-width: 40px; } .time-controls, .timebar.on { gap: 9px; } .time-year { font-size: 22px; min-width: 52px; } .leaflet-bottom.leaflet-right { bottom: 72px; } .leaflet-bottom .leaflet-control-attribution { position: fixed; right: 0; bottom: 0; } }
+@media (max-width: 560px) { #time-slider { min-width: 40px; } .time-controls, .timebar.on { gap: 9px; } .time-year { font-size: 22px; min-width: 52px; } .leaflet-bottom.leaflet-right { bottom: 96px; } .leaflet-bottom .leaflet-control-attribution { position: fixed; right: 0; bottom: 0; } }
 
 /* the map sits inside its neatline */
 .map-wrap::after { content: ""; position: absolute; inset: 0; z-index: 440; border: 1px solid var(--navy); pointer-events: none; }

@@ -98,7 +98,7 @@
       layers: () => [L.tileLayer(ESRI + "World_Topo_Map/MapServer/tile/{z}/{y}/{x}", { maxZoom: 18, maxNativeZoom: 17, attribution: "Basemap &copy; Esri, HERE, Garmin, USGS, NGA" })]
     },
     ocean: {
-      label: "Ocean",
+      label: "Ocean", light: true,
       layers: () => [
         L.tileLayer(ESRI + "Ocean/World_Ocean_Base/MapServer/tile/{z}/{y}/{x}", { maxZoom: 16, maxNativeZoom: 13, attribution: "Basemap &copy; Esri, GEBCO, NOAA, Garmin" }),
         L.tileLayer(ESRI + "Ocean/World_Ocean_Reference/MapServer/tile/{z}/{y}/{x}", { maxZoom: 16, maxNativeZoom: 13, pane: "labelsPane" })
@@ -997,6 +997,7 @@
     document.getElementById("tour-next").addEventListener("click", () => { if (state.tour.i >= state.tour.t.steps.length - 1) { endTour(); fitGreenland(true); } else tourGo(state.tour.i + 1); });
   }
   function startTour(id) {
+    if (state.time.on) setTime(false);
     const t = state.tours.find(x => x.id === id); if (!t) return;
     state.tour = { t, i: 0 };
     closeDrawer();
