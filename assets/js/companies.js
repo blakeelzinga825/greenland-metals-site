@@ -37,12 +37,11 @@
     }
     $("co-filters").addEventListener("click", e => { const b = e.target.closest("[data-f]"); if (b) { filter = b.dataset.f; render(); } });
     $("co-q").addEventListener("input", e => { q = e.target.value.trim().toLowerCase(); render(); });
-    $("co-checked").textContent = fmtDate(data.checked);
     render();
   }
 
   /* ---------------- profile ---------------- */
-  function profile(data, lic, projects, news) {
+  function profile(data, lic, projects, news, registerChecked) {
     const c = data.companies.find(x => x.id === new URLSearchParams(location.search).get("id"));
     if (!c) {
       $("co-hero").innerHTML = `<a class="co-back" href="companies.html">All companies</a><h1>Company not found</h1><p class="lede">Pick a company from the full list.</p>`;
@@ -79,6 +78,7 @@
         <div class="co-map" id="co-map" aria-label="Map of ${esc(c.name)} licences"></div>
         ${L_.length ? licenceTable(L_) : ""}
         ${L_.length ? `<div class="co-more"><a class="btn small" href="${licUrl(codes)}">See ${L_.length === 1 ? "it" : "all " + L_.length} on the mineral map</a></div>` : ""}
+        ${registerChecked ? `<p class="co-src">From the government licence register, last checked ${esc(fmtDate(registerChecked))}. <a href="tracker.html">See recent changes</a></p>` : ""}
         ${c.ownerNote ? `<p class="co-src">${esc(c.ownerNote)}</p>` : ""}</section>
       <section><h2>Latest news</h2>${items.length ? `<ul class="co-news">${items.map(a => `<li>${ext(a.url, esc(a.title))}<div>${esc(a.source)}, ${esc(fmtDate(a.date))}</div></li>`).join("")}</ul>` : `<p>No recent headlines.</p>`}</section>`;
 
@@ -134,7 +134,8 @@
     getJSON(DATA + "companies.json"),
     getJSON(DATA + "licences.geojson").catch(() => ({ features: [] })),
     isProfile ? getJSON(DATA + "projects.json") : { projects: [] },
-    isProfile ? getJSON(DATA + "news.json").catch(() => ({ articles: [] })) : { articles: [] }
-  ]).then(([data, lic, pr, nw]) => isProfile ? profile(data, lic, pr.projects, nw.articles) : directory(data, lic))
+    isProfile ? getJSON(DATA + "news.json").catch(() => ({ articles: [] })) : { articles: [] },
+    isProfile ? getJSON(DATA + "licence-tracker.json").catch(() => ({})) : {}
+  ]).then(([data, lic, pr, nw, tracker]) => isProfile ? profile(data, lic, pr.projects, nw.articles, tracker.checked) : directory(data, lic))
     .catch(err => { console.error(err); $(isProfile ? "co-main" : "co-grid").innerHTML = `<p class="muted">Sorry, the company data could not be loaded. Please refresh the page.</p>`; });
 })();

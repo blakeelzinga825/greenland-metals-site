@@ -30,5 +30,8 @@
     if (occ.length) $("n-occ").textContent = fmt(occ.length);
     if (lic.features.length) { $("n-explor").textContent = licences("exploration"); $("n-mining").textContent = licences("exploitation"); }
     scrollToHash();
-  }).catch(e => console.error(e));
+  }).catch(e => {
+    console.error(e);
+    $("minerals-note").innerHTML = `<p class="load-note">The commodity table could not be loaded. Please refresh the page.</p>`;
+  });
 })();

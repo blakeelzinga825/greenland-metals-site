@@ -74,6 +74,7 @@ figcaption a { color: inherit; }
 :focus-visible { outline: 3px solid var(--claim); outline-offset: 2px; }
 [hidden] { display: none !important; }
 .muted { color: var(--muted); }
+.load-note { margin-block: 16px; color: var(--muted); }
 .tiny { font-size: 12.5px; }
 .small { font-size: 14px; }
 

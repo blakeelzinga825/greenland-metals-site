@@ -22,5 +22,8 @@
       <ol>${tl.filter(t => t.era === e.id).map(event(refs)).join("")}</ol>
       <aside>${e.photos.map(k => photo(images, k)).join("")}</aside></section>`).join("");
     scrollToHash();
-  }).catch(e => console.error(e));
+  }).catch(e => {
+    console.error(e);
+    $("tl").innerHTML = `<p class="load-note">The timeline could not be loaded. Please refresh the page.</p>`;
+  });
 })();
