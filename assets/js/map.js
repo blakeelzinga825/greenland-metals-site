@@ -35,6 +35,19 @@
   map.attributionControl.setPrefix('<a href="https://leafletjs.com">Leaflet</a>');
 
   const ESRI = "https://server.arcgisonline.com/ArcGIS/rest/services/";
+  // Drawn from a file on this site, so it needs no tile provider or API key.
+  let darkLayer = null;
+  function darkBasemap() {
+    if (darkLayer) return darkLayer;
+    const layer = darkLayer = L.geoJSON(null, {
+      renderer: L.canvas({ pane: "tilePane", padding: 0.5 }), interactive: false,
+      attribution: 'Coastline &copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap contributors</a>, ice: Natural Earth, <a href="https://www.geus.dk">GEUS</a>',
+      style: f => ({ stroke: false, fillOpacity: 1, fillColor: f.properties.id === "ice" ? "#36404d" : "#252d38" })
+    });
+    getJSON(DATA + "basemap-dark.geojson").then(gj => layer.addData(gj))
+      .catch(err => { darkLayer = null; console.error(err); });   // choosing Dark again retries
+    return layer;
+  }
   const BASEMAPS = {
     satellite: {
       label: "Satellite",
@@ -56,7 +69,7 @@
     },
     dark: {
       label: "Dark",
-      layers: () => [L.tileLayer("https://{s}.basemaps.cartocdn.com/dark_all/{z}/{x}/{y}{r}.png", { maxZoom: 18, subdomains: "abcd", attribution: "&copy; OpenStreetMap contributors &copy; CARTO" })]
+      layers: () => [darkBasemap()]
     }
   };
   map.createPane("labelsPane").style.zIndex = 420;
