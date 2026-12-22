@@ -1,4 +1,7 @@
 /* Greenland Metals: news page */
+.news-hero .inner { display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); gap: clamp(24px, 4vw, 60px); align-items: center; }
+.news-hero img { width: 100%; aspect-ratio: 16 / 9; object-fit: cover; object-position: 50% 45%; }
+@media (max-width: 860px) { .news-hero .inner { grid-template-columns: minmax(0, 1fr); } }
 .hero-meta { margin-top: 18px; color: var(--text-2); font-size: 15px; display: flex; flex-wrap: wrap; gap: 4px 22px; }
 .hero-meta b { color: var(--text); font-weight: 700; }
 .hero-meta .fresh { color: var(--claim); font-weight: 600; }
@@ -44,7 +47,7 @@ select.select.narrow { width: auto; min-width: 140px; }
 .side-card h3 { font-size: 20px; margin-bottom: 12px; }
 .side-card p { margin: 10px 0 0; }
 .spark { display: flex; align-items: flex-end; gap: 3px; height: 96px; border-bottom: 1px solid var(--text); }
-.spark .b { flex: 1; background: var(--bedrock); border: 1px solid var(--text); border-bottom: 0; min-height: 2px; }
+.spark .b { flex: 1; background: #6f7fc2; border: 1px solid var(--text); border-bottom: 0; min-height: 2px; }
 .spark .b:hover { background: var(--claim); }
 .spark-axis { display: flex; justify-content: space-between; font-size: 13px; color: var(--muted); margin-top: 5px; }
 .proj-mentions { display: grid; gap: 5px; }

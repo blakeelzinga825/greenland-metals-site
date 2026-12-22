@@ -1,10 +1,10 @@
-/* Greenland Metals: interactive map
+/* Greenland Mineral Atlas — interactive map
  * Leaflet 1.9 + a custom canvas layer for the 1,276 GEUS occurrences.
  */
 (function () {
   "use strict";
-  const { GROUPS, SIGNIFICANCE, STATUS, esc, safeUrl, fmt, drawSymbol, shapeSvg, mineSvg, getJSON, photo } = window.GM;
-  let images = {}, references = {};
+  const { GROUPS, SIGNIFICANCE, STATUS, esc, safeUrl, fmt, shapePath, shapeSvg, getJSON, photo } = window.GM;
+  let images = {};
 
   const CURRENT_YEAR = new Date().getFullYear();
   const GL_BOUNDS = L.latLngBounds([59.2, -74], [83.8, -11]);
@@ -50,42 +50,7 @@
       .catch(err => { darkLayer = null; console.error(err); });   // choosing Dark again retries
     return layer;
   }
-  // The printed-map background: rock provinces, ice and sea, all from files on this site.
-  let geologyBase = null;
-  const NO_PROVINCE = "#d9d5c6";
-  const range = (from, to, step) => Array.from({ length: (to - from) / step + 1 }, (_, i) => from + i * step);
-  const MERIDIANS = range(-180, 90, 10), PARALLELS = range(40, 85, 5);
-  const GRATICULE = { type: "Feature", properties: { id: "graticule" }, geometry: { type: "MultiLineString", coordinates:
-    MERIDIANS.map(lon => [[lon, 40], [lon, 85]]).concat(PARALLELS.map(lat => [[-180, lat], [90, lat]])) } };
-  /* degrees along the map edge, beside the lines above */
-  const gridLabels = L.DomUtil.create("div", "grid-labels", document.querySelector(".map-wrap"));
-  gridLabels.setAttribute("aria-hidden", "true");
-  function drawGridLabels() {
-    const size = map.getSize(), at = (lat, lon) => map.latLngToContainerPoint([lat, lon]);
-    gridLabels.innerHTML = MERIDIANS.map(lon => ({ lon, x: at(70, lon).x })).filter(m => m.x > 40 && m.x < size.x - 30).map(m => `<span class="lon" style="left:${m.x}px">${Math.abs(m.lon)}°${m.lon < 0 ? "W" : m.lon > 0 ? "E" : ""}</span>`).join("")
-      + PARALLELS.map(lat => ({ lat, y: at(lat, -40).y })).filter(p => p.y > 60 && p.y < size.y - 30).map(p => `<span class="lat" style="top:${p.y}px">${p.lat}°N</span>`).join("");
-  }
-  map.on("move resize", () => { if (geologyBase && map.hasLayer(geologyBase)) drawGridLabels(); });
-  function geologyBasemap() {
-    if (geologyBase) return geologyBase;
-    const layer = geologyBase = L.geoJSON(null, {
-      renderer: L.canvas({ pane: "tilePane", padding: 0.5 }), interactive: false,
-      attribution: 'Coastline &copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap contributors</a>, geology: <a href="https://www.geus.dk">GEUS</a>, simplified, ice: Natural Earth',
-      style: f => f.properties.id === "graticule" ? { color: "#aebcbd", weight: 0.8 } : f.properties.id === "ice" ? { color: "#8fa5a9", weight: 0.7, fillOpacity: 1, fillColor: "#fbfcfb" }
-        : f.properties.id === "land" ? { color: "#3a4a52", weight: 0.8, fillOpacity: 1, fillColor: NO_PROVINCE }
-        : { color: "#6d6a5c", weight: 0.4, fillOpacity: 1, fillColor: f.color }
-    });
-    Promise.all([getJSON(DATA + "basemap-dark.geojson"), getJSON(DATA + "geology.geojson"), getJSON(DATA + "geology-guide.json")]).then(([base, geo, guide]) => {
-      const color = new Map(guide.provinces.map(p => [p.id, p.color]));
-      layer.addData(GRATICULE);
-      layer.addData({ type: "FeatureCollection", features: base.features.filter(f => f.properties.id === "land") });
-      layer.addData({ type: "FeatureCollection", features: geo.features.filter(f => color.has(f.properties.id)).map(f => ({ ...f, color: color.get(f.properties.id) })) });
-      layer.addData({ type: "FeatureCollection", features: geo.features.filter(f => f.properties.id === "ice") });
-    }).catch(err => { geologyBase = null; console.error(err); });   // choosing Geology again retries
-    return layer;
-  }
   const BASEMAPS = {
-    geology: { label: "Geology", light: true, layers: () => [geologyBasemap()] },
     satellite: {
       label: "Satellite",
       layers: () => [
@@ -94,11 +59,11 @@
       ]
     },
     terrain: {
-      label: "Terrain", light: true,
+      label: "Terrain",
       layers: () => [L.tileLayer(ESRI + "World_Topo_Map/MapServer/tile/{z}/{y}/{x}", { maxZoom: 18, maxNativeZoom: 17, attribution: "Basemap &copy; Esri, HERE, Garmin, USGS, NGA" })]
     },
     ocean: {
-      label: "Ocean", light: true,
+      label: "Ocean",
       layers: () => [
         L.tileLayer(ESRI + "Ocean/World_Ocean_Base/MapServer/tile/{z}/{y}/{x}", { maxZoom: 16, maxNativeZoom: 13, attribution: "Basemap &copy; Esri, GEBCO, NOAA, Garmin" }),
         L.tileLayer(ESRI + "Ocean/World_Ocean_Reference/MapServer/tile/{z}/{y}/{x}", { maxZoom: 16, maxNativeZoom: 13, pane: "labelsPane" })
@@ -120,29 +85,20 @@
   map.createPane("townPane").style.zIndex = 455;
   map.getPane("townPane").style.pointerEvents = "none";
 
-  let onLight = false, baseLayers = [];
+  let currentBase = null, baseLayers = [];
   function setBasemap(key) {
     baseLayers.forEach(l => map.removeLayer(l));
     baseLayers = BASEMAPS[key].layers();
     baseLayers.forEach(l => l.addTo(map));
-    // light backgrounds need dark labels and lines, photographic ones need light labels and lines
-    onLight = !!BASEMAPS[key].light;
-    map.getContainer().classList.toggle("light-map", onLight);
-    map.getContainer().classList.toggle("base-geology", key === "geology");
-    gridLabels.hidden = key !== "geology";
-    if (key === "geology") drawGridLabels();
-    Object.entries(licLayers).forEach(([kind, l]) => l.setStyle(licStyle(kind)));
-    if (map.hasLayer(occLayer)) occLayer.redraw();
+    currentBase = key;
     document.querySelectorAll("#basemaps button").forEach(b => b.setAttribute("aria-checked", b.dataset.key === key));
+    try { localStorage.setItem("gm-basemap", key); } catch (e) {}
   }
   const bmWrap = document.getElementById("basemaps");
   Object.entries(BASEMAPS).forEach(([k, v]) => {
     const b = document.createElement("button");
     b.type = "button"; b.dataset.key = k; b.setAttribute("role", "radio"); b.textContent = v.label;
-    b.addEventListener("click", () => {
-      setBasemap(k); renderLegend();
-      try { localStorage.setItem("gm-background", k); } catch (e) {}
-    });
+    b.addEventListener("click", () => setBasemap(k));
     bmWrap.appendChild(b);
   });
   // phones: one button opens the map backgrounds and the legend together
@@ -150,6 +106,9 @@
   function setMapOpts(open) { mapWrap.classList.toggle("opts-open", open); optsBtn.setAttribute("aria-expanded", open); }
   optsBtn.addEventListener("click", () => setMapOpts(!mapWrap.classList.contains("opts-open")));
   map.on("click movestart", () => setMapOpts(false));
+  let savedBase = "satellite";
+  try { savedBase = localStorage.getItem("gm-basemap") || "satellite"; } catch (e) {}
+  setBasemap(BASEMAPS[savedBase] ? savedBase : "satellite");
   fitGreenland(false);
 
   function fitGreenland(animate) {
@@ -207,16 +166,18 @@
       for (const q of pts) {
         const g = GROUPS[q.o.g];
         ctx.globalAlpha = q.alpha;
-        drawSymbol(ctx, g.shape, g.color, q.x, q.y, q.r);
+        shapePath(ctx, g.shape, q.x, q.y, q.r);
+        ctx.fillStyle = g.color; ctx.fill();
+        ctx.lineWidth = 1.2; ctx.strokeStyle = "rgba(4,9,18,0.9)"; ctx.stroke();
         if (q.o.s === "mine-open" || q.o.s === "mine-closed") {
           ctx.lineWidth = 1.6;
-          ctx.strokeStyle = onLight ? "#192b35" : "#ffffff";
+          ctx.strokeStyle = q.o.s === "mine-open" ? "#ffffff" : "rgba(255,255,255,0.7)";
           ctx.setLineDash(q.o.s === "mine-closed" ? [2.5, 2] : []);
           ctx.beginPath(); ctx.arc(q.x, q.y, q.r + 4, 0, Math.PI * 2); ctx.stroke();
           ctx.setLineDash([]);
         }
         if (q.active) {
-          ctx.lineWidth = 2; ctx.strokeStyle = onLight ? "#8a4522" : "#f0b08c";
+          ctx.lineWidth = 2; ctx.strokeStyle = "#ffd77a";
           ctx.beginPath(); ctx.arc(q.x, q.y, q.r + 7, 0, Math.PI * 2); ctx.stroke();
         }
       }
@@ -226,10 +187,10 @@
         ctx.lineWidth = w; ctx.strokeStyle = color;
         ctx.beginPath(); ctx.arc(q.x, q.y, q.r + extra, 0, Math.PI * 2); ctx.stroke();
       };
-      if (state.hover && state.hover.type === "occ") hl(state.hover.o, onLight ? "#192b35" : "#ffffff", 2, 5);
+      if (state.hover && state.hover.type === "occ") hl(state.hover.o, "rgba(255,255,255,0.95)", 2, 5);
       if (state.selected && state.selected.type === "occ") {
         const o = state.occById.get(state.selected.id);
-        if (o) hl(o, onLight ? "#8a4522" : "#f0b08c", 3.5, 6);
+        if (o) { hl(o, "#e0b04f", 3, 6); hl(o, "rgba(224,176,79,0.35)", 6, 11); }
       }
       this._pts = pts;
     },
@@ -247,17 +208,24 @@
     }
   });
   const occLayer = new OccLayer();
-  const licLayers = {};
 
   /* ---------------- helpers ---------------- */
-  /* element or mineral printed beside each mine symbol, as on a mineral map */
-  const PROJECT_CODE = {
-    nalunaq: "Au", "white-mountain": "anorthosite", tanbreez: "REE, Zr", malmbjerg: "Mo", amitsoq: "graphite", "gam-anorthosite": "anorthosite",
-    dundas: "Ti", citronen: "Zn, Pb", aappaluttoq: "ruby", kvanefjeld: "REE, U", skaergaard: "Pd, Au", sarfartoq: "REE",
-    "black-angel": "Zn, Pb", disko: "Ni, Cu", kangerluarsuk: "Zn, Pb", isua: "Fe", motzfeldt: "Nb, Ta", storo: "Au", nanoq: "Au",
-    ivittuut: "cryolite", qullissat: "coal", blyklippen: "Pb, Zn", josva: "Cu", frederik7: "Cu", "maarmorilik-marble": "marble",
-    akuliaruseq: "graphite", seqi: "olivine", qaarsut: "coal", "cape-york": "Fe", uiffaq: "Fe", norse: "Fe"
+  const PROJECT_SYMBOL = {
+    nalunaq: "Au", "white-mountain": "An", tanbreez: "REE", malmbjerg: "Mo", amitsoq: "C", "gam-anorthosite": "An",
+    dundas: "Ti", citronen: "Zn", aappaluttoq: "gem", kvanefjeld: "REE", skaergaard: "Pd", sarfartoq: "Nd",
+    "black-angel": "Zn", disko: "Ni", kangerluarsuk: "Zn", isua: "Fe", motzfeldt: "Ta", storo: "Au", nanoq: "Au",
+    ivittuut: "Cr", qullissat: "coal", blyklippen: "Pb", josva: "Cu", frederik7: "Cu", "maarmorilik-marble": "Mb",
+    akuliaruseq: "C", seqi: "Ol", qaarsut: "coal", "cape-york": "Fe", uiffaq: "Fe", norse: "Fe"
   };
+  const GEM_SVG = '<svg viewBox="0 0 24 24" fill="currentColor"><path d="M6 3h12l4 6-10 12L2 9z"/></svg>';
+  const PICK_SVG = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6"><path d="M14 4c3 0 6 2 7 5-3-1-6-1-9 1M14 4 4 20"/></svg>';
+
+  function symbolHtml(p) {
+    const s = PROJECT_SYMBOL[p.id];
+    if (s === "gem") return GEM_SVG;
+    if (s === "coal" || !s) return PICK_SVG;
+    return `<span style="font-size:${s.length > 2 ? 8.5 : 10.5}px">${esc(s)}</span>`;
+  }
 
   function distKm(a, b, c, d) {
     const R = 6371, toR = Math.PI / 180;
@@ -274,17 +242,18 @@
   }
   function statusBadge(st) {
     const S = STATUS[st];
-    return `<span class="badge">${mineSvg(st, 18)}${esc(S.label)}</span>`;
+    return `<span class="badge"><span class="dot" style="background:${S.color}"></span>${esc(S.label)}</span>`;
   }
 
   /* ---------------- project pins ---------------- */
   const pinLayer = L.layerGroup();
   const pinMarkers = new Map();
   function pinIcon(p, extraClass) {
+    const S = STATUS[p.status];
     return L.divIcon({
       className: "pin-icon",
-      iconSize: [24, 24], iconAnchor: [12, 12],
-      html: `<div class="pin ${p.status} ${extraClass || ""}">${mineSvg(p.status, 24)}<div class="pin-label">${esc(shortName(p.name))} <i>${esc(PROJECT_CODE[p.id] || "")}</i></div></div>`
+      iconSize: [30, 30], iconAnchor: [15, 30],
+      html: `<div class="pin ${p.status} ${extraClass || ""}"><div class="pin-body" style="background:${S.color}"></div><div class="pin-ico">${symbolHtml(p)}</div><div class="pin-label">${esc(shortName(p.name))}</div></div>`
     });
   }
   function shortName(n) { return n.replace(/ (Rare Earth|Gold|Molybdenum|Graphite|Anorthosite|Ilmenite|Zinc|Ruby|Iron Ore|Coal|Copper|Lead-Zinc|Olivine|Marble|Niobium-Tantalum|Nickel-Copper-PGE|PGM–Gold|Zinc-Lead-Silver).*$/, "").replace(/\s*\(.*\)$/, ""); }
@@ -293,7 +262,7 @@
     state.projects.forEach(p => {
       const m = L.marker([p.lat, p.lon], { icon: pinIcon(p), riseOnHover: true, keyboard: true, title: p.name, zIndexOffset: p.status === "operating" ? 1000 : p.status === "development" ? 800 : 0 });
       m.on("click", () => select({ type: "project", id: p.id }, true));
-      m.on("mouseover", (e) => showTip(e.containerPoint || map.latLngToContainerPoint(m.getLatLng()), `<div class="ht-name">${esc(p.name)}</div><div class="ht-sub">${esc(STATUS[p.status].label)}, ${esc(p.commodities.slice(0, 3).join(", "))}</div>`));
+      m.on("mouseover", (e) => showTip(e.containerPoint || map.latLngToContainerPoint(m.getLatLng()), `<div class="ht-name">${esc(p.name)}</div><div class="ht-sub">${esc(STATUS[p.status].label)} · ${esc(p.commodities.slice(0, 3).join(", "))}</div>`));
       m.on("mouseout", hideTip);
       pinMarkers.set(p.id, m);
       pinLayer.addLayer(m);
@@ -321,30 +290,27 @@
   }
 
   /* ---------------- licences / tracts / towns ---------------- */
-  const LICENCES = {
-    exploitation: { legend: "Mining licence", label: "Mining (exploitation) licences", desc: "The right to build and run a mine, for up to 30 years", light: "#8a4522", dark: "#ffb48c", weight: 2.4, fillOpacity: 0.28 },
-    exploration:  { legend: "Exploration licence", label: "Exploration licences", desc: "The right to look for minerals in an area", light: "#192b35", dark: "#ffffff", weight: 1.2, fillOpacity: 0.05, dashArray: "5 3" },
-    "small-scale": { legend: "Small-scale licence", label: "Small-scale licences", desc: "Held by residents of Greenland", light: "#8c2350", dark: "#ff9cc4", weight: 1.6, fillOpacity: 0.2 },
-    application:  { legend: "Pending", label: "Pending applications", desc: "Not yet granted", light: "#505c5e", dark: "#d8e0df", weight: 1.4, fillOpacity: 0.05, dashArray: "2 4" }
+  const LIC_STYLE = {
+    exploitation: { color: "#ffb347", weight: 2, fillColor: "#ffb347", fillOpacity: 0.28, label: "Mining (exploitation) licences", desc: "30-year licences to build and run a mine" },
+    exploration:  { color: "#79c3ff", weight: 1.2, fillColor: "#79c3ff", fillOpacity: 0.07, dashArray: "4 3", label: "Exploration licences", desc: "Areas companies are actively exploring" },
+    "small-scale": { color: "#ff7eb6", weight: 1.5, fillColor: "#ff7eb6", fillOpacity: 0.25, label: "Small-scale licences", desc: "Local Greenlandic prospectors and gem cutters" },
+    application:  { color: "#ffffff", weight: 1.5, fillColor: "#ffffff", fillOpacity: 0.06, dashArray: "2 4", label: "Pending applications", desc: "New licences under review" }
   };
-  function licStyle(kind) {
-    const l = LICENCES[kind], color = onLight ? l.light : l.dark;
-    return { color, fillColor: color, weight: l.weight, fillOpacity: l.fillOpacity, dashArray: l.dashArray };
-  }
+  const licLayers = {};
   function buildLicences(gj) {
-    Object.keys(LICENCES).forEach(kind => {
+    Object.keys(LIC_STYLE).forEach(kind => {
       licLayers[kind] = L.geoJSON({ type: "FeatureCollection", features: gj.features.filter(f => f.properties.kind === kind) }, {
         pane: "licencePane",
-        style: () => licStyle(kind),
+        style: () => LIC_STYLE[kind],
         onEachFeature: (f, layer) => {
           const p = f.properties;
           layer.bindPopup(() => `<h4>${esc(p.owner || "Pending applicant")}</h4>
-            <dl><dt>Licence</dt><dd>${esc(p.code || "–")}</dd><dt>Type</dt><dd>${esc(LICENCES[kind].label.replace(/s$/, ""))}</dd>
+            <dl><dt>Licence</dt><dd>${esc(p.code || "–")}</dd><dt>Type</dt><dd>${esc(LIC_STYLE[kind].label.replace(/s$/, ""))}</dd>
             <dt>Status</dt><dd>${esc(p.status)}</dd><dt>Area</dt><dd>${p.area ? esc(Number(p.area).toLocaleString("en-US")) + " km²" : "–"}</dd>
             ${p.granted ? `<dt>Granted</dt><dd>${esc(p.granted)}</dd>` : ""}${p.expires ? `<dt>Expires</dt><dd>${esc(p.expires)}</dd>` : ""}
             ${!p.granted && p.applied ? `<dt>Applied</dt><dd>${esc(p.applied)}</dd>` : ""}</dl>`, { maxWidth: 300 });
-          layer.on("mouseover", () => layer.setStyle({ weight: LICENCES[kind].weight + 1.5, fillOpacity: LICENCES[kind].fillOpacity + 0.15 }));
-          layer.on("mouseout", () => layer.setStyle(licStyle(kind)));
+          layer.on("mouseover", () => layer.setStyle({ weight: (LIC_STYLE[kind].weight || 1) + 1.5, fillOpacity: Math.min(0.5, (LIC_STYLE[kind].fillOpacity || 0.1) + 0.15) }));
+          layer.on("mouseout", () => layer.setStyle(LIC_STYLE[kind]));
         }
       });
     });
@@ -357,10 +323,10 @@
       style: f => { const c = GROUPS[TRACT_GROUP[f.properties.workshop] || "industrial"].color; return { color: c, weight: 1, opacity: 0.8, fillColor: c, fillOpacity: 0.12 }; },
       onEachFeature: (f, layer) => {
         const p = f.properties;
-        layer.bindPopup(`<h4>${esc(p.workshop)} assessment, tract ${esc(p.tract)}</h4>
-          <dl><dt>Deposit type</dt><dd>${esc(p.type || "–")}</dd><dt>Assessed</dt><dd>${esc(p.year)} GEUS workshop</dd>
-          <dt>Known deposits</dt><dd>${esc(Math.round(Number(p.known) || 0))}</dd><dt>Undiscovered, estimated</dt><dd>${esc(Math.round(Number(p.undiscovered) || 0))}</dd></dl>
-          <p style="margin:8px 0 0;color:var(--muted);font-size:12px">An area whose geology GEUS judged could hold deposits of this type. The number of undiscovered deposits is an expert estimate, not a discovery.</p>
+        layer.bindPopup(`<h4>${esc(p.workshop)} potential – tract ${esc(p.tract)}</h4>
+          <dl><dt>Deposit model</dt><dd>${esc(p.type || "–")}</dd><dt>Assessed</dt><dd>${esc(p.year)} GEUS workshop</dd>
+          <dt>Known deposits</dt><dd>${esc(Math.round(Number(p.known) || 0))}</dd><dt>Undiscovered (est.)</dt><dd>${esc(Math.round(Number(p.undiscovered) || 0))}</dd></dl>
+          <p style="margin:8px 0 0;color:var(--muted);font-size:12px">GEUS mineral resource assessment: areas judged permissive for undiscovered deposits.</p>
           ${p.report ? `<p style="margin:6px 0 0"><a href="${esc(safeUrl(p.report))}" target="_blank" rel="noopener">GEUS Geology &amp; Ore report</a></p>` : ""}`, { maxWidth: 300 });
       }
     });
@@ -368,7 +334,7 @@
 
   /* ---------------- geology: provinces + ice (loaded the first time either is switched on) ---------------- */
   const GEO_CREDIT = 'Geology: <a href="https://www.geus.dk">GEUS</a>';
-  const ICE_COLOR = "#c3d8dc", ICEFREE_COLOR = "#b36b45";
+  const ICE_COLOR = "#a9dcff", ICEFREE_COLOR = "#f2b84b";
   let geology = null, geologyPromise = null;
   function loadGeology() {
     if (!geologyPromise) geologyPromise = Promise.all([getJSON(DATA + "geology.geojson"), getJSON(DATA + "geology-guide.json")])
@@ -472,16 +438,16 @@
 
   /* ---------------- layer list ---------------- */
   const LAYER_DEFS = [
-    { key: "occ", label: "Mineral occurrences (GEUS)", desc: "Every site in the GEUS database, from indications to mines", sw: "linear-gradient(90deg,#d9a92b 0 25%,#c8774a 0 50%,#7c6bb0 0 75%,#6b9445 0)", on: true, add: () => occLayer.addTo(map), remove: () => map.removeLayer(occLayer) },
-    { key: "pins", label: "Mines and projects", desc: "Operating, planned, suspended and closed", sw: "#192b35", on: true, add: () => pinLayer.addTo(map), remove: () => map.removeLayer(pinLayer) },
-    ...["exploitation", "exploration", "small-scale", "application"].map(key => {
-      const l = LICENCES[key];
-      return { key, label: l.label, desc: l.desc, sw: `${l.light}33;border:2px ${l.dashArray ? "dashed" : "solid"} ${l.light}`, on: key === "exploitation" };
-    }),
-    { key: "tracts", label: "Mineral assessment areas", desc: "Where GEUS judged that undiscovered deposits are possible", sw: "repeating-linear-gradient(45deg,#7c6bb0 0 2px,transparent 2px 5px)", on: false, add: () => tractLayer && tractLayer.addTo(map), remove: () => tractLayer && map.removeLayer(tractLayer) },
-    { key: "provinces", label: "Geological provinces", desc: "Click a region to read its age and origin", sw: "linear-gradient(90deg,#d8b3a8 0 25%,#dcc98c 0 50%,#93b5ab 0 75%,#b3a6c4 0)", on: false, add: () => toggleGeology("provinces", true), remove: () => toggleGeology("provinces", false) },
-    { key: "ice", label: "Ice cover and ice-free land", desc: "Where rock is exposed and where ice hides it", sw: `linear-gradient(90deg,${ICE_COLOR} 0 50%,${ICEFREE_COLOR} 0)`, on: false, add: () => toggleGeology("ice", true), remove: () => toggleGeology("ice", false) },
-    { key: "towns", label: "Towns and settlements", desc: "", sw: "#ffffff", on: true, add: () => { townLayer.addTo(map); updateTownVisibility(); }, remove: () => map.removeLayer(townLayer) }
+    { key: "occ", label: "Mineral occurrences (GEUS)", desc: "Every recorded deposit, prospect and showing", sw: "linear-gradient(90deg,#d9a520,#e76624,#9887ef,#0aac23,#e24d8b)", on: true, add: () => occLayer.addTo(map), remove: () => map.removeLayer(occLayer) },
+    { key: "pins", label: "Featured mines & projects", desc: "Operating, planned and historic mines", sw: "#2fd17a", on: true, add: () => pinLayer.addTo(map), remove: () => map.removeLayer(pinLayer) },
+    { key: "exploitation", label: LIC_STYLE.exploitation.label, desc: LIC_STYLE.exploitation.desc, sw: "#ffb347", on: true },
+    { key: "exploration", label: LIC_STYLE.exploration.label, desc: LIC_STYLE.exploration.desc, sw: "#79c3ff", on: false },
+    { key: "small-scale", label: LIC_STYLE["small-scale"].label, desc: LIC_STYLE["small-scale"].desc, sw: "#ff7eb6", on: false },
+    { key: "application", label: LIC_STYLE.application.label, desc: LIC_STYLE.application.desc, sw: "rgba(255,255,255,.6)", on: false },
+    { key: "tracts", label: "Mineral potential zones", desc: "GEUS assessment of undiscovered deposits", sw: "repeating-linear-gradient(45deg,#9887ef 0 3px,transparent 3px 6px)", on: false, add: () => tractLayer && tractLayer.addTo(map), remove: () => tractLayer && map.removeLayer(tractLayer) },
+    { key: "provinces", label: "Geological provinces", desc: "The big rock regions and how they formed", sw: "linear-gradient(90deg,#e58f8f 0 25%,#f0c74f 0 50%,#4fc7b5 0 75%,#a88be0 0)", on: false, add: () => toggleGeology("provinces", true), remove: () => toggleGeology("provinces", false) },
+    { key: "ice", label: "Ice cover & ice-free land", desc: "Where rock is exposed and where ice hides it", sw: `linear-gradient(90deg,${ICE_COLOR} 0 50%,${ICEFREE_COLOR} 0)`, on: false, add: () => toggleGeology("ice", true), remove: () => toggleGeology("ice", false) },
+    { key: "towns", label: "Towns & settlements", desc: "", sw: "#ffffff", on: true, add: () => { townLayer.addTo(map); updateTownVisibility(); }, remove: () => map.removeLayer(townLayer) }
   ];
   function buildLayerList() {
     const wrap = document.getElementById("layer-list");
@@ -538,7 +504,7 @@
     const wrap = document.getElementById("sig-filters");
     wrap.innerHTML = Object.entries(SIGNIFICANCE).slice().map(([k, s]) => {
       const d = Math.round(s.r * 2);
-      const ring = k === "mine-open" ? "box-shadow:0 0 0 2px #f4f2eb,0 0 0 3.5px #192b35;" : k === "mine-closed" ? "outline:1.5px dashed #192b35;outline-offset:2px;" : "";
+      const ring = k === "mine-open" ? "box-shadow:0 0 0 2px #fafaf6,0 0 0 3.5px #14191c;" : k === "mine-closed" ? "outline:1.5px dashed #14191c;outline-offset:2px;" : "";
       return `<label class="sig-row"><input type="checkbox" data-s="${k}" checked><span class="sz"><i style="width:${d}px;height:${d}px;${ring}"></i></span><span>${esc(s.label)}</span><span class="n" data-sc="${k}"></span></label>`;
     }).join("");
     wrap.addEventListener("change", e => {
@@ -590,8 +556,8 @@
     const pill = document.getElementById("count-pill");
     const filtered = state.visible.length !== state.occ.length;
     pill.innerHTML = state.time.on
-      ? `<b>${state.time.year}</b>: mines working that year are ringed`
-      : `Showing <b>${fmt(state.visible.length)}</b> of ${fmt(state.occ.length)} occurrences${filtered ? ` <button class="linkbtn" id="reset-filters">Reset filters</button>` : ""}`;
+      ? `<b>${state.time.year}</b> · mines active this year are highlighted`
+      : `Showing <b>${fmt(state.visible.length)}</b> of ${fmt(state.occ.length)} occurrences${filtered ? ` · <button class="linkbtn" id="reset-filters">reset filters</button>` : ""}`;
     const rb = document.getElementById("reset-filters");
     if (rb) rb.addEventListener("click", resetFilters);
   }
@@ -608,15 +574,14 @@
     const min = el.classList.contains("min");
     const iceOn = geology && LAYER_DEFS.some(d => d.key === "ice" && d.on);
     const swatch = (color, label) => `<div class="lg-item"><span class="lg-sw" style="background:${color}"></span>${esc(label)}</div>`;
-    const licOn = LAYER_DEFS.filter(d => LICENCES[d.key] && d.on);
+    const licOn = LAYER_DEFS.filter(d => LIC_STYLE[d.key] && d.on);
     el.innerHTML = `<div class="lg-title"><span>Legend</span><button class="linkbtn" id="lg-toggle">${min ? "Show" : "Hide"}</button></div>
       <div class="lg-body">
-        <div class="lg-grid">${Object.values(GROUPS).map(g => `<div class="lg-item">${shapeSvg(g.shape, g.color, 15)}${esc(g.short)}</div>`).join("")}</div>
-        <div class="lg-note">Larger symbols are more advanced sites, from indication to mine.</div>
-        <div class="lg-sec lg-grid">${Object.entries(STATUS).map(([k, s]) => `<div class="lg-item">${mineSvg(k, 17)}${esc(s.short)}</div>`).join("")}</div>
-        ${licOn.length ? `<div class="lg-sec lg-grid">${licOn.map(d => `<div class="lg-item"><span class="lg-sw" style="background:${d.sw}"></span>${esc(LICENCES[d.key].legend)}</div>`).join("")}</div>` : ""}
+        <div class="lg-grid">${Object.values(GROUPS).map(g => `<div class="lg-item">${shapeSvg(g.shape, g.color, 13)}${esc(g.short)}</div>`).join("")}</div>
+        <div class="lg-sec lg-grid">${Object.entries(STATUS).map(([k, s]) => `<div class="lg-item"><span class="pin-sw" style="background:${s.color}"></span>${esc(s.label.split(" /")[0].replace(" & heritage", ""))}</div>`).join("")}</div>
+        <div class="lg-sec tiny muted">Bigger symbols = more significant sites. White ring = operating mine, dashed ring = historic mine.</div>
+        ${licOn.length ? `<div class="lg-sec lg-grid">${licOn.map(d => `<div class="lg-item"><span style="width:14px;height:10px;border:1.5px solid ${LIC_STYLE[d.key].color};background:${LIC_STYLE[d.key].fillColor}33;outline:1px solid #14191c"></span>${esc(d.label.replace(" licences", "").replace("Pending ", ""))}</div>`).join("")}</div>` : ""}
         ${iceOn ? `<div class="lg-sec lg-grid">${swatch(ICE_COLOR, "Ice")}${map.hasLayer(geology.provinces) ? "" : swatch(ICEFREE_COLOR, "Ice-free land")}</div>` : ""}
-        ${geologyBase && map.hasLayer(geologyBase) ? `<div class="lg-sec">Background colours show the age of the rock. <a href="geology.html#provinces">Key to the provinces</a></div>` : ""}
       </div>`;
     el.querySelector("#lg-toggle").addEventListener("click", () => { el.classList.toggle("min"); renderLegend(); });
   }
@@ -626,7 +591,7 @@
     const sf = document.getElementById("status-filters");
     sf.innerHTML = Object.entries(STATUS).map(([k, s]) => {
       const n = state.projects.filter(p => p.status === k).length;
-      return `<button type="button" class="chip" data-st="${k}" aria-pressed="true" title="${esc(s.desc)}">${mineSvg(k, 18)}${esc(s.label)} <span class="count">${n}</span></button>`;
+      return `<button type="button" class="chip" data-st="${k}" aria-pressed="true" title="${esc(s.desc)}"><span class="dot" style="background:${s.color}"></span>${esc(s.label)} <span class="count">${n}</span></button>`;
     }).join("");
     sf.addEventListener("click", e => {
       const b = e.target.closest("[data-st]"); if (!b) return;
@@ -646,9 +611,10 @@
       const S = STATUS[p.status];
       const yrs = (p.periods || []).map(([a, b]) => `${a}–${b == null ? "today" : b}`).join(", ");
       return `<button type="button" class="pcard" data-pid="${esc(p.id)}">
-        ${mineSvg(p.status, 24)}<span><span class="pc-name">${esc(p.name)}</span>
-        <span class="pc-com">${esc(p.commodities.slice(0, 4).join(", "))}</span>
-        <span class="pc-sub">${esc(S.label)}. ${esc(p.region)}.${yrs ? ` Worked ${esc(yrs)}.` : ""}${p.planned ? ` Planned start ${esc(p.planned.year)}.` : ""}</span></span>
+        <div class="pc-top"><span class="badge"><span class="dot" style="background:${S.color}"></span>${esc(S.label)}</span></div>
+        <div class="pc-name">${esc(p.name)}</div>
+        <div class="pc-sub">${esc(p.region)}${yrs ? " · " + esc(yrs) : ""}${p.planned ? " · target " + esc(p.planned.year) : ""}</div>
+        <div class="pc-com">${esc(p.commodities.slice(0, 4).join(", "))}</div>
       </button>`;
     }).join("");
   }
@@ -671,13 +637,13 @@
     const nRes = vis.filter(o => o.res).length;
     document.getElementById("kpis").innerHTML = [
       [fmt(vis.length), "occurrences shown"],
-      [fmt(nRes), "with a listed resource or reserve"],
-      [fmt(nExploit), "mining licences"],
-      [fmt(nExplor), "exploration licences"]
+      [fmt(nRes), "with a resource estimate"],
+      [fmt(nExploit), "active mining licences"],
+      [fmt(nExplor), "active exploration licences"]
     ].map(([v, l]) => `<div class="kpi"><div class="v">${v}</div><div class="l">${l}</div></div>`).join("");
     const gc = {};
     vis.forEach(o => { gc[o.g] = (gc[o.g] || 0) + 1; });
-    const grows = Object.entries(GROUPS).map(([k, g]) => ({ label: g.short, v: gc[k] || 0, color: g.color, icon: shapeSvg(g.shape, g.color, 14), tip: g.examples })).sort((a, b) => b.v - a.v);
+    const grows = Object.entries(GROUPS).map(([k, g]) => ({ label: g.short, v: gc[k] || 0, color: g.color, icon: shapeSvg(g.shape, g.color, 11), tip: g.examples })).sort((a, b) => b.v - a.v);
     hbars(document.getElementById("chart-groups"), grows);
     const cc = new Map();
     vis.forEach(o => o.c.forEach(c => cc.set(c, (cc.get(c) || 0) + 1)));
@@ -685,7 +651,7 @@
     hbars(document.getElementById("chart-commodities"), crows);
     const oc = new Map();
     lic.filter(f => f.properties.kind === "exploration" || f.properties.kind === "exploitation").forEach(f => { const o = f.properties.owner || "Unknown"; oc.set(o, (oc.get(o) || 0) + 1); });
-    const orows = [...oc.entries()].sort((a, b) => b[1] - a[1]).slice(0, 10).map(([c, v]) => ({ label: c.replace(/ (A\/S|ApS|Ltd\.?|Limited|Inc\.?)$/i, ""), v, color: "#8a4522" }));
+    const orows = [...oc.entries()].sort((a, b) => b[1] - a[1]).slice(0, 10).map(([c, v]) => ({ label: c.replace(/ (A\/S|ApS|Ltd\.?|Limited|Inc\.?)$/i, ""), v, color: "#ffb347" }));
     hbars(document.getElementById("chart-owners"), orows);
     document.getElementById("stats-table").innerHTML = `<table><thead><tr><th>Category</th><th class="num">Occurrences</th></tr></thead><tbody>${grows.map(r => `<tr><td>${esc(r.label)}</td><td class="num">${fmt(r.v)}</td></tr>`).join("")}</tbody></table>
       <table><thead><tr><th>Commodity</th><th class="num">Occurrences</th></tr></thead><tbody>${crows.map(r => `<tr><td>${esc(r.label)}</td><td class="num">${fmt(r.v)}</td></tr>`).join("")}</tbody></table>`;
@@ -725,7 +691,7 @@
       state.hover = { type: "occ", o };
       map.getContainer().style.cursor = "pointer";
       const G = GROUPS[o.g];
-      showTip(e.containerPoint, `<div class="ht-name">${esc(o.n)}</div><div class="ht-sub">${esc(SIGNIFICANCE[o.s].label)}, ${esc(o.c.slice(0, 3).join(", "))}</div><div class="ht-sub">${esc(G.label)}</div>`);
+      showTip(e.containerPoint, `<div class="ht-name">${esc(o.n)}</div><div class="ht-sub">${esc(SIGNIFICANCE[o.s].label)} · ${esc(o.c.slice(0, 3).join(", "))}</div><div class="ht-sub">${esc(G.label)}</div>`);
     } else {
       state.hover = null;
       map.getContainer().style.cursor = "";
@@ -795,30 +761,30 @@
       .filter(x => x.o.id !== excludeId && x.d < 30).sort((a, b) => a.d - b.d).slice(0, 8);
     if (!near.length) return "";
     return `<div class="d-sec"><h3>Nearby occurrences</h3><div class="nearby">${near.map(({ o, d }) =>
-      `<button type="button" data-occ="${o.id}">${shapeSvg(GROUPS[o.g].shape, GROUPS[o.g].color, 12)}<span>${esc(o.n)} <span class="muted tiny">${esc(o.c[0] || "")}</span></span><span class="km">${d.toFixed(1)} km</span></button>`).join("")}</div></div>`;
+      `<button type="button" data-occ="${o.id}">${shapeSvg(GROUPS[o.g].shape, GROUPS[o.g].color, 12)}<span>${esc(o.n)} <span class="muted tiny">· ${esc(o.c[0] || "")}</span></span><span class="km">${d.toFixed(1)} km</span></button>`).join("")}</div></div>`;
   }
   function periodsHtml(periods, planned) {
     if ((!periods || !periods.length) && !planned) return "";
     const min = 1840, max = 2035, span = max - min;
     const bars = (periods || []).map(([a, b]) => { const s = Math.max(a, min), e = b == null ? CURRENT_YEAR : b; return `<i style="left:${((s - min) / span * 100).toFixed(1)}%;width:${Math.max(1, (e - s) / span * 100).toFixed(1)}%"></i>`; }).join("")
       + (planned ? `<i style="left:${((planned.year - min) / span * 100).toFixed(1)}%;width:${((max - planned.year) / span * 100).toFixed(1)}%;background:repeating-linear-gradient(90deg,var(--st-development) 0 4px,transparent 4px 7px)"></i>` : "");
-    const txt = (periods || []).map(([a, b]) => `${a < 1800 ? "c. " + a : a}–${b == null ? "today" : b}`).join(", ") + (planned ? `${periods && periods.length ? ", " : ""}planned start ${planned.year}` : "");
+    const txt = (periods || []).map(([a, b]) => `${a < 1800 ? "c. " + a : a}–${b == null ? "today" : b}`).join(" · ") + (planned ? `${periods && periods.length ? " · " : ""}planned start ${planned.year}` : "");
     return `<div class="d-sec"><h3>Mining periods</h3><div>${esc(txt)}</div>${periods && periods.some(p => p[0] < 1840) ? "" : `<div class="d-period"><span class="yr">1840</span><div class="bar">${bars}</div><span class="yr">2035</span></div>`}${planned && planned.note ? `<p class="muted tiny" style="margin-top:6px">${esc(planned.note)}</p>` : ""}</div>`;
   }
   function resourcesHtml(d) {
     if (!d || (!d.resources && !d.reserves)) return "";
     const rows = [].concat((d.reserves || []).map(r => ({ ...r, k: "Reserve" })), (d.resources || []).map(r => ({ ...r, k: "Resource" })));
-    return `<div class="d-sec"><h3>Resources and reserves</h3><table class="d-res">${rows.map(r => `<tr><td>${esc(r.text || "–")}</td><td>${esc(r.k)}, ${esc(r.code)}</td></tr>`).join("")}</table>
-      <p class="muted small" style="margin-top:8px">As listed by GEUS. A resource is rock that might be mined. A reserve is the part that a study has shown can be mined at a profit. Estimates marked “historic” were not made to today’s reporting codes and should not be relied on. <a href="sources.html#terms">What the terms mean</a></p></div>`;
+    return `<div class="d-sec"><h3>Resources &amp; reserves</h3><table class="d-res">${rows.map(r => `<tr><td>${esc(r.text || "–")}</td><td>${esc(r.k)} · ${esc(r.code)}</td></tr>`).join("")}</table>
+      <p class="muted tiny" style="margin-top:8px">Historic estimates are not compliant with modern reporting codes and are shown for context only.</p></div>`;
   }
   function geologyHtml(d) {
     if (!d || !d.text) return "";
-    return `<div class="d-sec d-acc"><h3>Geology, from the GEUS record</h3>${d.text.map(([k, v], i) => `<details ${i === 0 ? "open" : ""}><summary>${esc(k)}</summary><p>${esc(v)}</p></details>`).join("")}</div>`;
+    return `<div class="d-sec d-acc"><h3>Geology (GEUS)</h3>${d.text.map(([k, v], i) => `<details ${i === 0 ? "open" : ""}><summary>${esc(k)}</summary><p>${esc(v)}</p></details>`).join("")}</div>`;
   }
 
   function renderProjectDrawer(p) {
     const o = p.geusId ? state.occById.get(p.geusId) : null, co = state.companyByProject.get(p.id);
-    drawerBody.innerHTML = `${photo(images, p.photo, "d-photo")}
+    drawerBody.innerHTML = `${photo(images, "proj-" + p.id, "d-photo")}
       <div class="d-hero">
         <div class="d-badges">${statusBadge(p.status)}${groupBadge(p.group)}</div>
         <h2>${esc(p.name)}</h2>
@@ -836,7 +802,7 @@
       </dl></div>
       ${periodsHtml(p.periods, p.planned)}
       <div id="d-geus"></div>
-      ${p.sources && p.sources.length ? `<div class="d-sec"><h3>Sources</h3><div class="d-sources">${p.sources.map(s => `<a href="${esc(safeUrl(s.url))}" target="_blank" rel="noopener">${esc(s.title)}</a>`).join("")}${(p.refs || []).filter(id => references[id]).map(id => `<a href="sources.html#ref-${esc(id)}">${esc(references[id].short)}, in the bibliography</a>`).join("")}</div></div>` : ""}
+      ${p.sources && p.sources.length ? `<div class="d-sec"><h3>Sources</h3><div class="d-sources">${p.sources.map(s => `<a href="${esc(safeUrl(s.url))}" target="_blank" rel="noopener">${esc(s.title)}</a>`).join("")}</div></div>` : ""}
       ${nearbyHtml(p.lat, p.lon, p.geusId)}
       <div class="d-actions"><button class="btn small" data-zoom>Zoom here</button>${o ? `<button class="btn small" data-occ="${o.id}">Open GEUS record</button>` : ""}<button class="btn small" data-share>Copy link</button></div>`;
     if (o && o.d) loadDetails().then(d => {
@@ -851,20 +817,20 @@
     const proj = state.projects.find(p => p.geusId === o.id);
     drawerBody.innerHTML = `
       <div class="d-hero">
-        <div class="d-badges">${groupBadge(o.g)}<span class="badge">GEUS class:&nbsp;<a href="sources.html#terms">${esc(SIGNIFICANCE[o.s].label.toLowerCase())}</a></span></div>
+        <div class="d-badges">${groupBadge(o.g)}<span class="badge">${esc(SIGNIFICANCE[o.s].label)}</span></div>
         <h2>${esc(o.n)}</h2>
         ${o.p && o.p !== o.n ? `<div class="d-local">Part of ${esc(o.p)}</div>` : ""}
         <div class="d-chips">${o.c.map(c => `<button type="button" class="chip" data-filter-c="${esc(c)}" title="Show all ${esc(c)} occurrences">${esc(c)}</button>`).join("")}</div>
       </div>
-      ${proj ? `<div class="d-sec"><p>More about this site: <button class="linkbtn" data-project="${esc(proj.id)}">${esc(proj.name)}</button></p></div>` : ""}
+      ${proj ? `<div class="d-sec"><p>This site is a featured project: <button class="linkbtn" data-project="${esc(proj.id)}">${esc(proj.name)}</button></p></div>` : ""}
       <div class="d-sec"><dl class="d-meta">
         <dt>Category</dt><dd>${esc(G.label)}</dd>
-        <dt>Region</dt><dd>${esc(o.a)}${o.r && o.r !== o.a ? ", " + esc(o.r) : ""}</dd>
+        <dt>Region</dt><dd>${esc(o.a)}${o.r && o.r !== o.a ? " · " + esc(o.r) : ""}</dd>
         <dt>Coordinates</dt><dd>${fmtCoord(o.lat, o.lon)}</dd>
-        ${o.m ? `<dt>Deposit type</dt><dd>${esc(o.m)}</dd>` : ""}
+        ${o.m ? `<dt>Deposit model</dt><dd>${esc(o.m)}</dd>` : ""}
         ${o.act ? `<dt>Mining activity</dt><dd>${o.act.map(a => esc(`${a.from}${a.to && a.to !== a.from ? "–" + a.to : a.to == null ? "–present" : ""}${a.tonnage ? " (" + a.tonnage + ")" : ""}`)).join("<br>")}</dd>` : ""}
       </dl></div>
-      <div id="d-geus">${o.d ? `<div class="d-sec"><span class="spinner" style="display:inline-block;vertical-align:middle"></span> <span class="muted small">Loading GEUS geology…</span></div>` : `<div class="d-sec"><p class="muted small">GEUS records the location and commodity of this site but publishes no description.</p></div>`}</div>
+      <div id="d-geus">${o.d ? `<div class="d-sec"><span class="spinner" style="display:inline-block;vertical-align:middle"></span> <span class="muted small">Loading GEUS geology…</span></div>` : `<div class="d-sec"><p class="muted small">GEUS records the location and commodity for this site; no detailed description is published.</p></div>`}</div>
       ${nearbyHtml(o.lat, o.lon, o.id)}
       <div class="d-actions"><button class="btn small" data-zoom>Zoom here</button><button class="btn small" data-share>Copy link</button>
       <a class="btn small" href="https://data.geus.dk/greenlanddb/webresources/mineral-resources/geolfeatureid/${encodeURIComponent(o.id)}" target="_blank" rel="noopener">GEUS database</a></div>
@@ -887,7 +853,7 @@
     const s = drawerBody.querySelector("[data-share]");
     if (s) s.addEventListener("click", () => {
       const url = location.href;
-      (navigator.clipboard ? navigator.clipboard.writeText(url) : Promise.reject()).then(() => { s.textContent = "Link copied"; }, () => { s.textContent = "Copy failed"; });
+      (navigator.clipboard ? navigator.clipboard.writeText(url) : Promise.reject()).then(() => { s.textContent = "Link copied ✓"; }, () => { s.textContent = "Copy failed"; });
     });
   }
 
@@ -916,11 +882,11 @@
     res.sort((a, b) => a.score - b.score);
     searchItems = res.slice(0, 14); activeIdx = -1;
     searchBox.innerHTML = searchItems.length ? searchItems.map((r, i) => {
-      if (r.kind === "project") return `<button type="button" role="option" data-i="${i}">${mineSvg(r.p.status, 18)}<span><div class="sr-title">${esc(r.p.name)}</div><div class="sr-sub">${esc(STATUS[r.p.status].label)}, ${esc(r.p.region)}</div></span></button>`;
-      if (r.kind === "commodity") return `<button type="button" role="option" data-i="${i}"><span style="width:14px;text-align:center;color:var(--accent)">⚲</span><span><div class="sr-title">Show all ${esc(r.c)}</div><div class="sr-sub">${fmt(r.n)} occurrences. Filters the map</div></span></button>`;
+      if (r.kind === "project") return `<button type="button" role="option" data-i="${i}"><span style="width:12px;height:12px;border-radius:50%;background:${STATUS[r.p.status].color};border:1px solid #14191c;flex:none"></span><span><div class="sr-title">${esc(r.p.name)}</div><div class="sr-sub">${esc(STATUS[r.p.status].label)} · ${esc(r.p.region)}</div></span></button>`;
+      if (r.kind === "commodity") return `<button type="button" role="option" data-i="${i}"><span style="width:14px;text-align:center;color:var(--accent)">⚲</span><span><div class="sr-title">Show all ${esc(r.c)}</div><div class="sr-sub">${fmt(r.n)} occurrences · filter the map</div></span></button>`;
       if (r.kind === "town") return `<button type="button" role="option" data-i="${i}"><span class="town-dot" style="flex:none"></span><span><div class="sr-title">${esc(r.t.name)}</div><div class="sr-sub">${esc(r.t.type || "Place")}</div></span></button>`;
       const G = GROUPS[r.o.g];
-      return `<button type="button" role="option" data-i="${i}">${shapeSvg(G.shape, G.color, 13)}<span><div class="sr-title">${esc(r.o.n)}</div><div class="sr-sub">${esc(SIGNIFICANCE[r.o.s].label)}, ${esc(r.o.c.slice(0, 3).join(", "))}</div></span></button>`;
+      return `<button type="button" role="option" data-i="${i}">${shapeSvg(G.shape, G.color, 13)}<span><div class="sr-title">${esc(r.o.n)}</div><div class="sr-sub">${esc(SIGNIFICANCE[r.o.s].label)} · ${esc(r.o.c.slice(0, 3).join(", "))}</div></span></button>`;
     }).join("") : `<div class="sr-empty">Nothing found for “${esc(searchInput.value)}”.</div>`;
     searchBox.hidden = false;
   }
@@ -990,14 +956,13 @@
   const tourCard = document.getElementById("tour-card");
   function buildTours() {
     document.getElementById("tour-list").innerHTML = state.tours.map(t =>
-      `<button type="button" class="tour-item" data-tour="${esc(t.id)}"><h4>${esc(t.title)}</h4><p>${esc(t.blurb)}</p><div class="tsteps">${t.steps.length} stops</div></button>`).join("");
+      `<button type="button" class="tour-item" data-tour="${esc(t.id)}"><h4>${esc(t.title)}</h4><p>${esc(t.blurb)}</p><div class="tsteps">${t.steps.length} stops · Start tour</div></button>`).join("");
     document.getElementById("tour-list").addEventListener("click", e => { const b = e.target.closest("[data-tour]"); if (b) startTour(b.dataset.tour); });
     document.getElementById("tour-close").addEventListener("click", endTour);
     document.getElementById("tour-prev").addEventListener("click", () => tourGo(state.tour.i - 1));
     document.getElementById("tour-next").addEventListener("click", () => { if (state.tour.i >= state.tour.t.steps.length - 1) { endTour(); fitGreenland(true); } else tourGo(state.tour.i + 1); });
   }
   function startTour(id) {
-    if (state.time.on) setTime(false);
     const t = state.tours.find(x => x.id === id); if (!t) return;
     state.tour = { t, i: 0 };
     closeDrawer();
@@ -1026,7 +991,7 @@
     Object.keys(licLayers).forEach(kind => licLayers[kind].eachLayer(l => { if (codes.includes(l.feature.properties.code)) found.push({ kind, l }); }));
     if (!found.length) return;
     const b = L.latLngBounds([]);
-    found.forEach(({ kind, l }) => { setLayer(kind, true); l.setStyle({ weight: 3, fillOpacity: 0.35 }); b.extend(l.getBounds()); });
+    found.forEach(({ kind, l }) => { setLayer(kind, true); l.setStyle({ color: "#ffffff", weight: 2.5, fillOpacity: 0.3 }); b.extend(l.getBounds()); });
     map.fitBounds(b, { paddingTopLeft: [40, 70], paddingBottomRight: [40, 90], maxZoom: 9 });
     if (found.length === 1) found[0].l.openPopup();
   }
@@ -1060,10 +1025,6 @@
   veil.className = "loading-veil"; veil.innerHTML = '<span class="spinner"></span> Loading Greenland’s mineral data…';
   document.querySelector(".map-wrap").appendChild(veil);
 
-  let savedBase = null;
-  try { savedBase = localStorage.getItem("gm-background"); } catch (e) {}
-  setBasemap(BASEMAPS[savedBase] ? savedBase : "geology");
-
   Promise.all([
     getJSON(DATA + "occurrences.json"),
     getJSON(DATA + "projects.json"),
@@ -1074,10 +1035,9 @@
     getJSON(DATA + "tours.json").catch(() => []),
     getJSON(DATA + "timeline.json").catch(() => []),
     getJSON(DATA + "companies.json").catch(() => ({ companies: [] })),
-    getJSON(DATA + "images.json").catch(() => ({})),
-    getJSON(DATA + "references.json").catch(() => ({}))
-  ]).then(([occ, projects, lic, tracts, towns, meta, tours, timeline, companies, photos, refs]) => {
-    images = photos; references = refs;
+    getJSON(DATA + "images.json").catch(() => ({}))
+  ]).then(([occ, projects, lic, tracts, towns, meta, tours, timeline, companies, photos]) => {
+    images = photos;
     state.occ = occ;
     state.occById = new Map(occ.map(o => [o.id, o]));
     state.projects = projects.projects;

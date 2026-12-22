@@ -152,7 +152,7 @@
     try {
       const tl = await getJSON("data/timeline.json");
       const recent = tl.filter(t => t.sort >= 2019).sort((a, b) => b.sort - a.sort).slice(0, 5);
-      document.getElementById("milestones").innerHTML = recent.map(t => `<li><b>${esc(t.year)}. ${esc(t.title)}</b>${esc(t.text)}</li>`).join("");
+      document.getElementById("milestones").innerHTML = recent.map(t => `<li><b>${esc(t.year)} · ${esc(t.title)}</b>${esc(t.text)}</li>`).join("");
     } catch (e) { /* optional */ }
   }
 

@@ -58,6 +58,3 @@
   .tr-changes li > div { grid-column: 1 / -1; grid-row: 2; }
   .tr-changes time { order: 2; }
 }
-
-.tr-stage { align-items: center; }
-.tr-stage svg { flex: none; }
