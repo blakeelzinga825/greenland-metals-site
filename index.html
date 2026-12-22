@@ -15,23 +15,23 @@
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="theme-color" content="#08101c">
+<meta name="theme-color" content="#fafaf6">
 <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
-<link rel="preload" href="assets/fonts/inter-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/fonts/libre-franklin-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="assets/vendor/leaflet/leaflet.css">
 <link rel="stylesheet" href="assets/css/site.css">
 <link rel="stylesheet" href="assets/css/map.css">
 </head>
 <body class="map-page">
 <header class="site-nav">
-  <a class="brand" href="index.html" aria-label="Greenland Metals home"><span data-logo></span><span class="brand-name">Greenland <b>Metals</b></span></a>
+  <a class="brand" href="index.html" aria-label="Greenland Metals home"><span data-logo></span><span class="brand-name">Greenland Metals</span></a>
   <button class="nav-toggle" aria-expanded="false" aria-controls="nav-links">Menu</button>
   <nav class="nav-links" id="nav-links" aria-label="Main">
-    <a href="index.html" aria-current="page">Mineral Map</a>
+    <a href="index.html" aria-current="page">Mineral map</a>
     <a href="companies.html">Companies</a>
     <a href="tracker.html">Tracker</a>
-    <a href="news.html">In the News</a>
-    <a href="history.html">History &amp; Guide</a>
+    <a href="news.html">In the news</a>
+    <a href="history.html">History and guide</a>
     <a href="contact.html">Contact</a>
   </nav>
 </header>
@@ -40,7 +40,6 @@
   <!-- ======= Sidebar ======= -->
   <aside class="sidebar" id="sidebar" aria-label="Map explorer">
     <div class="sb-head">
-      <div class="kicker">Greenland Mineral Atlas</div>
       <h1>Natural wealth of Greenland</h1>
       <p class="sb-sub"><span id="stat-total">1,276</span> official mineral occurrences, <span id="stat-projects">30+</span> featured mines and projects, and every current mining licence.</p>
       <div class="input-wrap search">
@@ -52,7 +51,7 @@
 
     <div class="tabs" role="tablist">
       <button role="tab" aria-selected="true" data-tab="explore">Explore</button>
-      <button role="tab" aria-selected="false" data-tab="projects">Mines &amp; Projects</button>
+      <button role="tab" aria-selected="false" data-tab="projects">Mines and projects</button>
       <button role="tab" aria-selected="false" data-tab="stats">Insights</button>
       <button role="tab" aria-selected="false" data-tab="tours">Tours</button>
     </div>
@@ -154,10 +153,10 @@
 
     <!-- tour card -->
     <div class="tour-card" id="tour-card" hidden>
-      <div class="tour-head"><span class="kicker" id="tour-kicker"></span><button class="icon-btn btn small" id="tour-close" aria-label="Close tour">✕</button></div>
+      <div class="tour-head"><span class="muted small" id="tour-kicker"></span><button class="icon-btn btn small" id="tour-close" aria-label="Close tour">✕</button></div>
       <h3 id="tour-title"></h3>
       <p id="tour-text"></p>
-      <div class="tour-nav"><button class="btn small" id="tour-prev">← Back</button><span id="tour-step" class="muted tiny"></span><button class="btn small primary" id="tour-next">Next →</button></div>
+      <div class="tour-nav"><button class="btn small" id="tour-prev">Back</button><span id="tour-step" class="muted tiny"></span><button class="btn small primary" id="tour-next">Next</button></div>
     </div>
 
     <!-- hover tooltip -->

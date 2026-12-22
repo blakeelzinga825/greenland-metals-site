@@ -3,7 +3,8 @@
  */
 (function () {
   "use strict";
-  const { GROUPS, SIGNIFICANCE, STATUS, esc, safeUrl, fmt, shapePath, shapeSvg, getJSON } = window.GM;
+  const { GROUPS, SIGNIFICANCE, STATUS, esc, safeUrl, fmt, shapePath, shapeSvg, getJSON, photo } = window.GM;
+  let images = {};
 
   const CURRENT_YEAR = new Date().getFullYear();
   const GL_BOUNDS = L.latLngBounds([59.2, -74], [83.8, -11]);
@@ -237,11 +238,11 @@
   }
   function groupBadge(g) {
     const G = GROUPS[g];
-    return `<span class="badge" style="color:${G.color}">${shapeSvg(G.shape, G.color, 12)}<span style="color:var(--text-2)">${esc(G.label)}</span></span>`;
+    return `<span class="badge">${shapeSvg(G.shape, G.color, 14)}${esc(G.label)}</span>`;
   }
   function statusBadge(st) {
     const S = STATUS[st];
-    return `<span class="badge" style="color:${S.color}"><span class="dot"></span>${esc(S.label)}</span>`;
+    return `<span class="badge"><span class="dot" style="background:${S.color}"></span>${esc(S.label)}</span>`;
   }
 
   /* ---------------- project pins ---------------- */
@@ -503,7 +504,7 @@
     const wrap = document.getElementById("sig-filters");
     wrap.innerHTML = Object.entries(SIGNIFICANCE).slice().map(([k, s]) => {
       const d = Math.round(s.r * 2);
-      const ring = k === "mine-open" ? "box-shadow:0 0 0 2px #0b1220,0 0 0 3.5px #fff;" : k === "mine-closed" ? "box-shadow:0 0 0 2px #0b1220,0 0 0 3.5px rgba(255,255,255,.6);" : "";
+      const ring = k === "mine-open" ? "box-shadow:0 0 0 2px #fafaf6,0 0 0 3.5px #14191c;" : k === "mine-closed" ? "outline:1.5px dashed #14191c;outline-offset:2px;" : "";
       return `<label class="sig-row"><input type="checkbox" data-s="${k}" checked><span class="sz"><i style="width:${d}px;height:${d}px;${ring}"></i></span><span>${esc(s.label)}</span><span class="n" data-sc="${k}"></span></label>`;
     }).join("");
     wrap.addEventListener("change", e => {
@@ -579,7 +580,7 @@
         <div class="lg-grid">${Object.values(GROUPS).map(g => `<div class="lg-item">${shapeSvg(g.shape, g.color, 13)}${esc(g.short)}</div>`).join("")}</div>
         <div class="lg-sec lg-grid">${Object.entries(STATUS).map(([k, s]) => `<div class="lg-item"><span class="pin-sw" style="background:${s.color}"></span>${esc(s.label.split(" /")[0].replace(" & heritage", ""))}</div>`).join("")}</div>
         <div class="lg-sec tiny muted">Bigger symbols = more significant sites. White ring = operating mine, dashed ring = historic mine.</div>
-        ${licOn.length ? `<div class="lg-sec lg-grid">${licOn.map(d => `<div class="lg-item"><span style="width:14px;height:10px;border:1.5px solid ${LIC_STYLE[d.key].color};background:${LIC_STYLE[d.key].fillColor}33;border-radius:2px"></span>${esc(d.label.replace(" licences", "").replace("Pending ", ""))}</div>`).join("")}</div>` : ""}
+        ${licOn.length ? `<div class="lg-sec lg-grid">${licOn.map(d => `<div class="lg-item"><span style="width:14px;height:10px;border:1.5px solid ${LIC_STYLE[d.key].color};background:${LIC_STYLE[d.key].fillColor}33;outline:1px solid #14191c"></span>${esc(d.label.replace(" licences", "").replace("Pending ", ""))}</div>`).join("")}</div>` : ""}
         ${iceOn ? `<div class="lg-sec lg-grid">${swatch(ICE_COLOR, "Ice")}${map.hasLayer(geology.provinces) ? "" : swatch(ICEFREE_COLOR, "Ice-free land")}</div>` : ""}
       </div>`;
     el.querySelector("#lg-toggle").addEventListener("click", () => { el.classList.toggle("min"); renderLegend(); });
@@ -610,10 +611,10 @@
       const S = STATUS[p.status];
       const yrs = (p.periods || []).map(([a, b]) => `${a}–${b == null ? "today" : b}`).join(", ");
       return `<button type="button" class="pcard" data-pid="${esc(p.id)}">
-        <div class="pc-top"><span class="pc-status" style="color:${S.color}">● ${esc(S.label)}</span></div>
+        <div class="pc-top"><span class="badge"><span class="dot" style="background:${S.color}"></span>${esc(S.label)}</span></div>
         <div class="pc-name">${esc(p.name)}</div>
         <div class="pc-sub">${esc(p.region)}${yrs ? " · " + esc(yrs) : ""}${p.planned ? " · target " + esc(p.planned.year) : ""}</div>
-        <div class="pc-com">${p.commodities.slice(0, 4).map(c => `<span>${esc(c)}</span>`).join("")}</div>
+        <div class="pc-com">${esc(p.commodities.slice(0, 4).join(", "))}</div>
       </button>`;
     }).join("");
   }
@@ -690,7 +691,7 @@
       state.hover = { type: "occ", o };
       map.getContainer().style.cursor = "pointer";
       const G = GROUPS[o.g];
-      showTip(e.containerPoint, `<div class="ht-name">${esc(o.n)}</div><div class="ht-sub">${esc(SIGNIFICANCE[o.s].label)} · ${esc(o.c.slice(0, 3).join(", "))}</div><div class="ht-sub" style="color:${G.color}">${esc(G.label)}</div>`);
+      showTip(e.containerPoint, `<div class="ht-name">${esc(o.n)}</div><div class="ht-sub">${esc(SIGNIFICANCE[o.s].label)} · ${esc(o.c.slice(0, 3).join(", "))}</div><div class="ht-sub">${esc(G.label)}</div>`);
     } else {
       state.hover = null;
       map.getContainer().style.cursor = "";
@@ -783,25 +784,25 @@
 
   function renderProjectDrawer(p) {
     const o = p.geusId ? state.occById.get(p.geusId) : null, co = state.companyByProject.get(p.id);
-    drawerBody.innerHTML = `
+    drawerBody.innerHTML = `${photo(images, "proj-" + p.id, "d-photo")}
       <div class="d-hero">
         <div class="d-badges">${statusBadge(p.status)}${groupBadge(p.group)}</div>
         <h2>${esc(p.name)}</h2>
         ${p.local ? `<div class="d-local">${esc(p.local)}</div>` : ""}
-        <div class="d-chips">${p.commodities.map(c => `<span class="chip">${esc(c)}</span>`).join("")}</div>
+        <div class="facts-row">${esc(p.commodities.join(", "))}</div>
       </div>
       <div class="d-sec"><p>${esc(p.summary)}</p></div>
       ${p.facts && p.facts.length ? `<div class="d-sec"><h3>Key facts</h3><ul class="d-facts">${p.facts.map(f => `<li>${esc(f)}</li>`).join("")}</ul></div>` : ""}
       <div class="d-sec"><h3>At a glance</h3><dl class="d-meta">
         <dt>Location</dt><dd>${esc(p.region)}</dd>
         <dt>Coordinates</dt><dd>${fmtCoord(p.lat, p.lon)}${p.approx ? " (approx.)" : ""}</dd>
-        ${p.operator ? `<dt>Company</dt><dd>${esc(p.operator)}${co ? `<br><a href="company.html?id=${encodeURIComponent(co.id)}">Company profile and contacts →</a>` : ""}</dd>` : ""}
+        ${p.operator ? `<dt>Company</dt><dd>${esc(p.operator)}${co ? `<br><a href="company.html?id=${encodeURIComponent(co.id)}">Company profile and contacts</a>` : ""}</dd>` : ""}
         ${p.licence ? `<dt>Licence</dt><dd>${esc(p.licence)}</dd>` : ""}
         ${o ? `<dt>Deposit type</dt><dd>${esc(o.m || "–")}</dd>` : ""}
       </dl></div>
       ${periodsHtml(p.periods, p.planned)}
       <div id="d-geus"></div>
-      ${p.sources && p.sources.length ? `<div class="d-sec"><h3>Sources</h3><div class="d-sources">${p.sources.map(s => `<a href="${esc(safeUrl(s.url))}" target="_blank" rel="noopener">${esc(s.title)} ↗</a>`).join("")}</div></div>` : ""}
+      ${p.sources && p.sources.length ? `<div class="d-sec"><h3>Sources</h3><div class="d-sources">${p.sources.map(s => `<a href="${esc(safeUrl(s.url))}" target="_blank" rel="noopener">${esc(s.title)}</a>`).join("")}</div></div>` : ""}
       ${nearbyHtml(p.lat, p.lon, p.geusId)}
       <div class="d-actions"><button class="btn small" data-zoom>Zoom here</button>${o ? `<button class="btn small" data-occ="${o.id}">Open GEUS record</button>` : ""}<button class="btn small" data-share>Copy link</button></div>`;
     if (o && o.d) loadDetails().then(d => {
@@ -821,9 +822,9 @@
         ${o.p && o.p !== o.n ? `<div class="d-local">Part of ${esc(o.p)}</div>` : ""}
         <div class="d-chips">${o.c.map(c => `<button type="button" class="chip" data-filter-c="${esc(c)}" title="Show all ${esc(c)} occurrences">${esc(c)}</button>`).join("")}</div>
       </div>
-      ${proj ? `<div class="d-sec"><p>This site is a featured project: <button class="linkbtn" data-project="${esc(proj.id)}">${esc(proj.name)} →</button></p></div>` : ""}
+      ${proj ? `<div class="d-sec"><p>This site is a featured project: <button class="linkbtn" data-project="${esc(proj.id)}">${esc(proj.name)}</button></p></div>` : ""}
       <div class="d-sec"><dl class="d-meta">
-        <dt>Category</dt><dd style="color:${G.color}">${esc(G.label)}</dd>
+        <dt>Category</dt><dd>${esc(G.label)}</dd>
         <dt>Region</dt><dd>${esc(o.a)}${o.r && o.r !== o.a ? " · " + esc(o.r) : ""}</dd>
         <dt>Coordinates</dt><dd>${fmtCoord(o.lat, o.lon)}</dd>
         ${o.m ? `<dt>Deposit model</dt><dd>${esc(o.m)}</dd>` : ""}
@@ -832,7 +833,7 @@
       <div id="d-geus">${o.d ? `<div class="d-sec"><span class="spinner" style="display:inline-block;vertical-align:middle"></span> <span class="muted small">Loading GEUS geology…</span></div>` : `<div class="d-sec"><p class="muted small">GEUS records the location and commodity for this site; no detailed description is published.</p></div>`}</div>
       ${nearbyHtml(o.lat, o.lon, o.id)}
       <div class="d-actions"><button class="btn small" data-zoom>Zoom here</button><button class="btn small" data-share>Copy link</button>
-      <a class="btn small" href="https://data.geus.dk/greenlanddb/webresources/mineral-resources/geolfeatureid/${encodeURIComponent(o.id)}" target="_blank" rel="noopener">GEUS database ↗</a></div>
+      <a class="btn small" href="https://data.geus.dk/greenlanddb/webresources/mineral-resources/geolfeatureid/${encodeURIComponent(o.id)}" target="_blank" rel="noopener">GEUS database</a></div>
       <div class="d-sec tiny muted" style="border:0">Source: GEUS, Greenland Mineral Occurrence Map (GMOM).</div>`;
     if (o.d) loadDetails().then(d => {
       if (!state.selected || state.selected.id !== o.id) return;
@@ -881,7 +882,7 @@
     res.sort((a, b) => a.score - b.score);
     searchItems = res.slice(0, 14); activeIdx = -1;
     searchBox.innerHTML = searchItems.length ? searchItems.map((r, i) => {
-      if (r.kind === "project") return `<button type="button" role="option" data-i="${i}"><span style="width:12px;height:12px;border-radius:50%;background:${STATUS[r.p.status].color};border:2px solid #fff;flex:none"></span><span><div class="sr-title">${esc(r.p.name)}</div><div class="sr-sub">${esc(STATUS[r.p.status].label)} · ${esc(r.p.region)}</div></span></button>`;
+      if (r.kind === "project") return `<button type="button" role="option" data-i="${i}"><span style="width:12px;height:12px;border-radius:50%;background:${STATUS[r.p.status].color};border:1px solid #14191c;flex:none"></span><span><div class="sr-title">${esc(r.p.name)}</div><div class="sr-sub">${esc(STATUS[r.p.status].label)} · ${esc(r.p.region)}</div></span></button>`;
       if (r.kind === "commodity") return `<button type="button" role="option" data-i="${i}"><span style="width:14px;text-align:center;color:var(--accent)">⚲</span><span><div class="sr-title">Show all ${esc(r.c)}</div><div class="sr-sub">${fmt(r.n)} occurrences · filter the map</div></span></button>`;
       if (r.kind === "town") return `<button type="button" role="option" data-i="${i}"><span class="town-dot" style="flex:none"></span><span><div class="sr-title">${esc(r.t.name)}</div><div class="sr-sub">${esc(r.t.type || "Place")}</div></span></button>`;
       const G = GROUPS[r.o.g];
@@ -955,7 +956,7 @@
   const tourCard = document.getElementById("tour-card");
   function buildTours() {
     document.getElementById("tour-list").innerHTML = state.tours.map(t =>
-      `<button type="button" class="tour-item" data-tour="${esc(t.id)}"><h4>${esc(t.title)}</h4><p>${esc(t.blurb)}</p><div class="tsteps">${t.steps.length} stops · Start tour →</div></button>`).join("");
+      `<button type="button" class="tour-item" data-tour="${esc(t.id)}"><h4>${esc(t.title)}</h4><p>${esc(t.blurb)}</p><div class="tsteps">${t.steps.length} stops · Start tour</div></button>`).join("");
     document.getElementById("tour-list").addEventListener("click", e => { const b = e.target.closest("[data-tour]"); if (b) startTour(b.dataset.tour); });
     document.getElementById("tour-close").addEventListener("click", endTour);
     document.getElementById("tour-prev").addEventListener("click", () => tourGo(state.tour.i - 1));
@@ -977,7 +978,7 @@
     document.getElementById("tour-text").textContent = s.text;
     document.getElementById("tour-step").textContent = `${i + 1} / ${t.steps.length}`;
     document.getElementById("tour-prev").disabled = i === 0;
-    document.getElementById("tour-next").textContent = i === t.steps.length - 1 ? "Finish ✓" : "Next →";
+    document.getElementById("tour-next").textContent = i === t.steps.length - 1 ? "Finish" : "Next";
     const lat = p ? p.lat : s.lat, lon = p ? p.lon : s.lon;
     if (p) { state.selected = { type: "project", id: p.id }; refreshPins(); }
     map.flyTo([lat, lon], s.zoom || 8, { duration: 1.6 });
@@ -1033,8 +1034,10 @@
     getJSON(DATA + "meta.json").catch(() => ({})),
     getJSON(DATA + "tours.json").catch(() => []),
     getJSON(DATA + "timeline.json").catch(() => []),
-    getJSON(DATA + "companies.json").catch(() => ({ companies: [] }))
-  ]).then(([occ, projects, lic, tracts, towns, meta, tours, timeline, companies]) => {
+    getJSON(DATA + "companies.json").catch(() => ({ companies: [] })),
+    getJSON(DATA + "images.json").catch(() => ({}))
+  ]).then(([occ, projects, lic, tracts, towns, meta, tours, timeline, companies, photos]) => {
+    images = photos;
     state.occ = occ;
     state.occById = new Map(occ.map(o => [o.id, o]));
     state.projects = projects.projects;

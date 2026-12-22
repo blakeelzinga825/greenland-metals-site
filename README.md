@@ -1,12 +1,12 @@
 # Greenland Metals — Mineral Atlas, News Desk & History Guide
 
-A complete, static website for **greenlandmetals.com** with three pages:
+A complete, static website for **greenlandmetals.com** with these pages:
 
 | Page | File | What it does |
 |---|---|---|
 | **Mineral Map** | `index.html` | Interactive map of Greenland with all 1,276 official GEUS mineral occurrences (metals, minerals, gemstones, energy minerals, industrial rocks), 31 featured mines and projects (operating, licensed, advanced, suspended, historic), every current mining/exploration licence, GEUS mineral-potential zones, towns, search, filters, statistics, a "time travel" slider (1850–2030) and guided tours. |
 | **In the News** | `news.html` | Auto-updating headline desk: topics (rare earths, critical minerals, gold & gems, uranium, geopolitics, licences, companies, environment), search, project tags that link to the map, coverage chart. |
-| **History & Guide** | `history.html` | 4,500-year mining timeline, a 16-mineral guide, a geology primer, how licensing works, FAQ. |
+| **History and guide** | `history.html` | A geological map of Greenland, a 4,500-year mining timeline with photos, a 16-mineral guide, a geology primer, how licensing works, FAQ. |
 | **Licence tracker** | `tracker.html` | Licences near their end date and what happened to them, a log of register changes (granted, extended, expired, new holder), and the stage and licence of every current project. |
 | **Contact** | `contact.html` | Contact form delivered by Formspree (the form ID is in the form's `action`), plus a LinkedIn link. `?topic=advertise`, `domain`, `correction` or `company` preselects the subject. |
 
@@ -51,6 +51,8 @@ Even without any automation the news page still shows fresh stories: each visito
 | Geological province and ice popups (text, colours, linked projects) | `data/geology-guide.json` |
 | Hand-picked "key story" headlines (always kept) | `data/news-seed.json` |
 | Google sitemap (add a line for every new page or company profile) | `sitemap.xml` |
+| Photos, captions and photo credits | `data/images.json`, files in `assets/img/photos/` |
+| Colours, fonts and shared styles | top of `assets/css/site.css` |
 | Link preview pictures (1200 × 630) | `assets/img/share/` |
 | News search terms and RSS feeds | top of `scripts/update_news.py` (`GDELT_QUERIES`, `FEEDS`) |
 
@@ -66,6 +68,8 @@ python3 scripts/update_news.py         # headlines
 
 The geology layers (`data/geology.geojson`) do not change over time. Rebuild them only to change the borders, with `scripts/build_geology_layers.py` (the extra Python packages are listed at the top of the file).
 
+The map picture at the top of the History page (`data/survey-map.svg`) is redrawn by those first two scripts, or by hand with `python3 scripts/build_survey_map.py`.
+
 The tracker compares each check with the newest file in `data/licence-snapshots/`, so keep that folder. The GEUS server sometimes answers with the wrong layer; the script checks every reply and leaves the old data in place if it can't get a clean one. If more than 40% of licences disappear at once it stops, and `--force` accepts the result. Tests: `python3 -m unittest discover tests`.
 
 To preview locally: `python3 -m http.server 8000` in this folder, then open http://localhost:8000 (opening the HTML file directly won't load the data).
@@ -80,6 +84,7 @@ To preview locally: `python3 -m http.server 8000` in this folder, then open http
 * **Headlines:** the GDELT Project DOC 2.0 API and publisher RSS feeds. Only titles and links are shown; every story links to its publisher.
 * **Map tiles:** Esri World Imagery / Topographic / Ocean basemaps. Esri basemaps require attribution and are subject to Esri's terms of use; for a commercial or high-traffic site, consider an Esri developer account, MapTiler or Stadia Maps (change the URLs at the top of `assets/js/map.js`).
 * **Dark basemap:** `data/basemap-dark.geojson`, hosted with the site and built by `scripts/build_dark_basemap.py`. Coastline © OpenStreetMap contributors, under the [Open Database License](https://opendatacommons.org/licenses/odbl/1-0/); keep the attribution on the map page. Ice and distant land: Natural Earth (public domain) and GEUS.
-* **Libraries & fonts (bundled):** Leaflet 1.9.4 (BSD-2), Inter and Fraunces (SIL Open Font License).
+* **Libraries & fonts (bundled):** Leaflet 1.9.4 (BSD-2), Besley and Libre Franklin (SIL Open Font License).
+* **Photos:** Wikimedia Commons. Each one keeps its author and licence in `data/images.json` and shows them in its caption. Several licences require this, so keep the credits.
 
 The site is educational and not investment advice. Project statuses were current as of December 2026; review `data/projects.json` periodically.

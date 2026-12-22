@@ -1,0 +1,98 @@
+{
+ "hero-news": {
+  "file": "hero-news.jpg",
+  "alt": "The port of Nuuk, Greenland's capital.",
+  "author": "Quintin Soloviev",
+  "license": "CC BY 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by/4.0",
+  "source": "https://commons.wikimedia.org/wiki/File:Port_of_Nuuk_(SIKUKI_-_Nuuk_Harbour_AS).jpg"
+ },
+ "hero-history": {
+  "file": "hero-history.jpg",
+  "alt": "An abandoned house in Ivittuut, South Greenland. The town mined cryolite from 1854 to 1987.",
+  "author": "Karlbrix",
+  "license": "CC BY-SA 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+  "source": "https://commons.wikimedia.org/wiki/File:Ivittuut_forladte_mineby.jpg"
+ },
+ "min-rare-earth-elements": {
+  "file": "min-rare-earth-elements.jpg",
+  "alt": "Eudialyte, a rare earth ore.",
+  "author": "Modris Baum",
+  "license": "Public domain",
+  "licenseUrl": "",
+  "source": "https://commons.wikimedia.org/wiki/File:Eudialyte-551914.jpg"
+ },
+ "min-gold": {
+  "file": "min-gold.jpg",
+  "alt": "Native gold.",
+  "author": "Robert M. Lavinsky",
+  "license": "CC BY-SA 3.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+  "source": "https://commons.wikimedia.org/wiki/File:Gold-37917.jpg"
+ },
+ "min-graphite": {
+  "file": "min-graphite.jpg",
+  "alt": "Flakes of graphite in rock.",
+  "author": "Robert M. Lavinsky",
+  "license": "CC BY-SA 3.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+  "source": "https://commons.wikimedia.org/wiki/File:Graphite-208904.jpg"
+ },
+ "min-cryolite": {
+  "file": "min-cryolite.jpg",
+  "alt": "Cryolite from Ivittuut.",
+  "author": "Didier Descouens",
+  "license": "CC BY-SA 3.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+  "source": "https://commons.wikimedia.org/wiki/File:816-_Ivigtut_-_cryolite.jpg"
+ },
+ "min-tugtupite": {
+  "file": "min-tugtupite.jpg",
+  "alt": "Pink tugtupite.",
+  "author": "Géry PARENT",
+  "license": "CC BY-SA 3.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+  "source": "https://commons.wikimedia.org/wiki/File:Tugtupite_1.jpeg"
+ },
+ "tl-1818": {
+  "file": "tl-1818.jpg",
+  "alt": "A cut slab of the Cape York iron meteorite.",
+  "author": "Daderot",
+  "license": "CC0",
+  "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+  "source": "https://commons.wikimedia.org/wiki/File:Cape_York_meteorite,_Greenland_-_University_of_Arizona_Mineral_Museum_-_University_of_Arizona_-_Tucson,_AZ_-_DSC08511.jpg"
+ },
+ "tl-1854": {
+  "file": "tl-1854.jpg",
+  "alt": "Ivittuut from the water, in an undated historic photo.",
+  "author": "Yoka donation",
+  "license": "Public domain",
+  "licenseUrl": "",
+  "source": "https://commons.wikimedia.org/wiki/File:Cryolite_mine_ivgtut_greenland.jpg"
+ },
+ "tl-1897": {
+  "file": "tl-1897.jpg",
+  "alt": "Ahnighito at the American Museum of Natural History, New York.",
+  "author": "Mike Cassano",
+  "license": "CC BY 2.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+  "source": "https://commons.wikimedia.org/wiki/File:Ahnighito_AMNH,_34_tons_meteorite.jpg"
+ },
+ "proj-kvanefjeld": {
+  "file": "proj-kvanefjeld.jpg",
+  "alt": "Narsaq, the town near Kvanefjeld.",
+  "author": "Algkalv",
+  "license": "CC BY-SA 3.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+  "source": "https://commons.wikimedia.org/wiki/File:Narsaq-from-Qaaqarsuaq.jpg"
+ },
+ "proj-ivittuut": {
+  "file": "hero-history.jpg",
+  "alt": "An abandoned house in Ivittuut.",
+  "author": "Karlbrix",
+  "license": "CC BY-SA 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+  "source": "https://commons.wikimedia.org/wiki/File:Ivittuut_forladte_mineby.jpg"
+ }
+}

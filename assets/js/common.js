@@ -71,12 +71,13 @@
       case "hexagon": { const a = []; for (let i = 0; i < 6; i++) { const t = Math.PI / 3 * i + Math.PI / 6; a.push([c + r * 1.05 * Math.cos(t), c + r * 1.05 * Math.sin(t)]); } d = pts(a); break; }
       case "star": { const a = []; for (let i = 0; i < 10; i++) { const t = -Math.PI / 2 + Math.PI / 5 * i; const rr = i % 2 ? r * 0.55 : r * 1.35; a.push([c + rr * Math.cos(t), c + rr * Math.sin(t)]); } d = pts(a); break; }
       case "sparkle": { const a = []; for (let i = 0; i < 8; i++) { const t = -Math.PI / 2 + Math.PI / 4 * i; const rr = i % 2 ? r * 0.42 : r * 1.35; a.push([c + rr * Math.cos(t), c + rr * Math.sin(t)]); } d = pts(a); break; }
-      default: return `<svg width="${size}" height="${size}" viewBox="0 0 ${size} ${size}" aria-hidden="true"><circle cx="${c}" cy="${c}" r="${r}" fill="${color}" stroke="${stroke || "rgba(0,0,0,.55)"}" stroke-width="1"/></svg>`;
+      default: return `<svg width="${size}" height="${size}" viewBox="0 0 ${size} ${size}" aria-hidden="true"><circle cx="${c}" cy="${c}" r="${r}" fill="${color}" stroke="${stroke || "#14191c"}" stroke-width="1"/></svg>`;
     }
-    return `<svg width="${size}" height="${size}" viewBox="0 0 ${size} ${size}" aria-hidden="true"><path d="${d}" fill="${color}" stroke="${stroke || "rgba(0,0,0,.55)"}" stroke-width="1" stroke-linejoin="round"/></svg>`;
+    return `<svg width="${size}" height="${size}" viewBox="0 0 ${size} ${size}" aria-hidden="true"><path d="${d}" fill="${color}" stroke="${stroke || "#14191c"}" stroke-width="1" stroke-linejoin="round"/></svg>`;
   }
 
-  const LOGO = `<svg viewBox="0 0 32 32" aria-hidden="true"><defs><linearGradient id="lg-gm" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#b9e2ff"/><stop offset="1" stop-color="#4a9be0"/></linearGradient></defs><path d="M16 2.5 28.5 9.6v12.8L16 29.5 3.5 22.4V9.6Z" fill="none" stroke="url(#lg-gm)" stroke-width="1.8"/><path d="M9 19.5l4.2-6.4 3 4 2.6-3.6L23 19.5Z" fill="#e0b04f"/><circle cx="20.6" cy="10.8" r="1.6" fill="#b9e2ff"/></svg>`;
+  /* a small map sheet: Greenland's dark coastal strip around the white ice */
+  const LOGO = `<svg viewBox="0 0 78 116" aria-hidden="true"><rect x="2" y="2" width="74" height="112" fill="#9fcbd8" stroke="#14191c" stroke-width="4"/><path fill="#14191c" d="M43 8L58 13L55 26L63 47L66 60L54 74L41 86L36 103L32 108L23 99L18 79L22 48L17 33L11 27L13 22L26 12Z"/><path fill="#fff" d="M42 19L47 24L46 38L53 52L52 61L42 71L33 83L30 92L26 78L31 50L26 34L22 28L30 20Z"/></svg>`;
 
   function initNav() {
     document.querySelectorAll("[data-logo]").forEach(el => { el.innerHTML = LOGO; });
@@ -98,6 +99,15 @@
     return date.toLocaleDateString("en-GB", { day: "numeric", month: "short", year: "numeric" });
   }
 
-  global.GM = { GROUPS, SIGNIFICANCE, STATUS, esc, safeUrl, fmt, shapePath, shapeSvg, initNav, getJSON, timeAgo, LOGO };
+  /* Photo with caption and licence credit. key = an entry in data/images.json */
+  function photo(images, key, cls) {
+    const i = images[key];
+    if (!i) return "";
+    const licence = i.licenseUrl ? `<a href="${esc(safeUrl(i.licenseUrl))}" target="_blank" rel="noopener">${esc(i.license)}</a>` : esc(i.license);
+    return `<figure class="${cls || ""}"><img class="photo-${esc(key)}" src="assets/img/photos/${esc(i.file)}" alt="${esc(i.alt)}" loading="lazy">
+      <figcaption>${esc(i.alt)} Photo: <a href="${esc(safeUrl(i.source))}" target="_blank" rel="noopener">${esc(i.author)}</a>, ${licence}.</figcaption></figure>`;
+  }
+
+  global.GM = { GROUPS, SIGNIFICANCE, STATUS, esc, safeUrl, fmt, shapePath, shapeSvg, initNav, getJSON, timeAgo, photo, LOGO };
   document.addEventListener("DOMContentLoaded", initNav);
 })(window);

@@ -1,57 +1,52 @@
 /* History timeline + mineral guide */
 (function () {
   "use strict";
-  const { GROUPS, esc, fmt, getJSON } = window.GM;
+  const { GROUPS, esc, fmt, getJSON, photo } = window.GM;
   const ERAS = [
-    { id: "all", label: "All eras" },
-    { id: "ancient", label: "Ancient & Norse" },
-    { id: "colonial", label: "Colonial era" },
-    { id: "industrial", label: "Industrial age" },
-    { id: "modern", label: "Post-war" },
-    { id: "selfrule", label: "Self-rule era" }
+    { id: "ancient", label: "Ancient and Norse", photos: ["tl-1818"] },
+    { id: "colonial", label: "Colonial era", photos: [] },
+    { id: "industrial", label: "Industrial age", photos: ["tl-1854", "tl-1897"] },
+    { id: "modern", label: "Post-war", photos: ["proj-kvanefjeld"] },
+    { id: "selfrule", label: "Self-rule era", photos: ["hero-news"] }
   ];
-  const ERA_LABEL = Object.fromEntries(ERAS.map(e => [e.id, e.label]));
-  let timeline = [], era = "all";
+  /* minerals shown with a photo, by name in data/minerals-guide.json */
+  const PLATES = {
+    "Rare earth elements": "min-rare-earth-elements", "Gold": "min-gold", "Graphite": "min-graphite",
+    "Cryolite": "min-cryolite", "Tugtupite": "min-tugtupite"
+  };
+  const NEWS_TOPIC = { critical: "rare-earths", precious: "gold-precious", gem: "gold-precious", energy: "uranium" };
+  const $ = id => document.getElementById(id);
 
-  function renderTimeline() {
-    document.getElementById("eras").innerHTML = ERAS.map(e => `<button type="button" class="chip" data-era="${e.id}" aria-pressed="${era === e.id}">${esc(e.label)}</button>`).join("");
-    document.getElementById("tl").innerHTML = timeline.filter(t => era === "all" || t.era === era).map(t => `
-      <li class="tl-item"><div class="tl-year">${esc(t.year)}</div><div class="tl-dot"></div>
-        <div class="tl-card"><h3>${esc(t.title)}<span class="era">${esc(ERA_LABEL[t.era] || "")}</span></h3><p>${esc(t.text)}</p>
-        ${t.place ? `<a class="onmap" href="index.html#project=${encodeURIComponent(t.place)}">On the map →</a>` : ""}</div></li>`).join("");
+  const event = t => `<li><time>${esc(t.year)}</time><p><b>${esc(t.title)}.</b> ${esc(t.text)}${t.place ? ` <a class="nw" href="index.html#project=${encodeURIComponent(t.place)}">See it on the map</a>` : ""}</p></li>`;
+
+  function mineral(m, n) {
+    return `<h3>${esc(m.name)}</h3><p class="cls">${esc(GROUPS[m.group].label)}${n ? `, ${fmt(n)} mapped` : ""}</p>
+      <p>${esc(m.what)}</p><p><b>Used for:</b> ${esc(m.uses)}</p><p><b>In Greenland:</b> ${esc(m.greenland)}</p>
+      <p class="go">${n ? `<a href="index.html#mineral=${encodeURIComponent(m.filter)}">${n === 1 ? "Show it" : "Show all " + fmt(n)} on the map</a>` : ""}${m.project ? `<a href="index.html#project=${encodeURIComponent(m.project)}">Key site</a>` : ""}<a href="news.html?topic=${NEWS_TOPIC[m.group] || "critical-minerals"}">News</a></p>`;
   }
-  document.getElementById("eras").addEventListener("click", e => { const b = e.target.closest("[data-era]"); if (b) { era = b.dataset.era; renderTimeline(); } });
 
   Promise.all([
     getJSON("data/timeline.json"),
     getJSON("data/minerals-guide.json"),
     getJSON("data/occurrences.json").catch(() => []),
     getJSON("data/projects.json").catch(() => ({ projects: [] })),
-    getJSON("data/licences.geojson").catch(() => ({ features: [] }))
-  ]).then(([tl, guide, occ, proj, lic]) => {
-    timeline = tl.sort((a, b) => a.sort - b.sort);
-    renderTimeline();
+    getJSON("data/licences.geojson").catch(() => ({ features: [] })),
+    getJSON("data/images.json").catch(() => ({}))
+  ]).then(([tl, guide, occ, proj, lic, images]) => {
+    tl.sort((a, b) => a.sort - b.sort);
+    $("tl").innerHTML = ERAS.map(e => `<div class="era"><div><h3>${esc(e.label)}</h3><aside>${e.photos.map(k => photo(images, k)).join("")}</aside></div>
+      <ol>${tl.filter(t => t.era === e.id).map(event).join("")}</ol></div>`).join("");
 
     const counts = new Map();
     occ.forEach(o => o.c.forEach(c => counts.set(c, (counts.get(c) || 0) + 1)));
-    document.getElementById("mgrid").innerHTML = guide.map(m => {
-      const g = GROUPS[m.group];
-      const n = m.filter ? counts.get(m.filter) || 0 : 0;
-      return `<article class="mcard" style="--c:${g.color}">
-        <div class="mtop"><div class="sym">${esc(m.symbol)}</div><div><h3>${esc(m.name)}</h3><div class="mgroup">${esc(g.label)}${n ? ` · ${fmt(n)} mapped occurrences` : ""}</div></div></div>
-        <p>${esc(m.what)}</p><p><b>Used for:</b> ${esc(m.uses)}</p><p><b>In Greenland:</b> ${esc(m.greenland)}</p>
-        <div class="mlinks">${m.filter && n ? `<a class="btn small" href="index.html#mineral=${encodeURIComponent(m.filter)}">${n === 1 ? "Show on map" : "Show all " + fmt(n) + " on map"}</a>` : ""}${m.project ? `<a class="btn small" href="index.html#project=${encodeURIComponent(m.project)}">Key site →</a>` : ""}<a class="btn small" href="news.html?topic=${m.group === "critical" ? "rare-earths" : m.group === "precious" || m.group === "gem" ? "gold-precious" : m.group === "energy" ? "uranium" : "critical-minerals"}">News</a></div>
-      </article>`;
-    }).join("");
+    const n = m => m.filter ? counts.get(m.filter) || 0 : 0;
+    $("plates").innerHTML = guide.filter(m => PLATES[m.name]).map(m => `<article class="min">${photo(images, PLATES[m.name])}<div>${mineral(m, n(m))}</div></article>`).join("");
+    $("mlist").innerHTML = guide.filter(m => !PLATES[m.name]).map(m => `<article class="min">${mineral(m, n(m))}</article>`).join("");
 
-    const P = proj.projects || [];
-    const nExploit = lic.features.filter(f => f.properties.kind === "exploitation").length;
-    const nExplor = lic.features.filter(f => f.properties.kind === "exploration").length;
-    document.getElementById("stats").innerHTML = [
-      [fmt(occ.length), "mapped mineral occurrences (GEUS)"],
-      [P.filter(p => p.status === "operating").length, "operating mines today"],
-      [nExploit, "active 30-year mining licences"],
-      [nExplor, "active exploration licences"]
-    ].map(([v, l]) => `<div class="stat"><div class="v">${v}</div><div class="l">${esc(l)}</div></div>`).join("");
+    /* the counts in the map key follow the daily data update */
+    const licences = k => lic.features.filter(f => f.properties.kind === k).length;
+    if (occ.length) $("n-occ").textContent = fmt(occ.length);
+    if (proj.projects.length) $("n-mines").textContent = proj.projects.filter(p => p.status === "operating").length;
+    if (lic.features.length) { $("n-explor").textContent = licences("exploration"); $("n-mining").textContent = licences("exploitation"); }
   }).catch(e => console.error(e));
 })();
