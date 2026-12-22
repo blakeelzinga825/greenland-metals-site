@@ -5,6 +5,8 @@ Build data/news.json: the headline feed for the "Greenland Mining in the News" p
 Sources
   * GDELT 2.0 DOC API (free, global news index, no key needed)
   * Publisher RSS feeds listed in FEEDS (headline + link only)
+  * Mining Weekly's Greenland topic page (headline, date + link only)
+  * The hand-checked company news in data/companies.json
 
 Every run merges new headlines into the existing file, so the archive grows over
 time (kept to MAX_DAYS / MAX_ITEMS). Standard library only.
@@ -39,13 +41,15 @@ GDELT = "https://api.gdeltproject.org/api/v2/doc/doc"
 GDELT_QUERIES = [
     'greenland (mining OR mine OR miner OR minerals OR "rare earth" OR "rare earths" OR "critical minerals")',
     'greenland (uranium OR graphite OR gold OR zinc OR molybdenum OR titanium OR anorthosite OR ruby)',
-    '(Tanbreez OR Kvanefjeld OR Kuannersuit OR Amaroq OR Nalunaq OR Malmbjerg OR Skaergaard OR Sarfartoq OR Amitsoq OR "Black Angel" OR Citronen OR Dundas) greenland',
-    '("Critical Metals Corp" OR "Energy Transition Minerals" OR "Greenland Resources" OR "Greenland Mines" OR GreenRoc OR "80 Mile" OR "Lumina Sustainable") greenland',
+    # Greenland-focused companies and projects: their headlines often leave out the word "Greenland"
+    '(Tanbreez OR Kvanefjeld OR Nalunaq OR Amaroq OR Malmbjerg OR Skaergaard OR Sarfartoq OR Amitsoq OR GreenRoc OR "Critical Metals Corp" OR "Energy Transition Minerals" OR "Greenland Resources" OR "Greenland Mines" OR "Eclipse Metals" OR "GreenX Metals" OR Dalaroo)',
 ]
 
 FEEDS = [
     "https://www.mining.com/feed/",
 ]
+MINING_WEEKLY = "https://www.miningweekly.com"
+MINING_WEEKLY_TOPIC = MINING_WEEKLY + "/topic/greenland"
 
 # ---------------------------------------------------------------- relevance + topics
 MINING_WORDS = r"(min(e|es|ing|er|ers|eral|erals)|rare.earths?|critical.(raw.)?materials?|critical.minerals?|uranium|graphite|gold|zinc|lead|molybdenum|titanium|ilmenite|nickel|copper|lithium|ruby|rubies|gem|gems|gemstones?|anorthosite|deposit|ore|drill(ing)?|exploration|resources?|metals?|lithium|platinum|palladium|germanium|gallium|cryolite|natural.resources)"
@@ -66,16 +70,16 @@ PROJECT_KEYS = {
     "aappaluttoq": r"aappaluttoq|greenland ruby",
     "isua": r"\bisua\b",
 }
-COMPANY_KEYS = r"amaroq|critical metals|energy transition minerals|greenland resources|greenland mines|greenroc|80 mile|lumina|bluejay|kobold|tanbreez mining|eclipse metals|gr\u00f8nnedal|gronnedal|dalaroo|pulsar helium|brunswick exploration"
+COMPANY_KEYS = r"amaroq|critical metals|energy transition minerals|greenland resources|greenland mines|greenroc|80 mile|lumina|bluejay|kobold|tanbreez mining|eclipse metals|gr\u00f8nnedal|gronnedal|dalaroo|pulsar helium|brunswick exploration|greenx"
 TOPICS = [
     ("rare-earths", r"rare.earths?|\bree\b|neodymium|dysprosium|terbium|tanbreez|kvanefjeld|sarfartoq|magnet"),
     ("gold-precious", r"\bgold\b|nalunaq|palladium|platinum|\bpgm\b|silver|ruby|rubies|gem"),
     ("critical-minerals", r"critical.(raw.)?(minerals?|materials?|metals?)|graphite|molybdenum|titanium|germanium|gallium|zinc|nickel|lithium|supply.chain|battery"),
     ("uranium", r"uranium|nuclear|radioactive"),
-    ("geopolitics", r"trump|united states|\bu\.s\.|\bus\b|washington|china|chinese|denmark|danish|eu\b|european union|europe|nato|security|annex|deal|agreement|white house|landry|vance|arctic strategy"),
-    ("policy", r"licen[cs]e|permit|approv|government|minister|naalakkersuisut|inatsisartut|law|ban|arbitration|court|regulat|royalt|election|parliament"),
-    ("companies", COMPANY_KEYS + r"|shares|stock|investor|financing|funding|acquisition|acquire|ipo|offtake|feasibility|drilling|results|resource estimate"),
-    ("environment", r"environment|climate|ice|melting|communit|indigenous|inuit|protest|pollution|fjord|consultation|hearing"),
+    ("geopolitics", r"trump|united states|\bu\.s\.|\bus\b|washington|china|chinese|denmark|danish|\beu\b|european union|europe|\bnato\b|security|annex|\bdeals?\b|agreement|white house|landry|\bvance\b|arctic strategy"),
+    ("policy", r"licen[cs]e|permit|approv|government|minister|naalakkersuisut|inatsisartut|\blaws?\b|\bban(s|ned|ning)?\b|arbitration|\bcourt|regulat|royalt|election|parliament"),
+    ("companies", COMPANY_KEYS + r"|shares|stock|investor|financing|funding|acquisition|acquire|\bipo\b|offtake|feasibility|drilling|results|resource estimate"),
+    ("environment", r"environment|climate|\bice\b|melting|communit|indigenous|inuit|protest|pollution|fjord|consultation|hearing"),
 ]
 
 
@@ -83,7 +87,7 @@ def relevant(title, desc=""):
     t = (title + " " + desc).lower()
     if any(re.search(p, t) for p in PROJECT_KEYS.values()):
         return True
-    if re.search(r"eclipse metals|gr\u00f8nnedal|gronnedal|dalaroo|pulsar helium|amaroq|greenroc|greenland mines|greenland resources", t):
+    if re.search(r"eclipse metals|gr\u00f8nnedal|gronnedal|dalaroo|pulsar helium|amaroq|greenroc|greenland mines|greenland resources|critical metals corp|greenx metals", t):
         return True
     if re.search(r"greenland|gr\u00f8nland|kalaallit", t) and re.search(MINING_WORDS, t):
         return True
@@ -120,7 +124,7 @@ def gdelt(query, days):
         except urllib.error.HTTPError as e:
             if e.code != 429 or attempt == 3:
                 raise
-        time.sleep(15 * (attempt + 1))  # rate limited: back off and retry
+        time.sleep(20 * (attempt + 1))  # rate limited: back off and retry
     if not raw.startswith("{"):
         raise RuntimeError(raw[:160])
     data = json.loads(raw)
@@ -180,6 +184,41 @@ def rss(url):
     return out
 
 
+def mining_weekly():
+    """Headlines, dates and links from Mining Weekly's Greenland topic page."""
+    page = get(MINING_WEEKLY_TOPIC).decode("utf-8", "replace")
+    out = []
+    for m in re.finditer(r'<a\s[^>]*?class="card-title[^>]*?href="\s*(/article/[^"\s]+)\s*"[^>]*>(.*?)</a>(.*?)(?=class="card-title|\Z)', page, re.S):
+        link, title, rest = m.groups()
+        day = re.search(r"(\d{1,2})(?:st|nd|rd|th) ([A-Z][a-z]+ \d{4})", rest)
+        if not day:
+            continue
+        d = dt.datetime.strptime(" ".join(day.groups()), "%d %B %Y")
+        out.append({
+            "title": clean_title(re.sub(r"<[^>]+>", " ", title)), "url": MINING_WEEKLY + link,
+            "source": "miningweekly.com", "date": d.strftime("%Y-%m-%dT08:00:00Z"), "image": "", "via": "page",
+        })
+    if not out:
+        raise RuntimeError("no articles found, the page layout may have changed")
+    return out
+
+
+def company_news():
+    """The company announcements shown on the company profiles."""
+    with open(os.path.join(ROOT, "data", "companies.json"), encoding="utf-8") as fh:
+        companies = json.load(fh)["companies"]
+    out = []
+    for c in companies:
+        for n in c.get("news", []):
+            named = re.search(re.escape(c["name"]) + "|" + c["match"], n["title"], re.I)
+            out.append({
+                "title": n["title"] if named else f"{c['name']}: {n['title']}", "url": n["url"],
+                "source": urllib.parse.urlparse(n["url"]).netloc.replace("www.", ""),
+                "date": n["date"] + "T12:00:00Z", "image": "", "company": c["id"],
+            })
+    return out
+
+
 def clean_title(t):
     t = html.unescape(t or "").strip()
     t = re.sub(r"\s+", " ", t)
@@ -219,9 +258,17 @@ def main():
             for x in json.load(fh):
                 x["key"] = True
                 fresh.append(x)
-    for i, q in enumerate([] if a.no_gdelt else GDELT_QUERIES):
-        if i:
-            time.sleep(12)  # GDELT asks for at most one request every 5 s
+    try:
+        fresh += company_news()
+    except Exception as e:
+        errors.append(f"company news: {e}")
+    # GDELT often turns requests away. Start with a different query each run so none is always last.
+    order = list(range(len(GDELT_QUERIES)))
+    turn = dt.datetime.now(dt.timezone.utc).hour // 3 % len(order)
+    for n, i in enumerate([] if a.no_gdelt else order[turn:] + order[:turn]):
+        q = GDELT_QUERIES[i]
+        if n:
+            time.sleep(20)  # GDELT asks for at most one request every 5 s
         try:
             got = gdelt(q, a.days)
             print(f"gdelt q{i}: {len(got)}", file=sys.stderr)
@@ -229,6 +276,12 @@ def main():
         except Exception as e:
             errors.append(f"gdelt q{i}: {e}")
     if not a.no_rss:
+        try:
+            got = mining_weekly()
+            print(f"mining weekly: {len(got)}", file=sys.stderr)
+            fresh += got
+        except Exception as e:
+            errors.append(f"mining weekly: {e}")
         for f in FEEDS:
             try:
                 got = rss(f)
@@ -246,7 +299,7 @@ def main():
             continue
         if not art["url"].startswith(("https://", "http://")):
             continue
-        if not art.get("key") and not relevant(art["title"], art.get("desc", "")):
+        if not art.get("key") and not art.get("company") and not relevant(art["title"], art.get("desc", "")):
             continue
         try:
             d = dt.datetime.fromisoformat(art["date"].replace("Z", "+00:00"))
@@ -255,6 +308,8 @@ def main():
         if ((now - d).days > MAX_DAYS and not art.get("key")) or d > now + dt.timedelta(days=1):
             continue
         topics, projects = classify(art["title"], art.get("desc", ""))
+        if art.get("company") and "companies" not in topics:
+            topics = [t for t in topics if t != "general"] + ["companies"]
         art["topics"], art["projects"] = topics, projects
         key = norm_key(art["title"])
         prev = by_url.get(art["url"]) or by_title.get(key)

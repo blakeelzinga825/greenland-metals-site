@@ -99,6 +99,11 @@
     b.addEventListener("click", () => setBasemap(k));
     bmWrap.appendChild(b);
   });
+  // phones: one button opens the map backgrounds and the legend together
+  const optsBtn = document.getElementById("btn-mapopts"), mapWrap = document.querySelector(".map-wrap");
+  function setMapOpts(open) { mapWrap.classList.toggle("opts-open", open); optsBtn.setAttribute("aria-expanded", open); }
+  optsBtn.addEventListener("click", () => setMapOpts(!mapWrap.classList.contains("opts-open")));
+  map.on("click movestart", () => setMapOpts(false));
   let savedBase = "satellite";
   try { savedBase = localStorage.getItem("gm-basemap") || "satellite"; } catch (e) {}
   setBasemap(BASEMAPS[savedBase] ? savedBase : "satellite");
@@ -852,6 +857,11 @@
   const searchInput = document.getElementById("search"), searchBox = document.getElementById("search-results");
   let searchItems = [], activeIdx = -1;
   function norm(s) { return s.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "").replace(/ø/g, "o").replace(/æ/g, "ae").replace(/å/g, "a"); }
+  // an exact place name comes first, then places starting with the search text
+  function townScore(t, q) {
+    const names = [norm(t.name), norm(t.danish || "")];
+    return names.includes(q) ? -1 : names.some(n => n.startsWith(q)) ? 0.6 : 2.5;
+  }
   function runSearch() {
     const q = norm(searchInput.value.trim());
     if (q.length < 2) { searchBox.hidden = true; return; }
@@ -864,7 +874,7 @@
     state.occ.forEach(o => o.c.forEach(c => { if (norm(c).includes(q)) comms.set(c, (comms.get(c) || 0) + 1); }));
     [...comms.entries()].sort((a, b) => b[1] - a[1]).slice(0, 4).forEach(([c, n]) => res.push({ score: norm(c).startsWith(q) ? 0.5 : 1.5, kind: "commodity", c, n }));
     state.occ.forEach(o => { const n = norm(o.n); if (n.includes(q)) res.push({ score: (n.startsWith(q) ? 2 : 3) - SIGNIFICANCE[o.s].rank / 10, kind: "occ", o }); });
-    (state.towns || []).forEach(t => { if (norm(t.name).includes(q) || norm(t.danish || "").includes(q)) res.push({ score: 2.5, kind: "town", t }); });
+    (state.towns || []).forEach(t => { if (norm(t.name).includes(q) || norm(t.danish || "").includes(q)) res.push({ score: townScore(t, q), kind: "town", t }); });
     res.sort((a, b) => a.score - b.score);
     searchItems = res.slice(0, 14); activeIdx = -1;
     searchBox.innerHTML = searchItems.length ? searchItems.map((r, i) => {

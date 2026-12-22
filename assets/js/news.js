@@ -9,8 +9,8 @@
     { id: "critical-minerals", label: "Critical minerals", re: /critical.(raw.)?(minerals?|materials?|metals?)|graphite|molybdenum|titanium|germanium|gallium|zinc|nickel|lithium|supply.chain|battery/i },
     { id: "gold-precious", label: "Gold, PGMs & gems", re: /\bgold\b|nalunaq|palladium|platinum|\bpgm\b|silver|ruby|rubies|gem/i },
     { id: "uranium", label: "Uranium", re: /uranium|nuclear|radioactive/i },
-    { id: "geopolitics", label: "Geopolitics", re: /trump|united states|\bu\.s\.|washington|china|chinese|denmark|danish|\beu\b|european union|europe|nato|security|annex|deal|agreement|white house/i },
-    { id: "policy", label: "Licences & policy", re: /licen[cs]e|permit|approv|government|minister|parliament|law|\bban\b|arbitration|court|regulat|royalt|election/i },
+    { id: "geopolitics", label: "Geopolitics", re: /trump|united states|\bu\.s\.|washington|china|chinese|denmark|danish|\beu\b|european union|europe|\bnato\b|security|annex|\bdeals?\b|agreement|white house/i },
+    { id: "policy", label: "Licences & policy", re: /licen[cs]e|permit|approv|government|minister|parliament|\blaws?\b|\bban(s|ned|ning)?\b|arbitration|\bcourt|regulat|royalt|election/i },
     { id: "companies", label: "Companies & markets", re: /amaroq|critical metals|energy transition minerals|greenland resources|greenland mines|greenroc|80 mile|lumina|shares|stock|investor|financing|funding|acquisition|acquire|offtake|feasibility|drilling|results|resource estimate/i },
     { id: "environment", label: "Environment & communities", re: /environment|climate|\bice\b|melting|communit|indigenous|inuit|protest|pollution|consultation|hearing/i }
   ];

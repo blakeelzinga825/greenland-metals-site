@@ -50,6 +50,7 @@
     }
     document.title = `${c.name}: Greenland projects, licences and contacts | Greenland Metals`;
     document.querySelector('meta[name="description"]').content = c.tagline;
+    document.head.insertAdjacentHTML("beforeend", `<link rel="canonical" href="https://greenlandmetals.com/${profileUrl(c)}">`);
     const L_ = licencesOf(c, lic), codes = L_.map(f => f.properties.code).filter(Boolean);
     const km2 = Math.round(L_.reduce((s, f) => s + Number(f.properties.area || 0), 0));
     const pending = L_.filter(f => f.properties.kind === "application").length;

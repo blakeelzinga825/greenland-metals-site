@@ -23,7 +23,7 @@ jobs:
         with:
           python-version: "3.12"
       - name: Refresh news headlines
-        run: python3 scripts/update_news.py --days 30
+        run: python3 scripts/update_news.py --days 90
       - name: Refresh GEUS map data (weekly run or manual)
         if: github.event.schedule == '40 4 * * 1' || github.event_name == 'workflow_dispatch'
         run: python3 scripts/build_geus_data.py
