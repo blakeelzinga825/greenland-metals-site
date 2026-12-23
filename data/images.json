@@ -166,5 +166,30 @@
   "license": "CC BY 2.0",
   "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
   "source": "https://commons.wikimedia.org/wiki/File:Villiaumitic_lujavrite,_Ill%C3%ADmaussaq_Complex,_Kvanefjeld_GD.jpg"
+ },
+ "tugtupite-uv": {
+  "file": "tugtupite-ultraviolet.jpg",
+  "alt": "Tugtupite from Tunulliarfik fjord glowing under long-wave ultraviolet light.",
+  "author": "Géry PARENT",
+  "license": "CC BY-SA 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+  "source": "https://commons.wikimedia.org/wiki/File:Tugtupite_LW_UV_illumination.jpg",
+  "date": "21 December 2020"
+ },
+ "greenlandite": {
+  "file": "greenlandite.jpg",
+  "alt": "Greenlandite from south-western Greenland, 2.7 cm across. Green fuchsite mica between grey bands of quartz.",
+  "author": "James St. John",
+  "license": "CC BY 2.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+  "source": "https://commons.wikimedia.org/wiki/File:Greenlandite_(fuchsite-quartz_gneiss),_Greenland.jpg"
+ },
+ "sapphirine": {
+  "file": "sapphirine-fiskenaesset.jpg",
+  "alt": "Blue sapphirine with brown phlogopite mica from Fiskenæsset. The view is 4 cm wide.",
+  "author": "Leon Hupperichs",
+  "license": "CC BY-SA 3.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+  "source": "https://commons.wikimedia.org/wiki/File:Sapphirine-464198.jpg"
  }
 }

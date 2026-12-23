@@ -1,0 +1,67 @@
+/* Greenland Metals: gemstones page */
+.gm-open { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.05fr); gap: clamp(26px, 4vw, 64px); padding-block: clamp(28px, 3.6vw, 52px); align-items: start; }
+.gm-open h1 { font-size: clamp(36px, 4.6vw, 62px); }
+.gm-open .lede { font-size: clamp(17.5px, 1.4vw, 19px); line-height: 1.5; margin: 18px 0 14px; }
+.gm-facts { margin: 28px 0 0; border-top: 2px solid var(--navy); border-bottom: 2px solid var(--navy); }
+.gm-facts div { display: grid; grid-template-columns: 76px minmax(0, 1fr); gap: 16px; align-items: baseline; padding-block: 10px; border-bottom: 1px solid var(--line); }
+.gm-facts div:last-child { border-bottom: 0; }
+.gm-facts dt { font: 700 26px/1.1 var(--display); font-variant-numeric: tabular-nums; }
+.gm-facts dd { margin: 0; }
+.gm-map svg { display: block; width: 100%; height: auto; }
+.labels path { fill: none; stroke: var(--navy); stroke-width: 1.4; }
+.labels circle { fill: var(--oxide); stroke: var(--navy); stroke-width: 1.6; }
+.labels text { font: 600 17px var(--font); fill: var(--navy); paint-order: stroke; stroke: var(--sheet); stroke-width: 5px; stroke-linejoin: round; }
+
+.gem { display: grid; grid-template-columns: 32% minmax(0, 1fr); gap: 16px clamp(26px, 4vw, 60px); padding-block: 28px; border-top: 1px solid var(--line); align-items: start; }
+.intro + .gem { margin-top: 26px; border-top: 2px solid var(--navy); }
+.gem.has-photo { grid-template-columns: 32% minmax(0, 1fr) 25%; }
+.gem h3 { font-size: 24px; display: flex; align-items: baseline; gap: 10px; }
+.gem h3 .sym { flex: none; transform: translateY(1px); }
+.gem dl { margin: 12px 0 0; font-size: 15px; }
+.gem dl div { display: grid; grid-template-columns: 82px minmax(0, 1fr); gap: 10px; padding-block: 4px; }
+.gem dt { color: var(--muted); }
+.gem dd { margin: 0; }
+.gem-text { max-width: 44em; }
+.gem-text p + p { margin-top: 12px; }
+.gem-text .gem-link { font-size: 14.5px; color: var(--muted); }
+.gem img { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; border: 1px solid var(--navy); }
+.note { max-width: 52em; margin-top: 14px; font-size: 14.5px; color: var(--muted); }
+.gem + .note { padding-top: 14px; margin-top: 0; border-top: 1px solid var(--navy); max-width: none; }
+
+.data { margin-top: 24px; }
+.data tbody th { font: 700 16px/1.4 var(--display); }
+.others tbody th { width: 20%; }
+.others .go { width: 20%; }
+.holders tbody th { width: 28%; }
+.holders tr:not(.first) td { border-top: 0; }
+.holders .none { color: var(--muted); }
+.holders .end { white-space: nowrap; }
+
+.gm-side { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 2.2fr); gap: 16px clamp(26px, 4vw, 64px); align-items: start; }
+.gm-text { max-width: 44em; }
+.gm-text p + p { margin-top: 14px; }
+.gm-rules { margin: 0; border-top: 2px solid var(--navy); border-bottom: 2px solid var(--navy); }
+.gm-rules div { display: grid; grid-template-columns: 170px minmax(0, 1fr); gap: 24px; padding-block: 14px; border-bottom: 1px solid var(--line); }
+.gm-rules div:last-child { border-bottom: 0; }
+.gm-rules dt { font: 700 17px/1.4 var(--display); }
+.gm-rules dd { margin: 0; }
+
+@media (max-width: 960px) {
+  .gm-open, .gm-side { grid-template-columns: minmax(0, 1fr); }
+  .gem, .gem.has-photo { grid-template-columns: minmax(0, 1fr); }
+  .gem figure { max-width: 480px; }
+}
+@media (max-width: 760px) {
+  .data :is(tbody th, td) { width: auto !important; }
+  .others .go:empty { display: none; }
+  .gm-rules div { grid-template-columns: minmax(0, 1fr); gap: 4px; }
+  .labels text { font-size: 24px; }
+  /* one block per holder, with its licences below the name */
+  .holders tbody tr { border-bottom: 0; padding: 0 0 12px; }
+  .holders tbody tr.first { border-top: 1px solid var(--line); padding-top: 14px; }
+  .holders tbody tr.first:first-child { border-top: 0; }
+  .holders td:nth-last-child(3)::before { content: "Closest: "; color: var(--muted); }
+  .holders td:nth-last-child(2)::before { content: "Gemstones within 1 km: "; color: var(--muted); }
+  .holders .end::before { content: "Runs to "; color: var(--muted); }
+  .holders td { padding-bottom: 2px !important; }
+}

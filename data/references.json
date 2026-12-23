@@ -29,6 +29,12 @@
   "text": "Geological Survey of Denmark and Greenland: Greenland Mineral Occurrence Map, individual site records.",
   "url": "https://data.geus.dk/"
  },
+ "ghisler-2020": {
+  "short": "Ghisler & Secher 2020",
+  "kind": "science",
+  "text": "Ghisler, M. & Secher, K. 2020: Smykkesten fra Grønland i GEUS' prøvesamlinger. Gemstones from Greenland in the sample collections of the Geological Survey of Denmark and Greenland. GEUS Report 2020/50. In Danish, with an English abstract.",
+  "url": "https://data.geus.dk/pure-pdf/GEUS-R_2020_50_web.pdf"
+ },
  "henriksen-2009": {
   "short": "Henriksen et al. 2009",
   "kind": "science",
@@ -47,11 +53,23 @@
   "text": "Joint Ore Reserves Committee 2012: Australasian code for reporting of exploration results, mineral resources and ore reserves (the JORC Code), 2012 edition.",
   "url": "https://jorc.org/docs/jorc_code2012.pdf"
  },
+ "local-act-2024": {
+  "short": "Local Mineral Activities Act 2024",
+  "kind": "law",
+  "text": "Greenland Parliament (Inatsisartut) 2024: Inatsisartutlov nr. 34 af 4. juni 2024 om lokale mineralaktiviteter (Act on local mineral activities). In Danish.",
+  "url": "https://nalunaarutit.gl/groenlandsk-lovgivning/2024/inatsisartutlov-nr-34-af-04_06_2024?sc_lang=da"
+ },
  "mineral-act-2023": {
   "short": "Mineral Activities Act 2023",
   "kind": "law",
   "text": "Greenland Parliament (Inatsisartut) 2023: Act on mineral activities, English translation, FAOLEX.",
   "url": "https://faolex.fao.org/docs/pdf/grl237102eng.pdf"
+ },
+ "naalakkersuisut-2025": {
+  "short": "Government of Greenland 2025",
+  "kind": "law",
+  "text": "Government of Greenland (Naalakkersuisut) 2025: Answer to parliamentary question 051-2025 on gemstone producers, 10 June 2025. In Danish.",
+  "url": "https://www.inatsisartut.gl/media/40hh0qub/051_2025_smykkestenproducenter_mapav_svar.pdf"
  },
  "nielsen-2016": {
   "short": "Nielsen 2016",
@@ -76,6 +94,12 @@
   "kind": "history",
   "text": "Secher, K. 2002: Early mining activities in South Greenland. Exploration and mining in Greenland, Fact Sheet 2. Bureau of Minerals and Petroleum and GEUS.",
   "url": "https://data.geus.dk/pure-pdf/2002_Fact_Sheet_02_Early_mining_activities.pdf"
+ },
+ "secher-2007": {
+  "short": "Secher & Appel 2007",
+  "kind": "science",
+  "text": "Secher, K. & Appel, P. 2007: Gemstones of Greenland. Geology and Ore 7. GEUS.",
+  "url": "https://data.geus.dk/pure-pdf/2007_Secher_Gemstones_of_Greenland.pdf"
  },
  "secher-2008": {
   "short": "Secher & Johnsen 2008",
@@ -113,6 +137,12 @@
   "text": "Stendal, H., Stensgaard, B. M. & Secher, K. 2009: Geological environments favourable for future mining. Geology and Ore 16. GEUS.",
   "url": "https://data.geus.dk/pure-pdf/2009_Stendal_Geological_environments.pdf"
  },
+ "tem-2020": {
+  "short": "Study on Arctic Mining 2020",
+  "kind": "data",
+  "text": "Ministry of Economic Affairs and Employment of Finland 2020: Study on Arctic Mining in Greenland. Publications of the Ministry 2020:57.",
+  "url": "https://julkaisut.valtioneuvosto.fi/server/api/core/bitstreams/f8bb56ac-5c3a-4cda-9c6b-36af16ec981e/content"
+ },
  "thomasen-2014": {
   "short": "Thomasen 2014",
   "kind": "history",
@@ -148,6 +178,12 @@
   "kind": "history",
   "text": "UNESCO World Heritage Centre 2017: Kujataa Greenland: Norse and Inuit farming at the edge of the ice cap. World Heritage List no. 1536.",
   "url": "https://whc.unesco.org/en/list/1536/"
+ },
+ "usgs-2023": {
+  "short": "USGS Minerals Yearbook 2023",
+  "kind": "data",
+  "text": "US Geological Survey: Denmark, Faroe Islands, and Greenland. 2023 Minerals Yearbook, volume III.",
+  "url": "https://pubs.usgs.gov/myb/vol3/2023/myb3-2023-denmark-faroe-islands-greenland.pdf"
  },
  "zeilau-1861": {
   "short": "Zeilau 1861",
