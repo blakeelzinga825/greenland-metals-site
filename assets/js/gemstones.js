@@ -20,7 +20,7 @@
   }
 
   /* what the business does, its website and phone number, where it publishes them itself */
-  const contact = c => c ? `<span class="holder-contact">${esc(c.about)}<br><a href="${esc(c.url)}" target="_blank" rel="noopener">${esc(new URL(c.url).hostname)}</a><br><a href="tel:${esc(c.phone.replace(/ /g, ""))}">${esc(c.phone)}</a></span>` : "";
+  const contact = c => c ? `<span class="holder-contact">${esc(c.about)}<br><a href="${esc(c.url)}" target="_blank" rel="noopener">${esc(c.label || new URL(c.url).hostname)}</a>${c.phone ? `<br><a href="tel:${esc(c.phone.replace(/ /g, ""))}">${esc(c.phone)}</a>` : ""}</span>` : "";
 
   getJSON("data/occurrences.json").then(occ => {
     $("n-gem").textContent = fmt(occ.filter(isGem).length);
