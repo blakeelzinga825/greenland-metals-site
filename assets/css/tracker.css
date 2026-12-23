@@ -60,4 +60,4 @@
 }
 
 .tr-stage { align-items: center; }
-.tr-stage svg { flex: none; }
+.tr-stage :is(svg, canvas) { flex: none; }
