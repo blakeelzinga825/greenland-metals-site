@@ -2,6 +2,13 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
+<!-- Profiles moved to company/<id>.html in December 2026. This page sends the old company.html?id=<id> links there. -->
+<script>
+  (function () {
+    var id = new URLSearchParams(location.search).get("id");
+    if (/^[a-z0-9-]+$/.test(id || "")) location.replace("company/" + id + ".html");
+  })();
+</script>
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Greenland Mining Company Profile | Greenland Metals</title>
 <meta name="description" content="Projects, licences, news and official contact details for a company mining or exploring in Greenland.">
@@ -16,11 +23,9 @@
 <meta name="theme-color" content="#192b35">
 <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
 <link rel="preload" href="assets/fonts/libre-franklin-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="assets/vendor/leaflet/leaflet.css">
 <link rel="stylesheet" href="assets/css/site.css">
-<link rel="stylesheet" href="assets/css/companies.css">
 </head>
-<body data-page="profile">
+<body>
 <header class="site-nav">
   <a class="brand" href="index.html" aria-label="Greenland Metals home"><span data-logo></span><span class="brand-name">Greenland Metals</span></a>
   <button class="nav-toggle" aria-expanded="false" aria-controls="nav-links">Menu</button>
@@ -37,12 +42,13 @@
   </nav>
 </header>
 
-<section class="page-hero co-hero"><div class="inner" id="co-hero"></div></section>
-
-<main class="container co-layout">
-  <div class="co-main" id="co-main"><noscript><p class="load-note">Company profiles need JavaScript.</p></noscript></div>
-  <aside class="co-side" id="co-side" aria-label="Contact and links"></aside>
-</main>
+<section class="page-hero">
+  <div class="inner">
+    <h1>Company profiles</h1>
+    <p class="lede">Each company now has its own page. Pick one from the full list.</p>
+    <p class="actions"><a class="btn primary" href="companies.html">All companies</a></p>
+  </div>
+</section>
 
 <footer class="site-footer">
   <div class="inner">
@@ -53,11 +59,7 @@
   </div>
 </footer>
 
-<script src="assets/vendor/leaflet/leaflet.js"></script>
 <script src="assets/js/common.js"></script>
-<script src="assets/js/wheel-zoom.js"></script>
-<script src="assets/js/map-limits.js"></script>
-<script src="assets/js/companies.js"></script>
 <script data-goatcounter="https://greenlandmetals.goatcounter.com/count"
         async src="//gc.zgo.at/count.js"></script>
 </body>
