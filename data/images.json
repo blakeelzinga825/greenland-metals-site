@@ -191,5 +191,81 @@
   "license": "CC BY-SA 3.0",
   "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
   "source": "https://commons.wikimedia.org/wiki/File:Sapphirine-464198.jpg"
+ },
+ "cabochons": {
+  "file": "tugtupite-cabochons.jpg",
+  "alt": "Two polished drop-shaped tugtupite cabochons, pink with white and black patches.",
+  "author": "Hannes Grobe",
+  "license": "CC BY 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by/4.0",
+  "source": "https://commons.wikimedia.org/wiki/File:Tugtupit-greenland3_hg.jpg",
+  "date": "17 December 2025"
+ },
+ "qeqertarsuatsiaat": {
+  "file": "qeqertarsuatsiaat.jpg",
+  "alt": "People on the quay at Qeqertarsuatsiaat, seen from the coastal ferry.",
+  "author": "Algkalv",
+  "license": "CC BY-SA 3.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+  "source": "https://commons.wikimedia.org/wiki/File:Qeqertarsuatsiaat-port.jpg",
+  "date": "14 July 2009"
+ },
+ "narsaq": {
+  "file": "narsaq-aerial.jpg",
+  "alt": "The coast around Narsaq in South Greenland, with sea ice in the fjord and snow on the mountains.",
+  "author": "NASA/Joe MacGregor",
+  "license": "CC BY 2.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+  "source": "https://commons.wikimedia.org/wiki/File:Narsaq_vue_a%C3%A9rienne.jpg",
+  "date": "26 April 2018"
+ },
+ "kaarale": {
+  "file": "tupilak-drawing-kaarale.jpg",
+  "alt": "An old woman making a tupilak, by the East Greenland artist Kârale Andreassen (1890–1934).",
+  "author": "Kârale Andreassen",
+  "license": "Public domain",
+  "licenseUrl": "",
+  "source": "https://commons.wikimedia.org/wiki/File:Kaarale_Tupilak_01.jpg",
+  "date": "1934 or earlier",
+  "kind": "Drawing"
+ },
+ "saqqaq-tools": {
+  "file": "disko-bay-stone-tool.jpg",
+  "alt": "Ground stone tool from Disko Bay, from the same publication.",
+  "author": "C. Pingel",
+  "license": "Public domain",
+  "licenseUrl": "",
+  "source": "https://commons.wikimedia.org/wiki/File:Artefacts_retrouv%C3%A9s_au_d%C3%A9but_du_XIXe_Sermermiut_5.jpg",
+  "date": "1843",
+  "kind": "Engraving"
+ },
+ "saqqaq-biface": {
+  "file": "sermermiut-biface.jpg",
+  "alt": "Chipped stone point of Saqqaq type from Sermermiut near Ilulissat, published by the geologist Christian Pingel.",
+  "author": "C. Pingel",
+  "license": "Public domain",
+  "licenseUrl": "",
+  "source": "https://commons.wikimedia.org/wiki/File:Biface_saqqaquien_collection_C_Pingel_Sermermiut_d%C3%A9but_XIXe_si%C3%A8cle.jpg",
+  "date": "1843",
+  "kind": "Engraving"
+ },
+ "national-museum": {
+  "file": "greenland-national-museum.jpg",
+  "alt": "The Greenland National Museum in Nuuk, with collections covering 4,500 years.",
+  "author": "David Stanley",
+  "license": "CC BY 2.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+  "source": "https://commons.wikimedia.org/wiki/File:Greenland_National_Museum_(25731327300).jpg",
+  "date": "14 August 2015"
+ },
+ "goggles": {
+  "file": "sun-goggles-ilimanaq.jpg",
+  "alt": "Sun goggles from Ilimanaq (Claushavn) in Disko Bay, inventory number 1881.05.0018.",
+  "author": "Daderot",
+  "license": "CC0",
+  "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+  "source": "https://commons.wikimedia.org/wiki/File:Sun_goggles,_Inuit_people,_Claushavn,_Greenland,_No._1881.05.0018_-_Etnografiska_museet_-_Stockholm,_Sweden_-_DSC01272.JPG",
+  "date": "16 September 2014",
+  "held": "Etnografiska museet, Stockholm"
  }
 }

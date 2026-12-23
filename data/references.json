@@ -23,11 +23,23 @@
   "text": "Danish Centre for Environment and Energy & Greenland Institute of Natural Resources 2020: Environmental review and technical assessment of the Kvanefjeld Project Environmental Impact Assessment. Scientific note, 17 September 2020.",
   "url": "https://dce.au.dk/fileadmin/dce.au.dk/Udgivelser/Notater_2021/DCE_og_GN_-_Overordnede_kommentarer_til_Kvanefjeld_REE_projekt_GL.pdf"
  },
+ "egu-2026": {
+  "short": "EGU 2026",
+  "kind": "science",
+  "text": "European Geosciences Union General Assembly 2026: Abstract EGU26-6834, on the evacuated villages of Nuugaatsiaq and Illorsuit.",
+  "url": "https://meetingorganizer.copernicus.org/EGU26/EGU26-6834.html"
+ },
  "geus-gmom": {
   "short": "GEUS mineral occurrence records",
   "kind": "data",
   "text": "Geological Survey of Denmark and Greenland: Greenland Mineral Occurrence Map, individual site records.",
   "url": "https://data.geus.dk/"
+ },
+ "geus-soapstone": {
+  "short": "GEUS, Soapstone in Nuuk",
+  "kind": "science",
+  "text": "Geological Survey of Denmark and Greenland: Soapstone in Nuuk for Nuuk. Project page.",
+  "url": "https://eng.geus.dk/mineral-resources/mineralogy-and-petrology/soapstone-in-nuuk-for-nuuk"
  },
  "ghisler-2020": {
   "short": "Ghisler & Secher 2020",
@@ -41,6 +53,12 @@
   "text": "Henriksen, N., Higgins, A. K., Kalsbeek, F. & Pulvertaft, T. C. R. 2009: Greenland from Archaean to Quaternary. Descriptive text to the 1995 Geological map of Greenland, 1:2 500 000, 2nd edition. Geological Survey of Denmark and Greenland Bulletin 18, 126 pp.",
   "url": "https://geusbulletin.org/index.php/geusb/article/view/4993"
  },
+ "heritage-act-2010": {
+  "short": "Heritage Protection Act 2010",
+  "kind": "law",
+  "text": "Greenland Parliament (Inatsisartut) 2010: Act of 19 May 2010 on the preservation and other cultural heritage protection of cultural monuments. English translation published by AECO.",
+  "url": "https://aeco.no/wp-content/uploads/2026/07/19-May-2010-Greenland-Self-Government-Act-on-the-Preservation-and-Other-Cultural-Heritage-Protection-of-Cultural-Monuments.pdf"
+ },
  "hovey-1907": {
   "short": "Hovey 1907",
   "kind": "history",
@@ -52,6 +70,24 @@
   "kind": "code",
   "text": "Joint Ore Reserves Committee 2012: Australasian code for reporting of exploration results, mineral resources and ore reserves (the JORC Code), 2012 edition.",
   "url": "https://jorc.org/docs/jorc_code2012.pdf"
+ },
+ "lex-hoegh": {
+  "short": "Lex, Aka Høegh",
+  "kind": "history",
+  "text": "Lex, the Danish national encyclopedia: Aka Høegh. In Danish.",
+  "url": "https://lex.dk/Aka_H%C3%B8egh"
+ },
+ "lex-kleist": {
+  "short": "Lex, Aron Kleist",
+  "kind": "history",
+  "text": "Lex, the Danish national encyclopedia: Aron Kleist. In Danish.",
+  "url": "https://lex.dk/Aron_Kleist"
+ },
+ "lex-tupilak": {
+  "short": "Lex, Tupilak",
+  "kind": "history",
+  "text": "Lex, the Danish national encyclopedia: Tupilak. In Danish.",
+  "url": "https://lex.dk/tupilak"
  },
  "local-act-2024": {
   "short": "Local Mineral Activities Act 2024",
@@ -71,11 +107,29 @@
   "text": "Government of Greenland (Naalakkersuisut) 2025: Answer to parliamentary question 051-2025 on gemstone producers, 10 June 2025. In Danish.",
   "url": "https://www.inatsisartut.gl/media/40hh0qub/051_2025_smykkestenproducenter_mapav_svar.pdf"
  },
+ "natmus-saqqaq": {
+  "short": "National Museum of Denmark, Saqqaq",
+  "kind": "history",
+  "text": "National Museum of Denmark: The prehistory of Greenland. Saqqaq.",
+  "url": "https://natmus.dk/organisation/forskning-og-kulturarv/nyere-tid-og-verdens-kulturer/etnografisk-samling/arktisk-forskning/prehistory-of-greenland/saqqaq"
+ },
+ "natmus-soap": {
+  "short": "National Museum of Denmark, soapstone project",
+  "kind": "history",
+  "text": "National Museum of Denmark: S.O.A.P. 2005–7. Survey of soapstone quarries in the Nuuk area.",
+  "url": "https://natmus.dk/organisation/forskning-og-kulturarv/nyere-tid-og-verdens-kulturer/etnografisk-samling/arktisk-forskning/previous-projects/soap-2005-7"
+ },
  "nielsen-2016": {
   "short": "Nielsen 2016",
   "kind": "science",
   "text": "Nielsen, T. F. D. 2016: In situ fractionation and inward migration of the solidification front in the Skaergaard intrusion, East Greenland. Geological Survey of Denmark and Greenland Bulletin 35, 59–62.",
   "url": "https://geusbulletin.org/index.php/geusb/article/download/4939/10605/31628"
+ },
+ "nunatsiaq-2003": {
+  "short": "Nunatsiaq News 2003",
+  "kind": "history",
+  "text": "Nunatsiaq News 2003: Greenland: Fake Tupilaks flood market, 6 June 2003.",
+  "url": "https://nunatsiaq.com/stories/article/greenland_fake_tupilaks_flood_market/"
  },
  "nutman-2016": {
   "short": "Nutman et al. 2016",
@@ -173,6 +227,18 @@
   "text": "Thy, P., Tegner, C. & Lesher, C. E. 2023: Petrology of the Skaergaard Layered Series. Geological Survey of Denmark and Greenland Bulletin 56.",
   "url": "https://doi.org/10.34194/geusb.v56.8327"
  },
+ "trap-christensen-2022": {
+  "short": "Christensen 2022",
+  "kind": "history",
+  "text": "Christensen, N. 2022: Grønlandsk kunsthåndværk (Greenlandic arts and crafts). Trap Grønland, Lex. In Danish.",
+  "url": "https://trap-groenland.lex.dk/Gr%C3%B8nlandsk_kunsth%C3%A5ndv%C3%A6rk"
+ },
+ "trap-rossen-2022": {
+  "short": "Rossen 2022",
+  "kind": "history",
+  "text": "Rossen, R. 2022: Grønlandsk smykkedesign (Greenlandic jewellery design). Trap Grønland, Lex. In Danish.",
+  "url": "https://trap-groenland.lex.dk/Gr%C3%B8nlandsk_smykkedesign"
+ },
  "unesco-kujataa": {
   "short": "UNESCO 2017",
   "kind": "history",
@@ -190,5 +256,11 @@
   "kind": "history",
   "text": "Zeilau, Th. 1861: Fox-Expeditionen i Aaret 1860. Copenhagen.",
   "url": ""
+ },
+ "zolkos-2021": {
+  "short": "Zolkos 2021",
+  "kind": "history",
+  "text": "Zolkos, M. 2021: Cultural Heritage Repatriation in Greenland. From a Tupilak’s Point of View. Goethe-Institut.",
+  "url": "https://www.goethe.de/prj/zei/en/art/22165206.html"
  }
 }

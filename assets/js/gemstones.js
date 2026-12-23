@@ -19,6 +19,9 @@
     return { lon: (Math.min(...xs) + Math.max(...xs)) / 2, lat: (Math.min(...ys) + Math.max(...ys)) / 2 };
   }
 
+  /* what the business does, its website and phone number, where it publishes them itself */
+  const contact = c => c ? `<span class="holder-contact">${esc(c.about)}<br><a href="${esc(c.url)}" target="_blank" rel="noopener">${esc(new URL(c.url).hostname)}</a><br><a href="tel:${esc(c.phone.replace(/ /g, ""))}">${esc(c.phone)}</a></span>` : "";
+
   getJSON("data/occurrences.json").then(occ => {
     $("n-gem").textContent = fmt(occ.filter(isGem).length);
     document.querySelectorAll("[data-sites]").forEach(a => {
@@ -26,7 +29,7 @@
       a.textContent = a.textContent.replace(/^\d+ recorded sites?/, `${fmt(n)} recorded site${n === 1 ? "" : "s"}`);
     });
     return occ;
-  }).catch(e => { console.error(e); return []; }).then(occ => Promise.all([getJSON("data/licences.geojson"), getJSON("data/towns.geojson")]).then(([lic, places]) => {
+  }).catch(e => { console.error(e); return []; }).then(occ => Promise.all([getJSON("data/licences.geojson"), getJSON("data/towns.geojson"), getJSON("data/small-scale-holders.json").catch(() => ({ holders: {} }))]).then(([lic, places, contacts]) => {
     const towns = places.features.filter(f => f.properties.name && /^(Town|Settlement)/.test(f.properties.type))
       .map(f => ({ name: f.properties.name, lon: f.geometry.coordinates[0], lat: f.geometry.coordinates[1] }));
     const holders = new Map();
@@ -41,7 +44,7 @@
     $("n-lic").textContent = $("n-lic2").textContent = total;
     $("n-own").textContent = holders.size;
     $("holders-list").innerHTML = [...holders].sort((a, b) => a[0].localeCompare(b[0], "da")).map(([owner, list]) =>
-      list.sort((a, b) => a.code.localeCompare(b.code)).map((l, i) => `<tr${i ? "" : ' class="first"'}>${i ? "" : `<th scope="rowgroup" rowspan="${list.length}">${esc(owner)}</th>`}
+      list.sort((a, b) => a.code.localeCompare(b.code)).map((l, i) => `<tr${i ? "" : ' class="first"'}>${i ? "" : `<th scope="rowgroup" rowspan="${list.length}">${esc(owner)}${contact(contacts.holders[owner])}</th>`}
         <td><a href="index.html#licence=${encodeURIComponent(l.code)}">${esc(l.code)}</a></td>
         <td>${l.town ? `${esc(l.town.name)}, ${Math.round(l.town.d)} km` : "–"}</td>
         <td${l.gems.length ? "" : ' class="none"'}>${l.gems.length ? esc(l.gems.join(", ").replace(/ gemstone/g, "")) : "None"}</td>
