@@ -8,6 +8,7 @@ A complete, static website for **greenlandmetals.com** with these pages:
 | **In the News** | `news.html` | Auto-updating headline desk: topics (rare earths, critical minerals, gold & gems, uranium, geopolitics, licences, companies, environment), search, project tags that link to the map, coverage chart. |
 | **Geology** | `geology.html` | Geological map, the ten provinces with ages and sources, a time scale, redrawn sections of Black Angel, Ilímaussaq and Skaergaard, and a table of 16 commodities. |
 | **Gemstones** | `gemstones.html` | Ten gemstones and where they are found, stone art and craft, who may collect, how to apply, export, field safety and contacts, and the holders of small-scale licences (read from the licence register). Linked from the Geology page, not in the menu. |
+| **Training and careers** | `careers.html` | Routes into mining and geology: the mining school in Sisimiut, short courses, engineering and geology degrees, support, jobs and contacts. Linked from the Geology and Gemstones pages, not in the menu. |
 | **Deposit profiles** | `kvanefjeld.html` | One in-depth page per deposit: geology, resource, history, ownership, law, disputes and sources. New ones reuse `assets/css/deposit.css`. |
 | **History** | `history.html` | A timeline from about 2500 BCE with citations and dated photographs, how licensing works, common questions. |
 | **Project pages** | `projects/<id>.html` | One page for each mine or project without a deposit profile: facts, resource estimates, licence, geology, headlines and sources. Written by `scripts/build_pages.py` from the data files. |
@@ -56,6 +57,7 @@ Even without any automation the news page still shows fresh stories: each visito
 | Timeline events | `data/timeline.json` |
 | Commodity table on the geology page | `data/minerals-guide.json`. An optional `page` links a row to more about it |
 | Gemstones page | `gemstones.html`. Its site counts and licence holders update by themselves. Holder websites and phone numbers are in `data/small-scale-holders.json`. Recheck the rules, fee, forms and contacts at least once a year |
+| Training and careers page | `careers.html`. Short courses are marked as finished after their date (`data-ends`). Replace them when the school publishes the next year, and recheck deadlines, support rules, vacancies and contacts at least once a year. If a project starts or stops mining, update its table, counts and map |
 | Bibliography (a project, timeline entry or page cites an entry by its id) | `data/references.json` |
 | Resource table | `data/resources.json`. Type figures from the source document, not from a summary or the GEUS database, which has errors. Update `checked`, and the matching facts in `data/projects.json` and `data/companies.json` |
 | Company profiles | `data/companies.json`. Each statement in `about` and `facts` lists the keys of its `sources`. `kind` is `company` for the company's own statements, `independent` for news reports, `partner` or `register`. Update `sourcesChecked` after rechecking them |
