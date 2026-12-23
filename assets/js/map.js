@@ -592,6 +592,7 @@
     document.querySelectorAll("[data-sc]").forEach(el => { el.textContent = fmt(sc[el.dataset.sc] || 0); });
     const pill = document.getElementById("count-pill");
     const filtered = state.visible.length !== state.occ.length;
+    if (filtered) hideStart();
     pill.innerHTML = state.time.on
       ? `<b>${state.time.year}</b>: mines working that year are ringed`
       : `Showing <b>${fmt(state.visible.length)}</b> of ${fmt(state.occ.length)} occurrences${filtered ? ` <button class="linkbtn" id="reset-filters">Reset filters</button>` : ""}`;
@@ -716,6 +717,37 @@
   });
   document.addEventListener("fullscreenchange", () => setTimeout(() => map.invalidateSize(), 120));
 
+  /* ---------------- "Start here" panel ---------------- */
+  // Closing it is remembered. Using the map (a site, tour, filter, year or area report) only puts it away until the next visit.
+  const startBox = document.getElementById("start-here"), START_KEY = "gm-start-closed";
+  function showStart() {
+    let closed = null;
+    try { closed = localStorage.getItem(START_KEY); } catch (e) {}
+    if (!startBox || closed) return;
+    startBox.hidden = false;
+    mapWrap.classList.add("start-on");
+  }
+  function hideStart() {
+    if (!startBox) return;
+    startBox.hidden = true;
+    mapWrap.classList.remove("start-on");
+  }
+  if (startBox) {
+    const toggle = document.getElementById("start-toggle");
+    toggle.addEventListener("click", () => toggle.setAttribute("aria-expanded", startBox.classList.toggle("open")));
+    document.getElementById("start-close").addEventListener("click", () => {
+      hideStart();
+      try { localStorage.setItem(START_KEY, "1"); } catch (e) {}
+    });
+    startBox.addEventListener("click", e => {
+      const b = e.target.closest("[data-start-tab]"); if (!b) return;
+      if (sidebar.classList.contains("collapsed")) sbt.click();
+      showTab(b.dataset.startTab);
+      hideStart();
+      document.querySelector(`.tabs [data-tab="${b.dataset.startTab}"]`).focus();
+    });
+  }
+
   /* ---------------- hover / click on canvas ---------------- */
   const tip = document.getElementById("hover-tip");
   function showTip(cp, html) { tip.innerHTML = html; tip.style.left = cp.x + "px"; tip.style.top = cp.y + "px"; tip.hidden = false; }
@@ -769,6 +801,7 @@
   }
 
   function select(sel, fly) {
+    hideStart();
     state.selected = sel;
     let lat, lon, zoom;
     if (sel.type === "project") {
@@ -955,6 +988,7 @@
   const slider = document.getElementById("time-slider"), yearEl = document.getElementById("time-year"), capEl = document.getElementById("time-caption"), playBtn = document.getElementById("time-play");
   timeBtn.addEventListener("click", () => setTime(!state.time.on));
   function setTime(on) {
+    if (on) hideStart();
     state.time.on = on;
     timeBtn.setAttribute("aria-pressed", on);
     timeCtl.hidden = !on;
@@ -1000,6 +1034,7 @@
     document.getElementById("tour-next").addEventListener("click", () => { if (state.tour.i >= state.tour.t.steps.length - 1) { endTour(); fitGreenland(true); } else tourGo(state.tour.i + 1); });
   }
   function startTour(id) {
+    hideStart();
     if (state.time.on) setTime(false);
     const t = state.tours.find(x => x.id === id); if (!t) return;
     state.tour = { t, i: 0 };
@@ -1039,6 +1074,7 @@
   const pickBtn = document.getElementById("report-pick");
   function setPicking(on) {
     if (on) {
+      hideStart();
       if (state.time.on) setTime(false);
       if (state.tour) endTour();
       closeDrawer(); map.closePopup();
@@ -1133,6 +1169,7 @@
     if (window.innerHeight < 950 || window.innerWidth < 1200) document.getElementById("legend").classList.add("min");
     renderLegend();
     map.fire("zoomend");
+    if (!location.hash) showStart();   // a link to one site, licence or filter goes straight to it
     readHash();
     veil.remove();
   }).catch(err => {
@@ -1140,5 +1177,5 @@
     veil.innerHTML = "Sorry, the map data could not be loaded. Please refresh the page.";
   });
 
-  window.addEventListener("hashchange", () => { if (!hashLock) readHash(); });
+  window.addEventListener("hashchange", () => { if (!hashLock) { if (location.hash) hideStart(); readHash(); } });
 })();
