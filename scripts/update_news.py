@@ -90,7 +90,8 @@ def relevant(title, desc=""):
     if any(re.search(p, t) for p in PROJECT_KEYS.values()):
         return True
     # Eclipse, Dalaroo and GreenX also work in other countries, so their name alone is not enough
-    if re.search(r"gr\u00f8nnedal|gronnedal|blue lagoon|eleonore north|pulsar helium|amaroq|greenroc|greenland mines|greenland resources|critical metals corp", t):
+    # "^": Eastport, Apex and Core Critical Metals Corp. are unrelated companies
+    if re.search(r"gr\u00f8nnedal|gronnedal|blue lagoon|eleonore north|pulsar helium|amaroq|greenroc|greenland mines|greenland resources|\bcrml\b|^critical metals corp", t):
         return True
     if re.search(r"greenland|gr\u00f8nland|kalaallit", t) and re.search(MINING_WORDS, t):
         return True
