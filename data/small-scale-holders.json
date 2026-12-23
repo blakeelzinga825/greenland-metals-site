@@ -1,0 +1,21 @@
+{
+ "checked": "2026-12-23",
+ "note": "Only contacts that a business or its owner publishes. label and phone are optional. Keys are the holder names exactly as the licence register writes them.",
+ "holders": {
+  "Firefly Gems": {
+   "url": "https://www.linkedin.com/in/minik-josefsen-4a99b297",
+   "label": "Owner’s LinkedIn profile",
+   "about": "Minik Josefsen, Nuussuaq (Nuuk)"
+  },
+  "IceCap Gems": {
+   "url": "https://icecapgems.com/",
+   "phone": "+299 23 26 26",
+   "about": "Greenlandite jewellery, Nuuk"
+  },
+  "Smykkeværkstedet KASSOQ v/ Palle Møller": {
+   "url": "https://kassoq.gl/",
+   "phone": "+299 52 23 60",
+   "about": "Goldsmith’s workshop, Nuuk"
+  }
+ }
+}

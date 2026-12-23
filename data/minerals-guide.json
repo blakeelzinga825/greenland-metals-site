@@ -42,7 +42,8 @@
   "what": "Two colours of the mineral corundum, an aluminium oxide. Red stones are ruby, all others sapphire.",
   "uses": "Jewellery, abrasives, watch bearings.",
   "greenland": "Found in the Fiskenæsset region, where the Aappaluttoq mine worked until the end of 2022.",
-  "project": "aappaluttoq"
+  "project": "aappaluttoq",
+  "page": "gemstones.html#ruby"
  },
  {
   "name": "Tugtupite",
@@ -50,8 +51,9 @@
   "group": "semigem",
   "what": "A beryllium-bearing mineral, white to deep red, that glows and deepens in colour in ultraviolet light.",
   "uses": "Cut and polished as a gemstone.",
-  "greenland": "First described from the Ilímaussaq complex, and known from very few other places. The name comes from the Greenlandic for “reindeer blood”.",
-  "project": "kvanefjeld"
+  "greenland": "First described from the Ilímaussaq complex, and known from very few other places. It is named after the place of the first find, from the Greenlandic word for reindeer.",
+  "project": "kvanefjeld",
+  "page": "gemstones.html#tugtupite"
  },
  {
   "name": "Nuummite",
@@ -60,7 +62,8 @@
   "what": "A dark metamorphic rock of intergrown amphibole crystals that flash gold and blue.",
   "uses": "Cut as a gemstone and carved.",
   "greenland": "Found around Nuuk, after which it is named. The rocks are Archaean, older than 2.5 billion years.",
-  "project": null
+  "project": null,
+  "page": "gemstones.html#nuummite"
  },
  {
   "name": "Anorthosite",
@@ -132,7 +135,8 @@
   "what": "Carbon crystallised in the mantle and carried up by kimberlite and related magmas.",
   "uses": "Gemstones, cutting tools.",
   "greenland": "Recorded in kimberlite and related dykes near Kangerlussuaq and Maniitsoq. No mine has been developed.",
-  "project": null
+  "project": null,
+  "page": "gemstones.html#diamond"
  },
  {
   "name": "Native iron",

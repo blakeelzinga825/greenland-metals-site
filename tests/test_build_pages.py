@@ -31,6 +31,13 @@ class BuildPages(unittest.TestCase):
                 self.assertIn(build_pages.esc(x["text"].removesuffix(".")), page)
             self.assertIn(f'href="company/{c["id"]}.html"', self.pages["companies.html"])
 
+    def test_production_history_adds_up_to_the_published_totals(self):
+        # ore milled and gold recovered, as printed in table 6-8 of Amaroq's September 2026 report
+        chart = self.data["project"]["nalunaq"]["history"]["production"]
+        self.assertEqual([sum(y[3] for y in g["years"]) for g in chart["groups"]], [169339, 142321])
+        self.assertEqual(sum(y[1] for g in chart["groups"] for y in g["years"]), 656660)
+        self.assertIn("311,660", self.pages["projects/nalunaq.html"])
+
     def test_titles_and_descriptions_are_unique(self):
         for pattern in (r"<title>(.*?)</title>", r'name="description" content="(.*?)"', r'rel="canonical" href="(.*?)"'):
             found = [re.search(pattern, t).group(1) for p, t in self.pages.items() if p.endswith(".html")]

@@ -17,6 +17,7 @@
     const links = m => [
       sites(m) ? `<a href="index.html#mineral=${encodeURIComponent(m.filter)}">${fmt(sites(m))} site${sites(m) === 1 ? "" : "s"}</a>` : "",
       m.project ? `<a href="index.html#project=${encodeURIComponent(m.project)}">Main site</a>` : "",
+      m.page ? `<a href="${esc(m.page)}">About the stone</a>` : "",
       `<a href="news.html?topic=${NEWS_TOPIC[m.group] || "critical-minerals"}">News</a>`
     ].filter(Boolean).join(" ");
 
