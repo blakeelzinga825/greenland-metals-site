@@ -20,7 +20,14 @@
   }
 
   /* what the business does, its website and phone number, where it publishes them itself */
-  const contact = c => c ? `<span class="holder-contact">${esc(c.about)}<br><a href="${esc(c.url)}" target="_blank" rel="noopener">${esc(c.label || new URL(c.url).hostname)}</a>${c.phone ? `<br><a href="tel:${esc(c.phone.replace(/ /g, ""))}">${esc(c.phone)}</a>` : ""}</span>` : "";
+  /* a mistake in one contact must not hide the whole table */
+  const contact = c => {
+    if (!c || !c.url) return "";
+    try {
+      const phone = c.phone ? `<br><a href="tel:${esc(c.phone.replace(/ /g, ""))}">${esc(c.phone)}</a>` : "";
+      return `<span class="holder-contact">${esc(c.about || "")}<br><a href="${esc(c.url)}" target="_blank" rel="noopener">${esc(c.label || new URL(c.url).hostname)}</a>${phone}</span>`;
+    } catch (e) { console.error(e); return ""; }
+  };
 
   getJSON("data/occurrences.json").then(occ => {
     $("n-gem").textContent = fmt(occ.filter(isGem).length);
@@ -29,7 +36,7 @@
       a.textContent = a.textContent.replace(/^\d+ recorded sites?/, `${fmt(n)} recorded site${n === 1 ? "" : "s"}`);
     });
     return occ;
-  }).catch(e => { console.error(e); return []; }).then(occ => Promise.all([getJSON("data/licences.geojson"), getJSON("data/towns.geojson"), getJSON("data/small-scale-holders.json").catch(() => ({ holders: {} }))]).then(([lic, places, contacts]) => {
+  }).catch(e => { console.error(e); return []; }).then(occ => Promise.all([getJSON("data/licences.geojson"), getJSON("data/towns.geojson"), getJSON("data/small-scale-holders.json").catch(() => null)]).then(([lic, places, contacts]) => {
     const towns = places.features.filter(f => f.properties.name && /^(Town|Settlement)/.test(f.properties.type))
       .map(f => ({ name: f.properties.name, lon: f.geometry.coordinates[0], lat: f.geometry.coordinates[1] }));
     const holders = new Map();
@@ -44,7 +51,7 @@
     $("n-lic").textContent = $("n-lic2").textContent = total;
     $("n-own").textContent = holders.size;
     $("holders-list").innerHTML = [...holders].sort((a, b) => a[0].localeCompare(b[0], "da")).map(([owner, list]) =>
-      list.sort((a, b) => a.code.localeCompare(b.code)).map((l, i) => `<tr${i ? "" : ' class="first"'}>${i ? "" : `<th scope="rowgroup" rowspan="${list.length}">${esc(owner)}${contact(contacts.holders[owner])}</th>`}
+      list.sort((a, b) => a.code.localeCompare(b.code)).map((l, i) => `<tr${i ? "" : ' class="first"'}>${i ? "" : `<th scope="rowgroup" rowspan="${list.length}">${esc(owner)}${contact(contacts?.holders?.[owner])}</th>`}
         <td><a href="index.html#licence=${encodeURIComponent(l.code)}">${esc(l.code)}</a></td>
         <td>${l.town ? `${esc(l.town.name)}, ${Math.round(l.town.d)} km` : "–"}</td>
         <td${l.gems.length ? "" : ' class="none"'}>${l.gems.length ? esc(l.gems.join(", ").replace(/ gemstone/g, "")) : "None"}</td>
