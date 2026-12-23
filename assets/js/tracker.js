@@ -1,7 +1,7 @@
 /* Greenland Metals: licence and project tracker (tracker.html) */
 (function () {
   "use strict";
-  const { STATUS, mineSvg, esc, fmt, getJSON } = window.GM;
+  const { STATUS, mineSvg, projectUrl, companyUrl, esc, fmt, getJSON } = window.GM;
   const DATA = "data/";
   const $ = id => document.getElementById(id);
   const fmtDate = d => new Date(d + "T12:00:00Z").toLocaleDateString("en-GB", { day: "numeric", month: "short", year: "numeric" });
@@ -43,7 +43,7 @@
       const c = companies.find(x => x.owners.includes(owner) || (x.codes || []).includes(licCode));
       if (!c) return esc(owner);
       const same = owner.toLowerCase().startsWith(c.name.toLowerCase());
-      return `<a href="company.html?id=${encodeURIComponent(c.id)}">${esc(owner)}</a>${same ? "" : `<small>${esc(c.name)}</small>`}`;
+      return `<a href="${companyUrl(c.id)}">${esc(owner)}</a>${same ? "" : `<small>${esc(c.name)}</small>`}`;
     }
 
     const count = k => current.filter(p => p.kind === k).length;
@@ -66,7 +66,7 @@
         <table class="tr-table"><thead><tr><th>Licence</th><th>Holder</th><th class="num">Area</th><th>In the register now</th></tr></thead><tbody>${list.map(w => {
           const p = projects.filter(x => (x.licenceCodes || []).includes(w.code));
           const k = outcome(w), o = OUTCOME[k];
-          return `<tr><td class="tr-code">${code(w.code, byCode.has(w.code))}${p.map(x => `<small>${esc(x.name)}</small>`).join("")}</td><td>${holder(w.owner, w.code)}</td><td class="num">${km2(w.area)}</td><td>${pill(k === "extended" ? { ...o, label: "Extended to " + fmtDate(w.newEnd) } : o)}</td></tr>`;
+          return `<tr><td class="tr-code">${code(w.code, byCode.has(w.code))}${p.map(x => `<small><a href="${esc(projectUrl(x))}">${esc(x.name)}</a></small>`).join("")}</td><td>${holder(w.owner, w.code)}</td><td class="num">${km2(w.area)}</td><td>${pill(k === "extended" ? { ...o, label: "Extended to " + fmtDate(w.newEnd) } : o)}</td></tr>`;
         }).join("")}</tbody></table>
         ${onMap.length ? `<a class="btn small" href="${mapUrl(onMap)}">See ${onMap.length === 1 ? "it" : "all " + onMap.length} on the map</a>` : ""}
       </section>`;
@@ -125,7 +125,7 @@
       $("tr-projects").innerHTML = `<table class="tr-table tr-proj"><thead><tr><th>Project</th><th>Stage</th><th>Licence holder</th><th>Licence</th><th>End date</th></tr></thead><tbody>${live.filter(p => stage === "all" || p.status === stage).map(p => {
         const codes = p.licenceCodes || [], L = codes.map(c => byCode.get(c)).filter(Boolean).sort((a, b) => a.expires.localeCompare(b.expires));
         const next = L[0], same = next ? L.filter(l => l.expires === next.expires).length : 0;
-        return `<tr><td><a href="index.html#project=${encodeURIComponent(p.id)}">${esc(p.name)}</a><small>${esc(p.commodities.slice(0, 3).join(", "))}</small></td>
+        return `<tr><td><a href="${esc(projectUrl(p))}">${esc(p.name)}</a><small>${esc(p.commodities.slice(0, 3).join(", "))}</small></td>
           <td><span class="tr-pill tr-stage">${mineSvg(p.status, 20)}${esc(STATUS[p.status].label)}</span></td>
           <td${next ? "" : ' class="tr-none"'}>${next ? holder(next.owner, next.code) : "–"}</td>
           <td${next ? "" : ' class="tr-why"'}>${!L.length ? (codes.length ? "Not on the active list" : esc(p.licence || "None linked")) : L.length === 1 ? code(next.code, true) : `<a href="${mapUrl(L.map(l => l.code))}">${L.length} licences</a>`}</td>

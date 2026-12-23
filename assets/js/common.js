@@ -94,6 +94,7 @@
 
   function initNav() {
     document.querySelectorAll("[data-logo]").forEach(el => { el.innerHTML = LOGO; });
+    document.querySelectorAll("[data-mine]").forEach(el => { el.innerHTML = mineSvg(el.dataset.mine, 20); });
     const t = document.querySelector(".nav-toggle"), l = document.querySelector(".nav-links");
     if (t && l) t.addEventListener("click", () => { const o = l.classList.toggle("open"); t.setAttribute("aria-expanded", o); });
   }
@@ -111,6 +112,10 @@
     if (s < 86400 * 7) return Math.round(s / 86400) + " d ago";
     return date.toLocaleDateString("en-GB", { day: "numeric", month: "short", year: "numeric" });
   }
+
+  /* Addresses of the pages written by scripts/build_pages.py */
+  const projectUrl = p => p.page || `projects/${encodeURIComponent(p.id)}.html`;
+  const companyUrl = id => `company/${encodeURIComponent(id)}.html`;
 
   /* "Tanbreez" for "Tanbreez Rare Earth Project", for labels on maps */
   function shortName(n) { return n.replace(/ (Rare Earth|Gold|Molybdenum|Graphite|Anorthosite|Ilmenite|Zinc|Ruby|Iron Ore|Coal|Copper|Lead-Zinc|Olivine|Marble|Niobium-Tantalum|Nickel-Copper-PGE|PGM–Gold|Zinc-Lead-Silver).*$/, "").replace(/\s*\(.*\)$/, ""); }
@@ -136,6 +141,6 @@
     if (el) el.scrollIntoView();
   }
 
-  global.GM = { GROUPS, SIGNIFICANCE, STATUS, esc, safeUrl, fmt, drawSymbol, shapeSvg, mineSvg, shortName, initNav, getJSON, timeAgo, photo, cite, scrollToHash };
+  global.GM = { GROUPS, SIGNIFICANCE, STATUS, esc, safeUrl, fmt, drawSymbol, shapeSvg, mineSvg, shortName, projectUrl, companyUrl, initNav, getJSON, timeAgo, photo, cite, scrollToHash };
   document.addEventListener("DOMContentLoaded", initNav);
 })(window);

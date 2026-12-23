@@ -1,7 +1,7 @@
 /* Area report (report.html?lat=…&lon=…&r=…): everything the site's data hold about one spot, on one printable page */
 (function () {
   "use strict";
-  const { GROUPS, SIGNIFICANCE, STATUS, esc, safeUrl, fmt, shapeSvg, mineSvg, shortName, getJSON } = window.GM;
+  const { GROUPS, SIGNIFICANCE, STATUS, esc, safeUrl, fmt, shapeSvg, mineSvg, shortName, projectUrl, companyUrl, getJSON } = window.GM;
   const $ = id => document.getElementById(id);
   const RADII = [10, 25, 50, 100], ROWS = 25, OUTSIDE_KM = 150, EARTH_KM = 6371;
   /* GEUS still lists Ivittuut as a town, but nobody has lived there since the mine closed */
@@ -158,7 +158,7 @@
   }
   function holder(l, companies) {
     const c = companies.find(x => x.owners.includes(l.owner) || (x.codes || []).includes(l.code));
-    return c ? `<a href="company.html?id=${encodeURIComponent(c.id)}">${esc(l.owner || c.legal)}</a>` : esc(l.owner || "Not named");
+    return c ? `<a href="${companyUrl(c.id)}">${esc(l.owner || c.legal)}</a>` : esc(l.owner || "Not named");
   }
   const licenceLink = l => l.code ? `<a href="index.html#licence=${encodeURIComponent(l.code)}">${esc(l.code)}</a>` : "No number yet";
 
@@ -208,7 +208,7 @@
       </dl></div></div></section>
 
     <section><div class="container"><h2>Mines and projects</h2>
-      ${a.projects.length ? `<div class="ar-projects">${a.projects.map(p => `<article><h3>${mineSvg(p.status, 22)}<a href="index.html#project=${encodeURIComponent(p.id)}">${esc(p.name)}</a></h3>
+      ${a.projects.length ? `<div class="ar-projects">${a.projects.map(p => `<article><h3>${mineSvg(p.status, 22)}<a href="${esc(projectUrl(p))}">${esc(p.name)}</a></h3>
         <p class="muted small">${esc(STATUS[p.status].label)}, ${esc(p.commodities.slice(0, 4).join(", "))}. ${km(p.d)} ${bearing(p.p)}${p.approx ? ", position approximate" : ""}.</p>
         <p>${esc(p.summary)}</p>${[p.page ? `<a href="${esc(p.page)}">Full deposit profile</a>` : "", resources(p)].filter(Boolean).map(x => `<p class="small">${x}</p>`).join("")}</article>`).join("")}</div>` : `<p class="intro">None of the ${data.projects.projects.length} mines and projects described on this site lies within ${a.r} km.</p>`}</div></section>
 

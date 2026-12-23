@@ -36,11 +36,14 @@ jobs:
       - name: Write the new dates into the pages
         run: python3 scripts/stamp_dates.py
         continue-on-error: true
+      - name: Rewrite the project pages and company profiles
+        run: python3 scripts/build_pages.py
+        continue-on-error: true
       - name: Commit changes
         run: |
           git config user.name "greenlandmetals-bot"
           git config user.email "actions@users.noreply.github.com"
-          git add data/ index.html companies.html resources.html
+          git add data/ index.html companies.html resources.html sitemap.xml projects/ company/
           if git diff --cached --quiet; then echo "No changes"; exit 0; fi
           git commit -m "Update news and map data $(date -u +'%Y-%m-%d %H:%M UTC')"
           git push

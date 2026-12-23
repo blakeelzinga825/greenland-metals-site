@@ -1,7 +1,7 @@
 /* Resource and reserve tables (resources.html), drawn from data/resources.json */
 (function () {
   "use strict";
-  const { GROUPS, shapeSvg, esc, safeUrl, fmt, getJSON, scrollToHash } = window.GM;
+  const { GROUPS, shapeSvg, esc, safeUrl, projectUrl, companyUrl, fmt, getJSON, scrollToHash } = window.GM;
   const longDate = d => new Date(d + "T12:00:00Z").toLocaleDateString("en-GB", { day: "numeric", month: "long", year: "numeric" });
   const link = s => `<a href="${esc(safeUrl(s.url))}" target="_blank" rel="noopener">${esc(s.title)}</a>`;
   const num = n => n.toLocaleString("en-US", { maximumFractionDigits: 3 });
@@ -9,8 +9,8 @@
   const tonnage = t => Array.isArray(t) ? `${num(t[0])} to ${num(t[1])} Mt` : t < 1 && String(t).length > 3 ? `${fmt(Math.round(t * 1e6))} t` : `${num(t)} Mt`;
 
   function estimate(e, table) {
-    const name = e.page || e.project ? `<a href="${esc(e.page || "index.html#project=" + encodeURIComponent(e.project))}">${esc(e.name)}</a>` : esc(e.name);
-    const holder = e.company ? `<a href="company.html?id=${encodeURIComponent(e.company)}">${esc(e.holder)}</a>` : esc(e.holder);
+    const name = e.page || e.project ? `<a href="${esc(e.page || projectUrl({ id: e.project }))}">${esc(e.name)}</a>` : esc(e.name);
+    const holder = e.company ? `<a href="${companyUrl(e.company)}">${esc(e.holder)}</a>` : esc(e.holder);
     const span = e.rows.length > 1 ? ` rowspan="${e.rows.length}"` : "";
     const rows = e.rows.map(([cls, t, grades, part], i) => `<tr>${i ? "" : `<th scope="rowgroup" class="rs-name"${span}>${name}<small>${holder}</small></th>`}
       <td class="rs-class">${part ? `${esc(part)}, ${esc(cls.toLowerCase())}` : esc(cls)}</td><td class="num rs-t">${esc(tonnage(t))}</td>${grades.map((g, k) => `<td class="num" data-label="${esc(table.cols[k])}">${esc(g) || "<span class=\"rs-none\">–</span>"}</td>`).join("")}

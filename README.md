@@ -9,14 +9,15 @@ A complete, static website for **greenlandmetals.com** with these pages:
 | **Geology** | `geology.html` | Geological map, the ten provinces with ages and sources, a time scale, redrawn sections of Black Angel, Ilímaussaq and Skaergaard, and a table of 16 commodities. |
 | **Deposit profiles** | `kvanefjeld.html` | One in-depth page per deposit: geology, resource, history, ownership, law, disputes and sources. New ones reuse `assets/css/deposit.css`. |
 | **History** | `history.html` | A timeline from about 2500 BCE with citations and dated photographs, how licensing works, common questions. |
-| **Companies** | `companies.html`, `company.html?id=` | Register of the companies, with a profile for each. |
+| **Project pages** | `projects/<id>.html` | One page for each mine or project without a deposit profile: facts, resource estimates, licence, geology, headlines and sources. Written by `scripts/build_pages.py` from the data files. |
+| **Companies** | `companies.html`, `company/<id>.html` | Register of the companies, with a profile for each, written by the same script. Old `company.html?id=` links are sent on. |
 | **Sources and methods** | `sources.html` | What occurrence, deposit, resource and reserve mean, how the data are processed, where published sources disagree, bibliography, photo credits. |
 | **Resource table** | `resources.html` | Published resource and reserve estimates side by side, with class, date, code, cut-off and source. Downloads as CSV. |
 | **Area report** | `report.html?lat=…&lon=…&r=…` | One printable page about any spot: occurrences, projects and licences within 10 to 100 km, the rock province, GEUS assessments and the closest towns. Opened from the map (*Area report*) or by typing coordinates. Reads the same data files as the map, so it needs no upkeep of its own. |
 | **Licence tracker** | `tracker.html` | Licences near their end date and what happened to them, a log of register changes (granted, extended, expired, new holder), and the stage and licence of every current project. |
 | **Contact** | `contact.html` | Contact form delivered by Formspree (the form ID is in the form's `action`), plus a LinkedIn link. `?topic=advertise`, `domain`, `correction` or `company` preselects the subject. |
 
-No build step, no database, no server-side code. It runs on any static web host.
+No database, no server-side code. The project pages, company profiles and company table are written by a script and saved in the repository, so search engines can read them without JavaScript. It runs on any static web host.
 
 ---
 
@@ -60,7 +61,8 @@ Even without any automation the news page still shows fresh stories: each visito
 | Guided map tours | `data/tours.json` |
 | Geological provinces: text, colours (also used by both maps), linked projects | `data/geology-guide.json` |
 | Hand-picked "key story" headlines (always kept) | `data/news-seed.json` |
-| Google sitemap (add a line for every new page or company profile) | `sitemap.xml` |
+| Google sitemap (add a line for every new page; project pages and company profiles are added by the script) | `sitemap.xml` |
+| Menu and footer | Every page has its own copy. Project pages and company profiles take theirs from `companies.html` when `scripts/build_pages.py` runs |
 | Photos, captions and photo credits | `data/images.json`, files in `assets/img/photos/` |
 | Colours, fonts and shared styles | top of `assets/css/site.css` |
 | Link preview pictures (1200 × 630) | `assets/img/share/` |
@@ -77,6 +79,8 @@ python3 scripts/update_news.py         # headlines
 ```
 
 After changing a `checked` date in `data/companies.json` or `data/resources.json`, run `python3 scripts/stamp_dates.py`. It writes the date into the page, so it shows without JavaScript. The update workflow also runs it.
+
+After changing projects, companies, resources, photos or references, run `python3 scripts/build_pages.py` and commit the pages it writes in `projects/` and `company/`. Don't edit those pages by hand: the update workflow rewrites them.
 
 The geology layers (`data/geology.geojson`) do not change over time. Rebuild them only to change the borders, with `scripts/build_geology_layers.py` (the extra Python packages are listed at the top of the file).
 

@@ -3,7 +3,7 @@
  */
 (function () {
   "use strict";
-  const { GROUPS, SIGNIFICANCE, STATUS, esc, safeUrl, fmt, drawSymbol, shapeSvg, mineSvg, shortName, getJSON, photo } = window.GM;
+  const { GROUPS, SIGNIFICANCE, STATUS, esc, safeUrl, fmt, drawSymbol, shapeSvg, mineSvg, shortName, projectUrl, companyUrl, getJSON, photo } = window.GM;
   let images = {}, references = {};
 
   const CURRENT_YEAR = new Date().getFullYear();
@@ -828,12 +828,12 @@
         ${p.local ? `<div class="d-local">${esc(p.local)}</div>` : ""}
         <div class="facts-row">${esc(p.commodities.join(", "))}</div>
       </div>
-      <div class="d-sec"><p>${esc(p.summary)}</p>${p.page ? `<p><a href="${esc(p.page)}">Full deposit profile</a></p>` : ""}</div>
+      <div class="d-sec"><p>${esc(p.summary)}</p><p><a href="${esc(projectUrl(p))}">${p.page ? "Full deposit profile" : "Project page"}</a></p></div>
       ${p.facts && p.facts.length ? `<div class="d-sec"><h3>Key facts</h3><ul class="d-facts">${p.facts.map(f => `<li>${esc(f)}</li>`).join("")}</ul></div>` : ""}
       <div class="d-sec"><h3>At a glance</h3><dl class="d-meta">
         <dt>Location</dt><dd>${esc(p.region)}</dd>
         <dt>Coordinates</dt><dd>${fmtCoord(p.lat, p.lon)}${p.approx ? " (approx.)" : ""}</dd>
-        ${p.operator ? `<dt>Company</dt><dd>${esc(p.operator)}${co ? `<br><a href="company.html?id=${encodeURIComponent(co.id)}">Company profile and contacts</a>` : ""}</dd>` : ""}
+        ${p.operator ? `<dt>Company</dt><dd>${esc(p.operator)}${co ? `<br><a href="${companyUrl(co.id)}">Company profile and contacts</a>` : ""}</dd>` : ""}
         ${p.licence ? `<dt>Licence</dt><dd>${esc(p.licence)}</dd>` : ""}
         ${o ? `<dt>Deposit type</dt><dd>${esc(o.m || "–")}</dd>` : ""}
       </dl></div>
