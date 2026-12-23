@@ -20,7 +20,7 @@
 <link rel="preload" href="assets/fonts/libre-franklin-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="assets/vendor/leaflet/leaflet.css">
 <link rel="stylesheet" href="assets/css/site.css">
-<link rel="stylesheet" href="assets/css/map.css">
+<link rel="stylesheet" href="assets/css/map.css?v=2">
 </head>
 <body class="map-page">
 <header class="site-nav">
@@ -141,6 +141,21 @@
 
     <div class="count-pill" id="count-pill" aria-live="polite"></div>
 
+    <!-- links for first-time visitors; map.js shows it once the data is in, unless it was closed before -->
+    <section class="start-here" id="start-here" aria-label="Start here" hidden>
+      <div class="sh-head">
+        <h2>Start here</h2>
+        <button type="button" class="sh-toggle" id="start-toggle" aria-expanded="false" aria-controls="start-links">Start here <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button>
+        <button type="button" class="icon-btn btn small" id="start-close" aria-label="Close Start here">✕</button>
+      </div>
+      <ul id="start-links">
+        <li><button type="button" data-start-tab="tours">Take a guided tour<small>Rare earths, gold, gems and old mines</small></button></li>
+        <li><button type="button" data-start-tab="projects">Browse mines and projects<small>Working, planned and closed, one by one</small></button></li>
+        <li><a href="gemstones.html">Learn about the gemstones<small>Ruby, tugtupite, nuummite and others</small></a></li>
+        <li><a href="careers.html">Training and careers<small>Courses, schools and mining jobs</small></a></li>
+      </ul>
+    </section>
+
     <!-- time travel -->
     <div class="timebar" id="timebar">
       <button class="btn small" id="time-toggle" aria-pressed="false">
@@ -185,7 +200,7 @@
 <script src="assets/js/common.js"></script>
 <script src="assets/js/wheel-zoom.js"></script>
 <script src="assets/js/map-limits.js"></script>
-<script src="assets/js/map.js"></script>
+<script src="assets/js/map.js?v=2"></script>
 <script data-goatcounter="https://greenlandmetals.goatcounter.com/count"
         async src="//gc.zgo.at/count.js"></script>
 </body>
