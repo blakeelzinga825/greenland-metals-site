@@ -337,6 +337,32 @@ def estimate(e, table):
 <p class="note">Reported by {esc(e["holder"])}. Code: {esc(e["code"])}. Cut-off: {esc(e["cutoff"])}. Source: {ext(e["source"]["url"], esc(e["source"]["title"]))}{f". Also: {more}" if more else ""}.{f" {esc(e['note'])}" if e.get("note") else ""}</p>"""
 
 
+def production_chart(c):
+    """Columns drawn in HTML, so the text keeps its size on a phone. The table under it has the same figures."""
+    years = [y for g in c["groups"] for y in g["years"]]
+    top = max(y[3] for y in years)
+    total = lambda rows, i: sum(y[i] for y in rows)
+    groups = "".join(
+        f'<div class="pr-group" style="flex-grow:{len(g["years"])}"><div class="pr-cols">'
+        + "".join(f'<div><b>{number(oz)}</b><i style="height:{oz / top * 100:.1f}%"></i><span>{year}</span></div>' for year, _, _, oz in g["years"])
+        + f'</div><p>Processed in {esc(g["place"])}<br>{number(total(g["years"], 3))} oz</p></div>' for g in c["groups"])
+    rows = "".join(f'<tr><th scope="row">{year}</th><td>{esc(g["place"])}</td><td class="num">{number(t)}</td><td class="num">{grade:.2f}</td><td class="num">{number(oz)}</td></tr>'
+                   for g in c["groups"] for year, t, grade, oz in g["years"])
+    return f"""<figure class="pr-chart"><h3>{esc(c["title"])}</h3><p class="pr-unit">{esc(c["unit"])}</p>
+<div class="pr-plot" role="img" aria-label="Column chart of the gold recovered each year. The table below has the figures.">{groups}</div></figure>
+<details class="pr-figures"><summary>Show the figures as a table</summary>
+<table class="data"><thead><tr><th scope="col">Year</th><th scope="col">Processed in</th><th scope="col" class="num">Ore, dry t</th><th scope="col" class="num">Gold, g/t</th><th scope="col" class="num">Recovered, oz</th></tr></thead>
+<tbody>{rows}<tr class="sum"><th scope="row">Total</th><td></td><td class="num">{number(total(years, 1))}</td><td class="num"></td><td class="num">{number(total(years, 3))}</td></tr></tbody></table></details>
+{"".join(f'<p class="note">{esc(n)}</p>' for n in c["notes"])}"""
+
+
+def history(h):
+    events = "".join(f'<li><time datetime="{esc(when)}">{esc(when)}</time><div>{esc(text)}</div></li>' for when, text in h["events"])
+    return f"""<ol class="p-time">{events}</ol>
+{production_chart(h["production"]) if h.get("production") else ""}
+<p class="note">Source: {ext(h["source"]["url"], esc(h["source"]["title"]))}.</p>"""
+
+
 def periods(p):
     return ", ".join(f"{'c. ' if a < 1800 else ''}{a}" if a == b else f"{'c. ' if a < 1800 else ''}{a} to {b or 'today'}" for a, b in p["periods"])
 
@@ -392,6 +418,7 @@ def project_page(p, d):
     refs = [d["references"][r] | {"id": r} for r in p.get("refs", []) if r in d["references"]]
 
     sections = [("facts", "Key facts", f'<ul class="co-facts">{"".join(f"<li>{esc(f)}</li>" for f in p["facts"])}</ul>' if p["facts"] else "")]
+    sections.append(("history", "History", history(p["history"]) if p.get("history") else ""))
     sections.append(("resources", "Resource estimates", "\n".join(estimate(e, t) for e, t in estimates)
                      + '\n<p class="note"><a href="../resources.html">Compare with other deposits</a>. <a href="../sources.html#terms">What resource and reserve mean</a>.</p>' if estimates else ""))
     sections.append(("licences", "Licences", f'{licence_table(licences)}\n{register_note(d)}' if licences else ""))
@@ -403,7 +430,7 @@ def project_page(p, d):
         f'<li><a href="{project_url(x)}">{esc(x["name"])}</a><span>{number(km)} km</span><div>{esc(STATUS[x["status"]])}. {esc(", ".join(x["commodities"][:3]))}</div></li>' for km, x in near) + "</ul>"))
     sections.append(("sources", "Sources", '<ul class="co-sources">' + "".join(f'<li>{ext(s["url"], esc(s["title"]))}</li>' for s in p["sources"])
                      + "".join(f'<li><a href="../sources.html#ref-{esc(r["id"])}">{esc(r["short"])}</a>, in the bibliography</li>' for r in refs)
-                     + f'</ul>\n<p class="note">Project details last updated {long_date(d["projectsUpdated"])}. Found an error? <a href="../contact.html?topic=correction">Send a correction</a>.</p>'))
+                     + f'</ul>\n<p class="note">Project details last updated {long_date(p.get("updated") or d["projectsUpdated"])}. Found an error? <a href="../contact.html?topic=correction">Send a correction</a>.</p>'))
     html = "\n".join(f'<section id="{i}"><div class="container p-side"><h2>{h}</h2><div class="p-text">{b}</div></div></section>' for i, h, b in sections if b)
 
     body = f"""<main>

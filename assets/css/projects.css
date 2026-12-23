@@ -17,4 +17,20 @@
 .pr-near li { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 2px 18px; padding: 12px 0; border-top: 1px solid var(--line); }
 .pr-near span { font-variant-numeric: tabular-nums; }
 .pr-near div { grid-column: 1 / -1; color: var(--muted); font-size: 14.5px; }
+.pr-chart { margin-top: 38px; }
+.pr-unit { color: var(--muted); font-size: 14.5px; margin: 4px 0 0; }
+.pr-plot { display: flex; gap: clamp(14px, 3vw, 34px); max-width: 620px; margin-top: 16px; }
+.pr-group { flex-basis: 0; min-width: 0; }
+.pr-cols { display: flex; height: 270px; border-bottom: 1px solid var(--navy); margin-bottom: 26px; }
+.pr-cols div { flex: 1; min-width: 0; height: 100%; padding-top: 24px; position: relative; display: flex; flex-direction: column; align-items: center; justify-content: flex-end; }
+.pr-cols div::before { content: ""; flex: 1 1 0; }
+.pr-cols b { font-size: 14px; font-weight: 600; line-height: 20px; margin-top: -20px; }
+.pr-cols i { flex: none; width: 24px; background: var(--oxide); border-radius: 4px 4px 0 0; print-color-adjust: exact; -webkit-print-color-adjust: exact; }
+.pr-cols span { position: absolute; top: 100%; font-size: 14.5px; line-height: 26px; }
+.pr-group p { margin: 6px 0 0; padding-top: 6px; border-top: 1px solid var(--line); text-align: center; font-size: 14px; line-height: 1.4; color: var(--text-2); }
+.pr-figures { margin-top: 20px; }
+.pr-figures summary { cursor: pointer; color: var(--accent); font-weight: 600; font-size: 15px; }
+.pr-figures .data { margin-top: 12px; }
+.pr-figures .sum > * { font-weight: 700; }
 @media (max-width: 760px) { .pr-open .p-facts div { grid-template-columns: 108px minmax(0, 1fr); } }
+@media (max-width: 480px) { .pr-figures .data { font-size: 13.5px; } .pr-figures .data :is(th, td) { padding-right: 8px; font-size: 13px; } }

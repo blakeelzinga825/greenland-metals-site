@@ -30,14 +30,127 @@
      null
     ]
    ],
-   "summary": "Gold in a narrow quartz vein, found in 1992. It was mined from 2004 to 2013 and brought back into production by Amaroq, which poured its first gold during commissioning in 2024 and 2025.",
+   "summary": "Gold in a narrow quartz vein, found in 1992. It was mined from 2004 to 2013 and brought back into production by Amaroq, which poured its first gold on 27 November 2024.",
    "facts": [
     "Output in 2025, the commissioning year: about 6,600 oz of gold",
     "Company guidance for 2026: 25,000 to 35,000 oz, with a flotation circuit expected to raise recovery above 90% in the second half",
     "GEUS lists about 655,000 t of ore mined from 2004 to 2009",
-    "The company reported a drill intercept of 1,840 g/t gold over 0.5 m in 2025. A single intercept is not the grade of the deposit"
+    "The company reported a drill intercept of 1,840 g/t gold over 0.5 m in 2025. A single intercept is not the grade of the deposit",
+    "The Main Vein is 0.05 to 2 m wide, and its gold grains reach 8 mm, according to Amaroq's September 2026 technical report"
    ],
+   "history": {
+    "events": [
+     [
+      "1986",
+      "The consultants Carl Nielsen A/S report gold in loose sediment in the valley below the mountain."
+     ],
+     [
+      "1992",
+      "In September the state-owned company NunaOil finds the Main Vein in outcrop, about 400 m above sea level. The quartz holds visible gold and can be followed for 800 m up the mountain."
+     ],
+     [
+      "1993",
+      "Mountaineers chip samples from the vein along more than 1,000 m of the near-vertical north face."
+     ],
+     [
+      "1998",
+      "The first tunnel is driven, 280 m long, to test how the gold continues inside the mountain."
+     ],
+     [
+      "2003",
+      "Crew Gold receives a 30-year mining licence in April."
+     ],
+     [
+      "2004",
+      "Mining starts. There is no processing plant at the mine, so the ore is shipped to Spain and, from 2007, to Newfoundland in Canada."
+     ],
+     [
+      "2009",
+      "Underground mining stops by the end of February. In July Crew Gold sells the mine for US$1.5 million to Angus & Ross, which becomes Angel Mining."
+     ],
+     [
+      "2011",
+      "Angel Mining pours its first gold in May, from a US$35 million plant built inside the mine. From June 2011 to July 2013 it averages about 600 oz a month. The target was 2,000 oz."
+     ],
+     [
+      "2013",
+      "Angel Mining goes into administration in February. The closure is announced in October, and the last mining staff leave by mid-November."
+     ],
+     [
+      "2015",
+      "A joint venture sets up Nalunaq A/S to take over the mine. The licence is transferred to it in March 2016. Amaroq now owns all of the company."
+     ],
+     [
+      "2024",
+      "Amaroq pours its first gold on 27 November. It counts the output since then as commissioning, and was aiming for commercial production in the fourth quarter of 2026."
+     ]
+    ],
+    "production": {
+     "title": "Gold recovered from Nalunaq ore, 2004 to 2009",
+     "unit": "Troy ounces",
+     "groups": [
+      {
+       "place": "Spain",
+       "years": [
+        [
+         2004,
+         94281,
+         17.12,
+         50494
+        ],
+        [
+         2005,
+         147924,
+         17.78,
+         81807
+        ],
+        [
+         2006,
+         73784,
+         16.19,
+         37038
+        ]
+       ]
+      },
+      {
+       "place": "Newfoundland",
+       "years": [
+        [
+         2007,
+         120069,
+         15.29,
+         55776
+        ],
+        [
+         2008,
+         141665,
+         12.74,
+         54672
+        ],
+        [
+         2009,
+         78937,
+         13.33,
+         31873
+        ]
+       ]
+      }
+     ],
+     "notes": [
+      "Years follow the audited mill reports. There was a lag between mining the ore and processing it, and underground mining had stopped by the end of February 2009. The mill reports for part of 2005 and 2006 were missing, so the source used figures from an earlier study.",
+      "Angel Mining's output from 2011 to 2013 is not in the chart, because the source gives only an estimated total of 14,823 oz. Added to the 311,660 oz above, that makes about 326,500 oz. Elsewhere the same report gives 367,130 oz, with more credited to Crew Gold, and does not explain the difference. The lower total is used here because it matches the yearly figures."
+     ]
+    },
+    "source": {
+     "title": "Technical report, September 2026",
+     "url": "https://wp-amaroq-minerals-2024.s3.eu-west-2.amazonaws.com/media/2026/09/NI-43-101-MRE5.pdf"
+    }
+   },
    "sources": [
+    {
+     "title": "Amaroq: Nalunaq technical report by Bara Consulting (Sep 2026)",
+     "url": "https://wp-amaroq-minerals-2024.s3.eu-west-2.amazonaws.com/media/2026/09/NI-43-101-MRE5.pdf"
+    },
     {
      "title": "Mining Weekly: Amaroq beats midpoint of gold guidance (Jan 2026)",
      "url": "https://www.miningweekly.com/article/amaroq-beats-midpoint-of-gold-production-guidance-at-nalunaq-in-commissioning-year-2026-01-08"
@@ -47,7 +160,8 @@
      "url": "https://www.ajbell.co.uk/news/articles/amaroq-eyes-least-four-fold-gold-production-increase-2026"
     }
    ],
-   "photo": "nalunaq-vein"
+   "photo": "nalunaq-vein",
+   "updated": "2026-12-23"
   },
   {
    "id": "white-mountain",

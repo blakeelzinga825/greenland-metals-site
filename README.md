@@ -68,7 +68,7 @@ Even without any automation the news page still shows fresh stories: each visito
 | Link preview pictures (1200 × 630) | `assets/img/share/` |
 | News search terms and RSS feeds | top of `scripts/update_news.py` (`GDELT_QUERIES`, `FEEDS`) |
 
-Project `status` values: `operating`, `development`, `advanced`, `dormant`, `historic`. A project's `licenceCodes` lists the licences covering it, which the tracker page looks up in the register. A project's `geusId` links it to the official GEUS record so the geology and resource tables appear in its panel.
+Project `status` values: `operating`, `development`, `advanced`, `dormant`, `historic`. A project's `licenceCodes` lists the licences covering it, which the tracker page looks up in the register. A project's optional `history` holds dated events and yearly production (year, ore in dry tonnes, grade in g/t, ounces), which its page shows as a timeline and a chart, and `updated` overrides the date shown on that page. A project's `geusId` links it to the official GEUS record so the geology and resource tables appear in its panel.
 
 Refresh official data manually any time:
 
