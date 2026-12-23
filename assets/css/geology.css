@@ -51,7 +51,7 @@
 .plate .photo-kakortokite { object-position: 50% 62%; }
 .minerals tbody th { width: 19%; }
 .minerals tbody th { font: 700 16.5px/1.3 var(--display); }
-.minerals tbody th svg { float: left; margin: 2px 9px 0 0; }
+.minerals tbody th :is(svg, canvas) { float: left; margin: 2px 9px 0 0; }
 .minerals tbody th > span { display: block; overflow: hidden; }
 .minerals small { font-family: var(--font); }
 .minerals .go a { display: block; white-space: nowrap; }
