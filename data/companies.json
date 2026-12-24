@@ -336,6 +336,12 @@
    "match": "critical metals|tanbreez",
    "news": [
     {
+     "date": "2026-12-21",
+     "title": "Critical Metals agrees to buy titanium company Velta and signs letter of intent to sell it on",
+     "source": "GlobeNewswire",
+     "url": "https://www.globenewswire.com/news-release/2026/12/21/3425146/0/en/critical-metals-corp-announces-velta-titanium-acquisition-and-subsequently-executes-a-letter-of-intent-for-its-proposed-divestment-involving-us-31-5-million-cash-and-purchaser-equi.html"
+    },
+    {
      "date": "2026-12-04",
      "title": "Critical Metals completes Tanbreez pilot plant installation and brings laboratory into full operation",
      "source": "GlobeNewswire",
@@ -926,6 +932,12 @@
    "contactSource": "https://greenlandmines.com/contact/",
    "match": "greenland mines|skaergaard|sarfartoq",
    "news": [
+    {
+     "date": "2026-12-22",
+     "title": "Greenland Mines applies to expand Skaergaard licence area by about 107 km²",
+     "source": "Greenland Mines",
+     "url": "https://greenlandmines.com/news/2026-12-22-skaergaard-license-expansion-application"
+    },
     {
      "date": "2026-12-17",
      "title": "Sedgman named process engineering advisor for Skaergaard",
