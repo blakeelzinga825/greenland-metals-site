@@ -8,6 +8,8 @@ Sources
   * Mining Weekly's Greenland topic page (headline, date + link only)
   * The hand-checked company news in data/companies.json
 
+Notes in data/news-notes.json, keyed by story address, are copied onto their stories.
+
 Every run merges new headlines into the existing file, so the archive grows over
 time (kept to MAX_DAYS / MAX_ITEMS). Standard library only.
 
@@ -336,8 +338,13 @@ def main():
         by_title[key] = art
 
     arts = sorted(by_url.values(), key=lambda x: x["date"], reverse=True)[:MAX_ITEMS]
+    with open(os.path.join(ROOT, "data", "news-notes.json"), encoding="utf-8") as fh:
+        notes = json.load(fh)
     for x in arts:
         x.pop("via", None)
+        x.pop("note", None)
+        if x["url"] in notes:
+            x["note"] = notes[x["url"]]
         if "desc" in x and not x["desc"]:
             x.pop("desc")
     os.makedirs(os.path.dirname(OUT), exist_ok=True)

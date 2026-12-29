@@ -550,6 +550,12 @@
    "match": "greenroc|amitsoq",
    "news": [
     {
+     "date": "2026-12-17",
+     "title": "GreenRoc awarded £1.1m Horizon Europe grant for graphite processing",
+     "source": "6ix / RNS",
+     "url": "https://6ix.com/news/award-of-pound11m-horizon-europe-grant"
+    },
+    {
      "date": "2026-12-15",
      "title": "Amitsoq Phase III assays: high-grade graphite",
      "source": "6ix / RNS",
@@ -1460,9 +1466,15 @@
    "tagline": "In a legal dispute with Greenland over the Kvanefjeld rare earth and uranium project.",
    "about": [
     {
-     "text": "Energy Transition Minerals wants to develop Kvanefjeld, which has been blocked since Greenland's 2021 uranium law. Its exploration licence expired at the end of 2025.",
+     "text": "Energy Transition Minerals wants to develop Kvanefjeld, which has been blocked since Greenland's 2021 uranium law.",
      "src": [
       "ms"
+     ]
+    },
+    {
+     "text": "Its exploration licence expired on 31 December 2025.",
+     "src": [
+      "q2"
      ]
     },
     {
@@ -1475,6 +1487,12 @@
      "text": "The company says it had earned the right to a mining licence. Greenland's government denies this in the defence it filed with the High Court of Greenland on 15 December 2026.",
      "src": [
       "ms"
+     ]
+    },
+    {
+     "text": "The main hearing is set for 12 days in Nuuk between 5 October and 3 November 2027.",
+     "src": [
+      "hear"
      ]
     }
    ],
@@ -1516,6 +1534,18 @@
      "date": "2026-12-22",
      "title": "Licence register",
      "url": "tracker.html"
+    },
+    "q2": {
+     "kind": "company",
+     "date": "2026-07-30",
+     "title": "Quarterly report, June 2026",
+     "url": "https://www.listcorp.com/asx/etm/energy-transition-minerals-ltd/news/quarterly-activities-appendix-5b-cash-flow-report-3383323.html"
+    },
+    "hear": {
+     "kind": "company",
+     "date": "2026-12-23",
+     "title": "Hearing dates set for Kvanefjeld litigation",
+     "url": "https://www.listcorp.com/asx/etm/energy-transition-minerals-ltd/news/legal-update-3455841.html"
     }
    },
    "projects": [
@@ -1561,6 +1591,12 @@
    "contactSource": "https://etransmin.com/contact/",
    "match": "energy transition minerals|kvanefjeld",
    "news": [
+    {
+     "date": "2026-12-23",
+     "title": "Hearing dates set for Kvanefjeld litigation",
+     "source": "Listcorp / ASX",
+     "url": "https://www.listcorp.com/asx/etm/energy-transition-minerals-ltd/news/legal-update-3455841.html"
+    },
     {
      "date": "2026-12-16",
      "title": "Greenland files defence in Kvanefjeld rare earths dispute, denying licence right",

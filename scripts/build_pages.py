@@ -200,9 +200,14 @@ def register_note(d):
     return f'<p class="co-src">From the government licence register, last checked {short_date(d["checked"])}. <a href="../tracker.html">See recent changes</a></p>' if d["checked"] else ""
 
 
+def news_note(a):
+    n = a.get("note")
+    return f'<p class="news-note"><b>Our note:</b> {esc(n["text"])} <a href="../{esc(n["link"])}">{esc(n["label"])}</a></p>' if n else ""
+
+
 def news_list(items):
     return '<ul class="co-news">' + "".join(
-        f'<li>{ext(a["url"], esc(a["title"]))}<div>{esc(a["source"])}, {short_date(a["date"])}</div></li>' for a in items) + "</ul>"
+        f'<li>{ext(a["url"], esc(a["title"]))}<div>{esc(a["source"])}, {short_date(a["date"])}</div>{news_note(a)}</li>' for a in items) + "</ul>"
 
 
 def tidy(title):
