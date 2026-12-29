@@ -107,6 +107,10 @@
     return `<div class="meta">${a.live ? '<span class="badge-live">New</span>' : ""}${a.key ? '<span class="key">Key story</span>' : ""}<span class="src">${esc(a.source)}</span><time datetime="${esc(a.date)}" title="${esc(a._d.toLocaleString())}">${esc(timeAgo(a._d))}</time>${a.also && a.also.length ? `<span title="${esc(a.also.join(", "))}">+${a.also.length} more outlets</span>` : ""}</div>`;
   }
 
+  function noteHtml(a) {
+    return a.note ? `<p class="news-note"><b>Our note:</b> ${esc(a.note.text)} <a href="${esc(a.note.link)}">${esc(a.note.label)}</a></p>` : "";
+  }
+
   function render() {
     const list = filtered();
     const lead = document.getElementById("lead"), grid = document.getElementById("grid");
@@ -119,9 +123,9 @@
     }
     const leadA = list[0];
     lead.innerHTML = `<article class="lead-inner"><div class="body">
-      <h2><a href="${esc(safeUrl(leadA.url))}" target="_blank" rel="noopener">${esc(leadA.title)}</a></h2>${metaHtml(leadA)}<div class="tags">${tagsHtml(leadA)}</div></div></article>`;
+      <h2><a href="${esc(safeUrl(leadA.url))}" target="_blank" rel="noopener">${esc(leadA.title)}</a></h2>${metaHtml(leadA)}${noteHtml(leadA)}<div class="tags">${tagsHtml(leadA)}</div></div></article>`;
     const rest = list.slice(1);
-    grid.innerHTML = rest.slice(0, state.shown).map(a => `<article class="ncard"><div class="nbody">${metaHtml(a)}<h3><a href="${esc(safeUrl(a.url))}" target="_blank" rel="noopener">${esc(a.title)}</a></h3><div class="tags">${tagsHtml(a)}</div></div></article>`).join("");
+    grid.innerHTML = rest.slice(0, state.shown).map(a => `<article class="ncard"><div class="nbody">${metaHtml(a)}<h3><a href="${esc(safeUrl(a.url))}" target="_blank" rel="noopener">${esc(a.title)}</a></h3>${noteHtml(a)}<div class="tags">${tagsHtml(a)}</div></div></article>`).join("");
     document.getElementById("result-line").textContent = `${fmt(list.length)} headline${list.length === 1 ? "" : "s"}${state.project ? " mentioning " + PROJECTS[state.project].name : ""}${state.topic !== "all" ? " in " + TOPIC_LABEL[state.topic] : ""}`;
     document.getElementById("more").hidden = rest.length <= state.shown;
     // each pass gets a new inner box, so a slow picture from an earlier pass can't join the wrong story
