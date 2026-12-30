@@ -708,6 +708,17 @@
     setTimeout(() => map.invalidateSize(), 280);
   });
   if (window.innerWidth < 900) { sidebar.classList.add("collapsed"); sbt.setAttribute("aria-expanded", "false"); }
+  // On small screens the open panel lies over the map and its own button: close it with ✕, Escape or a tap on the map beside it
+  const sidebarCovers = () => window.innerWidth <= 900 && !sidebar.classList.contains("collapsed");
+  document.getElementById("sidebar-close").addEventListener("click", () => { sbt.click(); sbt.focus(); });
+  document.addEventListener("keydown", e => {
+    if (e.key === "Escape" && sidebarCovers() && drawer.hidden && e.target.id !== "search") { sbt.click(); sbt.focus(); }
+  });
+  mapWrap.addEventListener("click", e => {
+    if (!sidebarCovers() || sbt.contains(e.target)) return;
+    e.stopPropagation(); e.preventDefault();
+    sbt.click();
+  }, true);
 
   document.getElementById("btn-reset").addEventListener("click", () => { closeDrawer(); fitGreenland(true); });
   document.getElementById("btn-fullscreen").addEventListener("click", () => {

@@ -7,6 +7,7 @@ body.map-page { height: 100vh; height: 100dvh; overflow: hidden; }
   z-index: 600; transition: margin-left .25s ease;
 }
 .sidebar.collapsed { margin-left: -380px; }
+.sidebar-close { display: none; }
 .sb-head { padding: 18px 18px 12px; border-bottom: 1px solid var(--line); }
 .sb-head h1 { font-size: 25px; margin: 2px 0 8px; }
 .sb-sub { margin: 0 0 12px; color: var(--text-2); font-size: 14px; }
@@ -342,6 +343,8 @@ body.map-page { height: 100vh; height: 100dvh; overflow: hidden; }
 @media (max-width: 900px) {
   .sidebar { position: absolute; top: 0; bottom: 0; left: 0; width: min(380px, 92vw); }
   .sidebar.collapsed { margin-left: calc(-1 * min(380px, 92vw)); }
+  /* the open panel covers the Filters button, so it carries its own way out */
+  .sidebar-close { display: inline-flex; float: right; width: 44px; height: 44px; margin: -6px -6px 6px 10px; }
   .drawer { position: absolute; top: 0; right: 0; bottom: 0; width: 100%; }
   .count-pill { top: 58px; left: 12px; }
   .start-here { top: 58px; width: min(320px, calc(100% - 24px)); }
