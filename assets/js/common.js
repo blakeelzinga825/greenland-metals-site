@@ -142,7 +142,13 @@
     document.querySelectorAll("[data-logo]").forEach(el => { el.innerHTML = LOGO; });
     document.querySelectorAll("[data-mine]").forEach(el => { el.innerHTML = mineSvg(el.dataset.mine, 20); });
     const t = document.querySelector(".nav-toggle"), l = document.querySelector(".nav-links");
-    if (t && l) t.addEventListener("click", () => { const o = l.classList.toggle("open"); t.setAttribute("aria-expanded", o); });
+    if (!t || !l) return;
+    const setMenu = o => { l.classList.toggle("open", o); t.setAttribute("aria-expanded", o); t.textContent = o ? "Close" : "Menu"; };
+    const isOpen = () => l.classList.contains("open");
+    t.addEventListener("click", () => setMenu(!isOpen()));
+    /* a tap anywhere else closes it too; capture, because the map keeps some clicks to itself */
+    document.addEventListener("click", e => { if (isOpen() && !t.contains(e.target) && !l.contains(e.target)) setMenu(false); }, true);
+    document.addEventListener("keydown", e => { if (e.key === "Escape" && isOpen()) { setMenu(false); t.focus(); } });
   }
 
   async function getJSON(url) {
