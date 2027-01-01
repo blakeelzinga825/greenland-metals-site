@@ -1,6 +1,195 @@
 {
  "since": "2026-12-22",
- "changes": [],
+ "changes": [
+  {
+   "date": "2027-01-01",
+   "change": "holder",
+   "id": "M-8",
+   "code": "MEL 2007-45",
+   "kind": "exploration",
+   "owner": "Eclipse Metals Greenland A/S",
+   "area": "39.25",
+   "end": "2027-12-31",
+   "from": "Eclipse Metals Greenland ApS",
+   "to": "Eclipse Metals Greenland A/S"
+  },
+  {
+   "date": "2027-01-01",
+   "change": "extended",
+   "id": "M-37",
+   "code": "MEL 2015-17",
+   "kind": "exploration",
+   "owner": "Nalunaq A/S",
+   "area": "78",
+   "end": "2029-12-31",
+   "from": "2026-12-31",
+   "to": "2029-12-31"
+  },
+  {
+   "date": "2027-01-01",
+   "change": "extended",
+   "id": "M-76",
+   "code": "MEL 2019-59",
+   "kind": "exploration",
+   "owner": "NAIP West Exploration A/S",
+   "area": "827",
+   "end": "2031-12-31",
+   "from": "2026-12-31",
+   "to": "2031-12-31"
+  },
+  {
+   "date": "2027-01-01",
+   "change": "extended",
+   "id": "M-MLSA-237",
+   "code": "MEL 2020-26",
+   "kind": "exploration",
+   "owner": "Black Angel Mining A/S",
+   "area": "52",
+   "end": "2031-12-31",
+   "from": "2026-12-31",
+   "to": "2031-12-31"
+  },
+  {
+   "date": "2027-01-01",
+   "change": "extended",
+   "id": "M-MLSA-271",
+   "code": "MEL 2020-36",
+   "kind": "exploration",
+   "owner": "Nalunaq A/S",
+   "area": "182.68",
+   "end": "2031-12-31",
+   "from": "2026-12-31",
+   "to": "2031-12-31"
+  },
+  {
+   "date": "2027-01-01",
+   "change": "extended",
+   "id": "M-MLSA-286",
+   "code": "MEL 2021-02",
+   "kind": "exploration",
+   "owner": "Gardaq A/S",
+   "area": "384.61",
+   "end": "2031-12-31",
+   "from": "2026-12-31",
+   "to": "2031-12-31"
+  },
+  {
+   "date": "2027-01-01",
+   "change": "extended",
+   "id": "M-MLSA-322",
+   "code": "MEL 2022-08",
+   "kind": "exploration",
+   "owner": "Nalunaq A/S",
+   "area": "8.36",
+   "end": "2031-12-31",
+   "from": "2026-12-31",
+   "to": "2031-12-31"
+  },
+  {
+   "date": "2027-01-01",
+   "change": "extended",
+   "id": "M-MLSA-325",
+   "code": "MEL 2022-07",
+   "kind": "exploration",
+   "owner": "DALAROO METALS LTD Greenland",
+   "area": "17",
+   "end": "2031-12-31",
+   "from": "2026-12-31",
+   "to": "2031-12-31"
+  },
+  {
+   "date": "2027-01-01",
+   "change": "area",
+   "id": "M-MLSA-360",
+   "code": "MEL 2023-39",
+   "kind": "exploration",
+   "owner": "Greenx Holdings Greenland",
+   "area": "127.32",
+   "end": "2027-12-31",
+   "from": "494.26",
+   "to": "127.32"
+  },
+  {
+   "date": "2027-01-01",
+   "change": "area",
+   "id": "M-383",
+   "code": "MEL 2025-185",
+   "kind": "exploration",
+   "owner": "Longland Resources Limited",
+   "area": "5890.98",
+   "end": "2028-12-31",
+   "from": "4613.86",
+   "to": "5890.98"
+  },
+  {
+   "date": "2027-01-01",
+   "change": "holder",
+   "id": "M-513",
+   "code": "MEL 2026-44",
+   "kind": "exploration",
+   "owner": "Disko Gold Limited",
+   "area": "31.79",
+   "end": "2030-12-31",
+   "from": "Rimbal Pty Ltd - Greenland branch",
+   "to": "Disko Gold Limited"
+  },
+  {
+   "date": "2027-01-01",
+   "change": "holder",
+   "id": "M-514",
+   "code": "MEL 2026-45",
+   "kind": "exploration",
+   "owner": "Disko Gold Limited",
+   "area": "105.94",
+   "end": "2030-12-31",
+   "from": "Rimbal Pty Ltd - Greenland branch",
+   "to": "Disko Gold Limited"
+  },
+  {
+   "date": "2027-01-01",
+   "change": "holder",
+   "id": "M-MLSA-520",
+   "code": "MEL 2026-46",
+   "kind": "exploration",
+   "owner": "Disko Gold Limited",
+   "area": "129.6",
+   "end": "2030-12-31",
+   "from": "Rimbal Pty Ltd - Greenland branch",
+   "to": "Disko Gold Limited"
+  },
+  {
+   "date": "2027-01-01",
+   "change": "holder",
+   "id": "M-MLSA-532",
+   "code": "MEL 2026-127",
+   "kind": "exploration",
+   "owner": "Disko Gold Limited",
+   "area": "15.96",
+   "end": "2030-12-31",
+   "from": "Rimbal Pty Ltd - Greenland branch",
+   "to": "Disko Gold Limited"
+  },
+  {
+   "date": "2027-01-01",
+   "change": "applied",
+   "id": "M-544",
+   "code": "",
+   "kind": "application",
+   "owner": "",
+   "area": "0",
+   "end": ""
+  },
+  {
+   "date": "2027-01-01",
+   "change": "application-closed",
+   "id": "M-MLSA-524",
+   "code": "",
+   "kind": "application",
+   "owner": "",
+   "area": "1246.65",
+   "end": ""
+  }
+ ],
  "watch": [
   {
    "id": "M-2",
@@ -45,7 +234,9 @@
    "owner": "Nalunaq A/S",
    "area": "78",
    "end": "2026-12-31",
-   "outcome": "listed"
+   "outcome": "extended",
+   "newEnd": "2029-12-31",
+   "seen": "2027-01-01"
   },
   {
    "id": "M-76",
@@ -54,7 +245,9 @@
    "owner": "NAIP West Exploration A/S",
    "area": "827",
    "end": "2026-12-31",
-   "outcome": "listed"
+   "outcome": "extended",
+   "newEnd": "2031-12-31",
+   "seen": "2027-01-01"
   },
   {
    "id": "M-99",
@@ -90,7 +283,9 @@
    "owner": "Black Angel Mining A/S",
    "area": "52",
    "end": "2026-12-31",
-   "outcome": "listed"
+   "outcome": "extended",
+   "newEnd": "2031-12-31",
+   "seen": "2027-01-01"
   },
   {
    "id": "M-MLSA-254",
@@ -108,7 +303,9 @@
    "owner": "Nalunaq A/S",
    "area": "182.68",
    "end": "2026-12-31",
-   "outcome": "listed"
+   "outcome": "extended",
+   "newEnd": "2031-12-31",
+   "seen": "2027-01-01"
   },
   {
    "id": "M-252",
@@ -135,7 +332,9 @@
    "owner": "Gardaq A/S",
    "area": "384.61",
    "end": "2026-12-31",
-   "outcome": "listed"
+   "outcome": "extended",
+   "newEnd": "2031-12-31",
+   "seen": "2027-01-01"
   },
   {
    "id": "M-MLSA-292",
@@ -180,7 +379,9 @@
    "owner": "DALAROO METALS LTD Greenland",
    "area": "17",
    "end": "2026-12-31",
-   "outcome": "listed"
+   "outcome": "extended",
+   "newEnd": "2031-12-31",
+   "seen": "2027-01-01"
   },
   {
    "id": "M-MLSA-322",
@@ -189,8 +390,10 @@
    "owner": "Nalunaq A/S",
    "area": "8.36",
    "end": "2026-12-31",
-   "outcome": "listed"
+   "outcome": "extended",
+   "newEnd": "2031-12-31",
+   "seen": "2027-01-01"
   }
  ],
- "checked": "2026-12-31"
+ "checked": "2027-01-01"
 }
